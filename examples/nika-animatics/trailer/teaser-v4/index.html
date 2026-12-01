@@ -7,8 +7,8 @@
   /* Nika teaser v4 (9.7 s). Surgeon at +$0.00 -> concert at +$412.80 -> the streamer, fast:
      "50x long, right now." -> one light card: "Life is busy." -> "Something new is coming." -> logo.
      Card colors and type match the Flow B draft (bg #EFF0F3, Inter Medium, ink #28292C).
-     Every change lands on the 123 BPM beat (0.4878 s); the music ducks under the streamer
-     and the drop hits "Something new is coming." */
+     Every change lands on the 123 BPM beat (0.4878 s); the music eases down under the streamer,
+     "right now" punches in and echoes, and the drop hits "Something new is coming." */
   html, body { margin:0; background:#000; }
   #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#000; font-family:"Inter",sans-serif; }
   .clip { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
@@ -29,11 +29,10 @@
     <div class="ln" id="l2"><span>Something</span> <span>new</span> <span>is</span> <span>coming.</span></div>
     <img id="logo" src="assets/nika-logo.png" alt="Nika">
   </div>
-  <!-- One track in three pieces so it can duck under the streamer; the drop (11.935 s in the track) lands at 6.29 s. -->
-  <audio id="m1" src="assets/music.mp3" data-start="0" data-duration="2.876" data-media-start="5.645" data-volume="0.9" data-fade-in="0.2" data-fade-out="0.08"></audio>
-  <audio id="m2" src="assets/music.mp3" data-start="2.876" data-duration="1.463" data-media-start="8.521" data-volume="0.22" data-fade-in="0.08" data-fade-out="0.08"></audio>
-  <audio id="m3" src="assets/music.mp3" data-start="4.339" data-duration="5.361" data-media-start="9.984" data-volume="0.9" data-fade-in="0.08" data-fade-out="0.9"></audio>
-  <audio id="vo" src="assets/streamer.wav" data-start="2.876" data-duration="1.463" data-volume="2.2"></audio>
+  <!-- One continuous music bed (make_audio.sh): eases down under his voice, swells back, drop at 6.29 s. -->
+  <audio id="bed" src="assets/bed.wav" data-start="0" data-duration="9.7" data-volume="0.9"></audio>
+  <!-- His line; "right now" echoes twice and spills under the card. -->
+  <audio id="vo" src="assets/streamer.wav" data-start="2.876" data-duration="2.98" data-volume="2.2"></audio>
   <audio id="fx1" src="assets/sfx-2364.mp3" data-start="4.439" data-duration="0.6" data-volume="0.35"></audio>
 </div>
 <script>
@@ -42,7 +41,8 @@ const tl = gsap.timeline({ paused: true });
 // Slow push-ins; the surgeon is anchored to the top so the toast stays in frame.
 tl.fromTo("#c1", { scale: 1.0, transformOrigin: "50% 0%" }, { scale: 1.06, transformOrigin: "50% 0%", duration: 1.9, ease: "none", immediateRender: false }, 0);
 tl.fromTo("#c4", { scale: 1.0 }, { scale: 1.04, duration: 2 * B, ease: "none", immediateRender: false }, 1.9);
-tl.fromTo("#c5", { scale: 1.0 }, { scale: 1.05, duration: 3 * B, ease: "none", immediateRender: false }, 1.9 + 2 * B);
+// Streamer: held still, then a fast punch-in on his face on "right now" (3.54 s).
+tl.fromTo("#c5", { scale: 1.0, transformOrigin: "41.7% 44%" }, { scale: 1.55, transformOrigin: "41.7% 44%", duration: 0.28, ease: "power3.out", immediateRender: false }, 3.52);
 // The card arrives on the beat after the streamer and stays until the end.
 const C = 1.9 + 5 * B;
 tl.fromTo("#card", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, C);
