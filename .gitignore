@@ -13,3 +13,4 @@ examples/**/check.png
 # Trial (Test) fonts: licensed for testing only, keep out of git
 examples/**/assets/fonts/*Test*
 examples/uae-day/assets/fonts/
+examples/uae-day-v2/assets/fonts/
