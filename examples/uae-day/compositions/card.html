@@ -1,0 +1,35 @@
+<template>
+  <style>
+    /* End card over the flag shot. Type sits in the open sky left of the flag, clear of the pole,
+       palms and towers for the whole hold, in ink so it reads on the white clouds.
+       Local times: host starts at 5.6 s, so 0.12 = 5.72 s, 1.04 = 6.64 s, 2.0 = 7.6 s,
+       each landing on a hit of the 129 BPM track. */
+    @font-face { font-family: "Staff XXX Condensed"; src: url("assets/fonts/StaffXXXCondensed-Bold.otf") format("opentype"); font-weight: 700; }
+    #root { position: absolute; inset: 0; --ink: #14181d; }
+    .card-ln { position: absolute; left: 192px; margin: 0; font-family: "Staff XXX Condensed", sans-serif; font-weight: 700;
+               font-size: 168px; line-height: 0.84; letter-spacing: 0.005em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+    #card-l1 { top: 230px; }
+    #card-l2 { top: 371px; }
+    .card-ln span { display: inline-block; opacity: 0; }
+    #card-logo { position: absolute; left: 193px; top: 543px; height: 50px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="card" data-width="1920" data-height="1080">
+    <h1 class="card-ln" id="card-l1"><span data-var-text="line1">Happy UAE</span></h1>
+    <h1 class="card-ln" id="card-l2"><span data-var-text="line2">National Day</span></h1>
+    <img id="card-logo" src="assets/adi-logo-ink.png" alt="ADI">
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Line 1, on the first big hit: snaps in from a blur, no travel.
+    tl.fromTo("#card-l1 span", { opacity: 0, filter: "blur(10px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out", immediateRender: false }, 0.12);
+    // Line 2, on the next hit: rises a few pixels out of the blur so the two entrances differ.
+    tl.fromTo("#card-l2 span", { opacity: 0, filter: "blur(10px)", y: 18 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.28, ease: "expo.out", immediateRender: false }, 1.04);
+    // Logo on the bar after: a quieter arrival, then everything holds dead still to the end.
+    tl.fromTo("#card-logo", { opacity: 0, filter: "blur(6px)", scale: 0.96, transformOrigin: "0% 50%" },
+      { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 2.0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["card"] = tl;
+  </script>
+</template>

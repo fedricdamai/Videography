@@ -9,3 +9,7 @@ examples/**/check.png
 .venv/
 *.mp3
 *.wav
+
+# Trial (Test) fonts: licensed for testing only, keep out of git
+examples/**/assets/fonts/*Test*
+examples/uae-day/assets/fonts/

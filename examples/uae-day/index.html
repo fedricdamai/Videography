@@ -1,0 +1,26 @@
+<!doctype html>
+<html
+  data-composition-variables='[{"id":"line1","type":"string","label":"Line 1","default":"Happy UAE"},{"id":"line2","type":"string","label":"Line 2","default":"National Day"}]'
+>
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  /* UAE National Day, 11.88 s. The edit is untouched; only the end card is new (compositions/card.html). */
+  html, body { margin: 0; background: #000; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  #plate { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="11.88" data-width="1920" data-height="1080" data-fps="25">
+  <video id="plate" class="clip" src="assets/uae-notext.mp4" data-start="0" data-duration="11.88" data-track-index="0" playsinline data-has-audio="true" data-volume="1"></video>
+  <div id="card" data-composition-id="card" data-composition-src="compositions/card.html" data-start="5.6" data-duration="6.28"
+       data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+window.__timelines.main = gsap.timeline({ paused: true });
+</script>
+</body>
+</html>
