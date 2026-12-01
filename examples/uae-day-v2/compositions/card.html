@@ -2,8 +2,8 @@
   <style>
     /* End card over the flag shot. Type sits in the open sky left of the flag, clear of the pole,
        palms and towers for the whole hold, in ink so it reads on the white clouds.
-       Local times: host starts at 5.6 s, so 0.12 = 5.72 s, 1.38 = 6.98 s, 2.64 = 8.24 s,
-       each one frame before a hit of Alhambra (95.3 BPM): bar downbeat, beat 3, the drop. */
+       Local times: host starts at 5.6 s, so 0.16 = 5.76 s, 1.44 = 7.04 s, 2.68 = 8.28 s,
+       one frame before the hits of Alhambra (95.7 BPM) at 5.79, 7.07 and 8.32 s: downbeat, beat 3, the drop. */
     @font-face { font-family: "Staff XXX Condensed"; src: url("assets/fonts/StaffXXXCondensed-Bold.otf") format("opentype"); font-weight: 700; }
     #root { position: absolute; inset: 0; --ink: #14181d; }
     .card-ln { position: absolute; left: 192px; margin: 0; font-family: "Staff XXX Condensed", sans-serif; font-weight: 700;
@@ -22,13 +22,13 @@
     const tl = gsap.timeline({ paused: true });
     // Line 1, on the first big hit: snaps in from a blur, no travel.
     tl.fromTo("#card-l1 span", { opacity: 0, filter: "blur(10px)" },
-      { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out", immediateRender: false }, 0.12);
+      { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out", immediateRender: false }, 0.16);
     // Line 2, on the next hit: rises a few pixels out of the blur so the two entrances differ.
     tl.fromTo("#card-l2 span", { opacity: 0, filter: "blur(10px)", y: 18 },
-      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.28, ease: "expo.out", immediateRender: false }, 1.38);
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.28, ease: "expo.out", immediateRender: false }, 1.44);
     // Logo on the bar after: a quieter arrival, then everything holds dead still to the end.
     tl.fromTo("#card-logo", { opacity: 0, filter: "blur(6px)", scale: 0.96, transformOrigin: "0% 50%" },
-      { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 2.64);
+      { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 2.68);
     window.__timelines = window.__timelines || {};
     window.__timelines["card"] = tl;
   </script>
