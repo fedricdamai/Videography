@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  /* Nika 10 s teaser. Calm on purpose: four clips that hold longer early and quicken late,
+     then one light card that never changes: "Life is busy." -> "Something new is coming." -> logo.
+     Card colors and type match the Flow B draft (bg #EFF0F3, Inter Medium, ink #28292C).
+     Every change lands on the 123 BPM beat (0.4878 s); the music drop hits the second line. */
+  html, body { margin:0; background:#000; }
+  #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#000; font-family:"Inter",sans-serif; }
+  .clip { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #card { position:absolute; inset:0; background:#eff0f3; opacity:0; }
+  .ln { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; white-space:nowrap;
+        font-size:96px; font-weight:500; letter-spacing:-0.02em; color:#28292c; }
+  .ln span { display:inline-block; opacity:0; }
+  #logo { position:absolute; left:50%; top:50%; width:397px; height:135px; margin:-67px 0 0 -198px; opacity:0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+  <video id="c1" class="clip" src="assets/c1.mp4" data-start="0" data-duration="1.463" muted playsinline></video>
+  <video id="c2" class="clip" src="assets/c2.mp4" data-start="1.463" data-duration="1.464" muted playsinline></video>
+  <video id="c3" class="clip" src="assets/c3.mp4" data-start="2.927" data-duration="0.975" muted playsinline></video>
+  <video id="c4" class="clip" src="assets/c4.mp4" data-start="3.902" data-duration="0.976" muted playsinline></video>
+  <div id="card">
+    <div class="ln" id="l1"><span>Life</span> <span>is</span> <span>busy.</span></div>
+    <div class="ln" id="l2"><span>Something</span> <span>new</span> <span>is</span> <span>coming.</span></div>
+    <img id="logo" src="assets/nika-logo.png" alt="Nika">
+  </div>
+  <audio id="mus" src="assets/music.mp3" data-start="0" data-duration="10" data-media-start="5.106" data-volume="0.9" data-fade-in="0.3" data-fade-out="0.9"></audio>
+  <audio id="fx1" src="assets/sfx-2364.mp3" data-start="4.98" data-duration="0.6" data-volume="0.35"></audio>
+  <audio id="fx2" src="assets/sfx-1485.mp3" data-start="8.293" data-duration="0.5" data-volume="0.55"></audio>
+</div>
+<script>
+const B = 0.4878;
+const tl = gsap.timeline({ paused: true });
+// Clips: a slow push-in on every shot so the montage flows instead of jumping.
+[["#c1", 0, 3 * B], ["#c2", 3 * B, 3 * B], ["#c3", 6 * B, 2 * B], ["#c4", 8 * B, 2 * B]].forEach(([s, at, d]) => {
+  tl.fromTo(s, { scale: 1.0 }, { scale: 1.05, duration: d, ease: "none", immediateRender: false }, at);
+});
+// The card arrives on beat 10 and stays until the end.
+const C = 10 * B;
+tl.fromTo("#card", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, C);
+const wordsIn = (sel, at, step) => document.querySelectorAll(sel + " span").forEach((w, i) =>
+  tl.fromTo(w, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, at + i * step));
+wordsIn("#l1", C + 0.10, 0.2);                                   // Life / is / busy.
+tl.to("#l1", { opacity: 0, y: -12, duration: 0.22, ease: "power2.in" }, C + 4 * B - 0.32);
+wordsIn("#l2", C + 4 * B, 0.09);                                  // on the drop
+tl.to("#l2", { opacity: 0, y: -12, duration: 0.2, ease: "power2.in" }, C + 7 * B - 0.28);
+tl.fromTo("#logo", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out", immediateRender: false }, C + 7 * B);
+window.__timelines = window.__timelines || {};
+window.__timelines.main = tl;
+</script>
+</body>
+</html>
