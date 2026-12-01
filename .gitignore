@@ -8,3 +8,4 @@ examples/**/check.png
 
 .venv/
 *.mp3
+*.wav

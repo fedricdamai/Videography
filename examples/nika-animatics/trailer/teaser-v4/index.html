@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  /* Nika teaser v4 (9.7 s). Surgeon at +$0.00 -> concert at +$412.80 -> the streamer, fast:
+     "50x long, right now." -> one light card: "Life is busy." -> "Something new is coming." -> logo.
+     Card colors and type match the Flow B draft (bg #EFF0F3, Inter Medium, ink #28292C).
+     Every change lands on the 123 BPM beat (0.4878 s); the music ducks under the streamer
+     and the drop hits "Something new is coming." */
+  html, body { margin:0; background:#000; }
+  #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#000; font-family:"Inter",sans-serif; }
+  .clip { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #card { position:absolute; inset:0; background:#eff0f3; opacity:0; }
+  .ln { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; white-space:nowrap;
+        font-size:96px; font-weight:500; letter-spacing:-0.02em; color:#28292c; }
+  .ln span { display:inline-block; opacity:0; }
+  #logo { position:absolute; left:50%; top:50%; width:397px; height:135px; margin:-67px 0 0 -198px; opacity:0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="9.7" data-width="1920" data-height="1080">
+  <video id="c1" class="clip" src="assets/c1.mp4" data-start="0" data-duration="1.9" muted playsinline></video>
+  <video id="c4" class="clip" src="assets/c4.mp4" data-start="1.9" data-duration="0.976" muted playsinline></video>
+  <video id="c5" class="clip" src="assets/c5.mp4" data-start="2.876" data-duration="1.463" muted playsinline></video>
+  <div id="card">
+    <div class="ln" id="l1"><span>Life</span> <span>is</span> <span>busy.</span></div>
+    <div class="ln" id="l2"><span>Something</span> <span>new</span> <span>is</span> <span>coming.</span></div>
+    <img id="logo" src="assets/nika-logo.png" alt="Nika">
+  </div>
+  <!-- One track in three pieces so it can duck under the streamer; the drop (11.935 s in the track) lands at 6.29 s. -->
+  <audio id="m1" src="assets/music.mp3" data-start="0" data-duration="2.876" data-media-start="5.645" data-volume="0.9" data-fade-in="0.2" data-fade-out="0.08"></audio>
+  <audio id="m2" src="assets/music.mp3" data-start="2.876" data-duration="1.463" data-media-start="8.521" data-volume="0.22" data-fade-in="0.08" data-fade-out="0.08"></audio>
+  <audio id="m3" src="assets/music.mp3" data-start="4.339" data-duration="5.361" data-media-start="9.984" data-volume="0.9" data-fade-in="0.08" data-fade-out="0.9"></audio>
+  <audio id="vo" src="assets/streamer.wav" data-start="2.876" data-duration="1.463" data-volume="2.2"></audio>
+  <audio id="fx1" src="assets/sfx-2364.mp3" data-start="4.439" data-duration="0.6" data-volume="0.35"></audio>
+</div>
+<script>
+const B = 0.4878;
+const tl = gsap.timeline({ paused: true });
+// Slow push-ins; the surgeon is anchored to the top so the toast stays in frame.
+tl.fromTo("#c1", { scale: 1.0, transformOrigin: "50% 0%" }, { scale: 1.06, transformOrigin: "50% 0%", duration: 1.9, ease: "none", immediateRender: false }, 0);
+tl.fromTo("#c4", { scale: 1.0 }, { scale: 1.04, duration: 2 * B, ease: "none", immediateRender: false }, 1.9);
+tl.fromTo("#c5", { scale: 1.0 }, { scale: 1.05, duration: 3 * B, ease: "none", immediateRender: false }, 1.9 + 2 * B);
+// The card arrives on the beat after the streamer and stays until the end.
+const C = 1.9 + 5 * B;
+tl.fromTo("#card", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, C);
+const wordsIn = (sel, at, step) => document.querySelectorAll(sel + " span").forEach((w, i) =>
+  tl.fromTo(w, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, at + i * step));
+wordsIn("#l1", C + 0.10, 0.2);                                   // Life / is / busy.
+tl.to("#l1", { opacity: 0, y: -12, duration: 0.22, ease: "power2.in" }, C + 4 * B - 0.32);
+wordsIn("#l2", C + 4 * B, 0.09);                                  // on the drop
+tl.to("#l2", { opacity: 0, y: -12, duration: 0.2, ease: "power2.in" }, C + 7 * B - 0.28);
+tl.fromTo("#logo", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out", immediateRender: false }, C + 7 * B);
+window.__timelines = window.__timelines || {};
+window.__timelines.main = tl;
+</script>
+</body>
+</html>
