@@ -1,93 +1,149 @@
-"""Cut the Nika "Coming soon" trailer (22.5 s) from the full Flow B draft.
+"""Cut Nika "Coming soon" trailers from the full Flow B draft.
 
 Usage:
-  python build_trailer.py DRAFT.mp4 COMING.mp4 OUT.mp4 [--music music.mp3] [--sfx DIR]
+  python build_trailer.py DRAFT.mp4 COMING.mp4 OUT.mp4 [--cut teaser10|full] [--music music.mp3] [--sfx DIR]
 
 DRAFT   the 43.4 s Flow B draft (1920x1080, 30 fps)
 COMING  the "Coming soon." card rendered from coming-soon/index.html (2.44 s)
 
-Edit logic (trailer seconds):
-  0.00-5.87   six lifestyle shots, 2 beats each, the Nika toast rising across them
-  5.87-7.67   "Life is busy."  (the draft's card, untouched)
-  7.67-9.60   "So we made copy trading into two buttons." + the Mirror / Inverse toggle
-  9.60-13.63  music cuts out: the streamer's call, then her laugh (draft audio)
-  13.63-16.57 the drop lands: "That's it." on movie night, gaming, dinner
-  16.57-19.00 "Coming soon." (same move as "Life is busy.": word, line, flip to black)
-  19.00-22.50 Nika logo, music rings out
-Music: Mixkit "Motivating Mornings" (123 BPM). Bed A is the quiet build, cut just before the
-drop; bed B starts on the drop hit (11.905 s in the track) at the payoff cut.
+Cuts:
+  teaser10 (default, 10.0 s)
+    0.00-1.93  four lifestyle flashes, one beat each, the Nika toast on top
+    1.93-3.53  "Life is busy."
+    3.53-4.87  "...two buttons." and the Mirror / Inverse toggle flip
+    4.87-7.30  "Coming soon." (word, line, flip to black); the music drop lands on the flip
+    7.30-10.00 Nika logo, music rings out
+  full (22.5 s): the longer cut with the streamer's call, her laugh and the "That's it." payoff.
+
+Music: Mixkit "Motivating Mornings" (123 BPM, beat 0.4878 s, drop hit at 11.905 s).
 Every cut is frame-exact at 30 fps and stays inside one shot of the draft.
 """
 import argparse, os, subprocess
 
 FPS = 30
+BEAT = 0.4878
 HERE = os.path.dirname(os.path.abspath(__file__))
-# (input, source start frame, length in frames, label)
-SEGMENTS = [
-    ("draft", 15, 29, "surgeon"),
-    ("draft", 72, 30, "pilot"),
-    ("draft", 119, 29, "parent and child"),
-    ("draft", 156, 29, "runner"),
-    ("draft", 197, 29, "gym"),
-    ("draft", 237, 30, "festival"),
-    ("draft", 270, 54, "Life is busy."),
-    ("draft", 324, 58, "two buttons + toggle"),
-    ("draft", 536, 87, "streamer: listen to me, 50x long, right now"),
-    ("draft", 660, 34, "she laughs"),
-    ("draft", 780, 30, "That's it. movie night"),
-    ("draft", 812, 29, "That's it. gaming"),
-    ("draft", 858, 29, "That's it. dinner"),
-    ("coming", 0, 73, "Coming soon."),
-    ("draft", 1125, 105, "Nika logo"),
-]
+
+# segments: (input, source start frame, length in frames, label)
+# beds: (music start s, trailer start s, duration s, fade in s, fade out s)
+# dialogue: (draft start frame, frames, trailer start label, gain)
+# sfx: (file, trailer time expression relative to a label, gain)
+CUTS = {
+    "teaser10": {
+        "segments": [
+            ("draft", 15, 15, "surgeon"),
+            ("draft", 72, 14, "pilot"),
+            ("draft", 197, 15, "gym"),
+            ("draft", 237, 14, "festival"),
+            ("draft", 276, 48, "Life is busy."),
+            ("draft", 342, 40, "two buttons + toggle"),
+            ("coming", 0, 73, "Coming soon."),
+            ("draft", 1125, 81, "Nika logo"),
+        ],
+        # one bed: starts on a beat so trailer 0.0 is on the grid; the drop (11.905 s) hits the black flip
+        "beds": [(11.935 - 13 * BEAT, 0.0, None, 0.25, 1.2)],
+        "dialogue": [],
+        "sfx": [
+            ("sfx-2364.mp3", "Life is busy.", 0.1, 0.5),
+            ("sfx-1492.mp3", "two buttons + toggle", 0.8, 0.6),
+            ("sfx-2364.mp3", "Coming soon.", BEAT, 0.5),
+            ("sfx-2364.mp3", "Coming soon.", 2 * BEAT, 0.5),
+            ("sfx-1485.mp3", "Coming soon.", 3 * BEAT, 0.9),
+        ],
+    },
+    "full": {
+        "segments": [
+            ("draft", 15, 29, "surgeon"),
+            ("draft", 72, 30, "pilot"),
+            ("draft", 119, 29, "parent and child"),
+            ("draft", 156, 29, "runner"),
+            ("draft", 197, 29, "gym"),
+            ("draft", 237, 30, "festival"),
+            ("draft", 270, 54, "Life is busy."),
+            ("draft", 324, 58, "two buttons + toggle"),
+            ("draft", 536, 87, "streamer: listen to me, 50x long, right now"),
+            ("draft", 660, 34, "she laughs"),
+            ("draft", 780, 30, "That's it. movie night"),
+            ("draft", 812, 29, "That's it. gaming"),
+            ("draft", 858, 29, "That's it. dinner"),
+            ("coming", 0, 73, "Coming soon."),
+            ("draft", 1125, 105, "Nika logo"),
+        ],
+        "beds": [(2.179, 0.0, "until:streamer: listen to me, 50x long, right now", 0.4, 0.03),
+                 (11.88, "at:That's it. movie night", None, 0.0, 1.5)],
+        "dialogue": [(536, 87, "streamer: listen to me, 50x long, right now", 2.4),
+                     (660, 34, "she laughs", 2.0)],
+        "sfx": [
+            ("sfx-2364.mp3", "Life is busy.", 0.3, 0.5),
+            ("sfx-1492.mp3", "two buttons + toggle", 1.4, 0.6),
+            ("sfx-2364.mp3", "Coming soon.", BEAT, 0.5),
+            ("sfx-2364.mp3", "Coming soon.", 2 * BEAT, 0.5),
+            ("sfx-1485.mp3", "Coming soon.", 3 * BEAT, 0.9),
+        ],
+    },
+}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("draft"); ap.add_argument("coming"); ap.add_argument("out")
+    ap.add_argument("--cut", default="teaser10", choices=sorted(CUTS))
     ap.add_argument("--music", default=os.path.join(HERE, "..", "flow-b", "assets", "music.mp3"))
     ap.add_argument("--sfx", default=os.path.join(HERE, "..", "flow-b", "assets"))
     a = ap.parse_args()
+    cut = CUTS[a.cut]
+    segs = cut["segments"]
 
     starts, t = [], 0
-    for s in SEGMENTS:
+    for s in segs:
         starts.append(t); t += s[2]
     total = t / FPS
-    at = {s[3]: f / FPS for s, f in zip(SEGMENTS, starts)}
+    at = {s[3]: f / FPS for s, f in zip(segs, starts)}
 
-    inputs = ["-i", a.draft, "-i", a.coming, "-i", a.music,
-              "-i", f"{a.sfx}/sfx-2364.mp3", "-i", f"{a.sfx}/sfx-1492.mp3", "-i", f"{a.sfx}/sfx-1485.mp3"]
+    def when(x):
+        if isinstance(x, str) and x.startswith("at:"):
+            return at[x[3:]]
+        return x
+
+    inputs = ["-i", a.draft, "-i", a.coming, "-i", a.music]
     idx = {"draft": 0, "coming": 1}
     fc, vl = [], []
-    for i, (src, f0, n, _) in enumerate(SEGMENTS):
+    for i, (src, f0, n, _) in enumerate(segs):
         fc.append(f"[{idx[src]}:v]trim=start_frame={f0}:end_frame={f0 + n},setpts=PTS-STARTPTS,fps={FPS},format=yuv420p[v{i}]")
         vl.append(f"[v{i}]")
     fc.append("".join(vl) + f"concat=n={len(vl)}:v=1:a=0[vout]")
 
-    # Audio
-    tD, tL, tP = at["streamer: listen to me, 50x long, right now"], at["she laughs"], at["That's it. movie night"]
-    tC = at["Coming soon."]
-    bedA_start = 2.179                      # a beat, so trailer 0.0 is on the grid; ends before the drop
-    aud = [
-        f"[2:a]atrim=start={bedA_start}:duration={tD},asetpts=PTS-STARTPTS,afade=t=in:d=0.4,afade=t=out:st={tD - 0.03}:d=0.03,volume=1.15[bA]",
-        f"[0:a]atrim=start={536 / FPS}:duration={87 / FPS},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={87 / FPS - 0.04}:d=0.04,volume=2.4,adelay={int(tD * 1000)}:all=1[d1]",
-        f"[0:a]atrim=start={660 / FPS}:duration={34 / FPS},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={34 / FPS - 0.06}:d=0.06,volume=2.0,adelay={int(tL * 1000)}:all=1[d2]",
-        f"[2:a]atrim=start=11.88:duration={total - tP + 0.025},asetpts=PTS-STARTPTS,afade=t=out:st={total - tP - 1.5}:d=1.5,adelay={int((tP - 0.025) * 1000)}:all=1,volume=1.0[bB]",
-        f"[3:a]asplit=3[k1][k2][k3]",
-        f"[k1]adelay={int((at['Life is busy.'] + 0.3) * 1000)}:all=1,volume=0.5[s1]",
-        f"[k2]adelay={int((tC + 0.488) * 1000)}:all=1,volume=0.5[s2]",
-        f"[k3]adelay={int((tC + 0.976) * 1000)}:all=1,volume=0.5[s3]",
-        f"[4:a]adelay={int((at['two buttons + toggle'] + 1.4) * 1000)}:all=1,volume=0.6[s4]",
-        f"[5:a]adelay={int((tC + 1.463) * 1000)}:all=1,volume=0.9[s5]",
-        "[bA][d1][d2][bB][s1][s2][s3][s4][s5]amix=inputs=9:normalize=0:duration=longest,"
-        f"atrim=duration={total},loudnorm=I=-14:TP=-1:LRA=11,aresample=48000[aout]",
-    ]
-    fc += aud
+    labels = []
+    for i, (ms, ts, dur, fin, fout) in enumerate(cut["beds"]):
+        ts = when(ts)
+        if isinstance(dur, str):
+            dur = at[dur[6:]] - ts
+        elif dur is None:
+            dur = total - ts + 0.025
+        if ts > 0:
+            ts -= 0.025                     # tiny pre-roll so the transient sits on the cut
+        chain = f"[2:a]atrim=start={ms}:duration={dur},asetpts=PTS-STARTPTS"
+        if fin:
+            chain += f",afade=t=in:d={fin}"
+        chain += f",afade=t=out:st={max(0, dur - fout)}:d={fout},adelay={int(ts * 1000)}:all=1[b{i}]"
+        fc.append(chain); labels.append(f"[b{i}]")
+    for i, (f0, n, lab, gain) in enumerate(cut["dialogue"]):
+        d = n / FPS
+        fc.append(f"[0:a]atrim=start={f0 / FPS}:duration={d},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,"
+                  f"afade=t=out:st={d - 0.05}:d=0.05,volume={gain},adelay={int(at[lab] * 1000)}:all=1[d{i}]")
+        labels.append(f"[d{i}]")
+    for i, (fname, lab, off, gain) in enumerate(cut["sfx"]):
+        inputs += ["-i", os.path.join(a.sfx, fname)]
+        fc.append(f"[{3 + i}:a]adelay={int((at[lab] + off) * 1000)}:all=1,volume={gain}[s{i}]")
+        labels.append(f"[s{i}]")
+    fc.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=longest,"
+              f"atrim=duration={total},loudnorm=I=-14:TP=-1:LRA=11,aresample=48000[aout]")
+
     cmd = ["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(fc),
            "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-crf", "16", "-preset", "medium",
            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", a.out]
     subprocess.run(cmd, check=True)
-    for s, f in zip(SEGMENTS, starts):
+    for s, f in zip(segs, starts):
         print(f"{f / FPS:6.2f}-{(f + s[2]) / FPS:6.2f}  {s[3]}  (source {s[0]} {s[1] / FPS:.2f}s)")
     print(f"total {total:.2f}s -> {a.out}")
 
