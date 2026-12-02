@@ -1,6 +1,6 @@
 ---
 name: scene-prompt
-description: Expand a normal one-line video prompt into a locked, sample-density prompt for an AI video model (Veo, Kling, Seedance, Wan, HeyGen, LTX, Muse, Sora, Runway) - every noun pinned with visual modifiers and screen positions, every risk locked with its exception, every second of action timed - using only the blocks the scene needs, so a landscape gets no face lock and an abstract loop gets no camera holder. Thirteen scenarios with full before-and-after expansions (POV, calm talking head, creator "yapping" talking head with script and voice, two people, product, macro and food, landscape, action, 3D character, 2D and painterly, stop-motion, abstract loops, morphs) plus routing for text and UI, reusable {slot} templates for recurring AI-persona series, and the full AI-character and UGC-style brand video workflow (mood board, persona sheet, character still, talking video, edit) with testimonial rules. Also plans seams for multi-generation takes and the join. Use whenever someone wants to generate footage or animation with a video model, asks to make a prompt "more specific", "more detailed" or "like this one", wants to write or fix a text-to-video or image-to-video prompt, keep a character, product or style consistent, wants to create an AI character, AI creator or AI UGC video (Arcads or similar), or asks why a generated clip drifted, lost a prop, changed a face or cut badly.
+description: Expand a normal one-line video prompt into a locked, sample-density prompt for an AI video model (Veo, Kling, Seedance, Wan, HeyGen, LTX, Muse, Sora, Runway) - every noun pinned with visual modifiers and screen positions, every risk locked with its exception, every second of action timed - using only the blocks the scene needs, so a landscape gets no face lock and an abstract loop gets no camera holder. Fourteen scenarios with full before-and-after expansions (living stills, POV, calm talking head, creator "yapping" talking head with script and voice, two people, product, macro and food, landscape, action, 3D character, 2D and painterly, stop-motion, abstract loops, morphs) plus routing for text and UI, reusable {slot} templates for recurring AI-persona series, and the full AI-character and UGC-style brand video workflow (mood board, persona sheet, character still, talking video, edit) with testimonial rules. Also plans seams for multi-generation takes and the join. Use whenever someone wants to generate footage or animation with a video model, asks to make a prompt "more specific", "more detailed" or "like this one", wants to write or fix a text-to-video or image-to-video prompt, keep a character, product or style consistent, wants a character sheet, a still or keyframe, or to animate an illustration, wants to create an AI character, AI creator or AI UGC video (Arcads or similar), or asks why a generated clip drifted, lost a prop, changed a face or cut badly.
 ---
 
 # Scene prompt
@@ -19,6 +19,7 @@ References:
 - `references/seams.md`: splitting one take across generations
 - `references/vocabulary.md`: viewpoints, moves, light, looks, verbs
 - `references/failure-modes.md`: symptom, cause, fix
+- `references/stills.md`: still-image prompts (keyframes, character turnaround sheets, scene stills edited from a sheet, slide photos) and the edit-don't-regenerate rule
 - `references/character-and-ugc.md`: building a recurring AI character (mood board, persona sheet, character still, reference set) and the UGC-style brand video workflow, with the testimonial rules
 
 If the shot belongs to a film, `/creative-director` decides the beat first.
@@ -53,6 +54,7 @@ Pick one. Read its file before expanding; its example is the density target.
 | 12 | `12-morph-transition.md` | One thing becoming another |
 | 13 | `13-text-and-ui.md` | Routed to code; in-world text when unavoidable |
 | 14 | `14-creator-talking.md` (character first: `character-and-ugc.md`) | Creator "yapping" to their phone with a script: lively face and hands, voice, a reusable `{image1}` / `{script}` template for a series |
+| 15 | `15-living-still.md` | Animating an approved still or illustration: small subject motion, background alive, stays on-model |
 
 A shot that seems to be two scenarios is two shots. Cut between them.
 

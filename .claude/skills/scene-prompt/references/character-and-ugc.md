@@ -68,7 +68,7 @@ From this, write three strings and never edit them again:
 
 ## Stage 3: Character image
 
-A still is not a video: no timing, no camera move, no script. Its blocks are **format, shot, subject, wardrobe, setting, light, expression and pose, look, requirements, intent.** Same density rules as every prompt here.
+A still is not a video: no timing, no camera move, no script. Its blocks are **format, shot, subject, wardrobe, setting, light, expression and pose, look, requirements, intent** (`stills.md`). Same density rules as every prompt here, and the same rule after approval: every new image is an edit of the approved one, never a fresh prompt.
 
 ```text
 Vertical 4:5 photo, a candid frame from an iPhone front-camera video, medium-wide seated shot from slightly below eye level, generous empty space above her head.
