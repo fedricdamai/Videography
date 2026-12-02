@@ -12,3 +12,6 @@ examples/**/check.png
 
 # Licensed fonts (Staff trial files): supply locally, do not commit
 examples/**/staff-*.otf
+
+# Generated music (rebuild with examples/adi-uae-55-flag/make_audio.py)
+*.m4a
