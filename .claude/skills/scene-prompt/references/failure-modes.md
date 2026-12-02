@@ -22,4 +22,21 @@ Generate again only for a fault you can name. Find it here, apply the fix, try o
 | Beats come late or get skipped | Too many beats, or the last ones got dropped | Two to four beats per 10 s; shorten the prompt so the end survives |
 | Extra people appear in the background | Depth with nothing in it | "the corridor behind her is empty" |
 | Text, signs or logos turn to gibberish | Models can't spell reliably | Remove signs from the scene, or add text later in HyperFrames |
+| Product changes shape mid-orbit | No product seed, or the move is too big | Seed from a real photo or render; PRODUCT LOCK; orbit 60 degrees, not 360 |
+| Label turns to gibberish | The model is drawing text | NO TEXT lock; generate a blank product and add the label in code |
+| Reflections show a studio or a person | The model fills reflections with its training | Name what the reflection shows: "reflects only a soft white softbox" |
+| Liquid looks like jelly or smoke | Physics not named | PHYSICS lock naming the real material and its speed |
+| Buildings or hills melt during a drone move | Move too fast, landmarks unnamed | GEOGRAPHY lock with screen positions; slower move |
+| Horizon tilts | Drone or crane move without a level | "horizon stays level in every frame" |
+| Animated character slides toward a generic studio look | Style named by vibe, not by rules | Name the medium's rules (materials, proportions, line); seed from a character sheet |
+| Animation turns semi-photoreal | Photoreal words leaked into a made look | Remove device, pore and lens words; STYLE LOCK |
+| Clay or stop-motion looks like smooth CGI | Frame-rate feel missing | "12 frames per second, frame-to-frame jitter, fingerprints in the clay" |
+| 2D line or palette wobbles | No line or palette rule | LINE and PALETTE locks with the exact colors |
+| Abstract shot turns to mush | Too many forms, no flow | One material, 2 to 3 colors, one direction of flow |
+| Faces or letters hide in abstract forms | Pareidolia in the model | "purely abstract forms; no faces, figures or letters" |
+| Loop jumps when it repeats | Last frame doesn't match first | LOOP lock; give the same frame as first and last; or crossfade in HyperFrames |
+| Morph fades instead of transforming | Model took the easy path | "one continuous transformation, no fade, no cut"; name what becomes what |
+| Morph invents a third object | Start and end don't share composition | Match position, size and angle of the main shape in both frames |
+| Two people swap faces or sides | Identities too alike, sides unnamed | SIDES lock; make them differ in two obvious ways; one acts per beat |
+| Limbs fuse or wheels spin backwards at speed | Real-time fast action | Slow motion; ANATOMY or MECHANICS lock; one action per take |
 | Refused for content policy | Wording reads as unsafe | One reworded try that states adults and the non-explicit action plainly; then stop and ask |
