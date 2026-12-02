@@ -26,7 +26,7 @@ Client note on v1 (skyline footage + logo): "basic and bad, you can't tell it's 
 | Hero shape | The ADI diamond | Carries the only cut, sits in the logo at the close |
 | Material | The symbol gradient, blue to orange | Fills the 55, rides the diamond wipe |
 | Accent | Orange #FE7109 | Brand accent |
-| Display face | Anton (closest open match to the brand's condensed caps) | One face |
+| Display face | Staff XXX Condensed Bold (brand typeface; labels Staff XX Condensed, body Staff) | Brand guideline v1, Section 04 |
 | Sync | Action (silent story; music added in-app if wanted) | |
 | Void / joke | None / none | |
 

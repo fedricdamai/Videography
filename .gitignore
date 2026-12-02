@@ -9,3 +9,6 @@ examples/**/check.png
 .venv/
 *.mp3
 *.wav
+
+# Licensed fonts (Staff trial files): supply locally, do not commit
+examples/adi-uae-55/assets/fonts/staff-*.otf
