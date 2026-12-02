@@ -1,12 +1,12 @@
 # Scene brief
 
-One page, filled before any prompt. Rules: `../SKILL.md`. Playbook per kind of shot: `../references/scenarios.md`. Skip rows that don't apply to the scenario; don't skip the scenario row.
+One page, filled before any prompt. Rules: `../SKILL.md`. How to expand: `../references/expansion.md`. Playbook and full example per kind of shot: `../references/scenarios/`. Skip rows that don't apply to the scenario; don't skip the scenario row.
 
 ## Route and gate
 
 | Check | Answer |
 |---|---|
-| **Scenario** (1 to 13 from `scenarios.md`) | |
+| **Scenario** (1 to 13, a file in `references/scenarios/`) | |
 | Anything here a model shouldn't draw? (text, UI, logo, chart: build those in code) | |
 | People: fictional, or real with written permission? | |
 | Every person reads as an adult? | |

@@ -1,6 +1,6 @@
 # Anatomy of a scene prompt
 
-Ten blocks, always in this order. Not every scenario uses all ten: a landscape has no performance lock, an abstract loop has no space in the room sense, a flat 2D shot has no camera move. `scenarios.md` says which blocks each kind of shot needs. The examples below come from a POV shot because it uses all ten; each block notes how it changes for other scenarios.
+Ten blocks, always in this order. Not every scenario uses all ten: a landscape has no performance lock, an abstract loop has no space in the room sense, a flat 2D shot has no camera move. Each file in `scenarios/` opens with the block map for that kind of shot; `expansion.md` says how to choose. The examples below come from a POV shot because it uses all ten; each block notes how it changes for other scenarios.
 
 The order matters. Models weight the start of a prompt most and drop clauses from the end first, so the things that set the whole frame come first and the things that only matter late come last, restated where they matter.
 
