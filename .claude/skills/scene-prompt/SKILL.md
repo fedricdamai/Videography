@@ -1,6 +1,6 @@
 ---
 name: scene-prompt
-description: Expand a normal one-line video prompt into a locked, sample-density prompt for an AI video model (Veo, Kling, Seedance, Wan, HeyGen, LTX, Muse, Sora, Runway) - every noun pinned with visual modifiers and screen positions, every risk locked with its exception, every second of action timed - using only the blocks the scene needs, so a landscape gets no face lock and an abstract loop gets no camera holder. Thirteen scenarios with full before-and-after expansions (POV, calm talking head, creator "yapping" talking head with script and voice, two people, product, macro and food, landscape, action, 3D character, 2D and painterly, stop-motion, abstract loops, morphs) plus routing for text and UI, and reusable {slot} templates for recurring AI-persona series. Also plans seams for multi-generation takes and the join. Use whenever someone wants to generate footage or animation with a video model, asks to make a prompt "more specific", "more detailed" or "like this one", wants to write or fix a text-to-video or image-to-video prompt, keep a character, product or style consistent, or asks why a generated clip drifted, lost a prop, changed a face or cut badly.
+description: Expand a normal one-line video prompt into a locked, sample-density prompt for an AI video model (Veo, Kling, Seedance, Wan, HeyGen, LTX, Muse, Sora, Runway) - every noun pinned with visual modifiers and screen positions, every risk locked with its exception, every second of action timed - using only the blocks the scene needs, so a landscape gets no face lock and an abstract loop gets no camera holder. Thirteen scenarios with full before-and-after expansions (POV, calm talking head, creator "yapping" talking head with script and voice, two people, product, macro and food, landscape, action, 3D character, 2D and painterly, stop-motion, abstract loops, morphs) plus routing for text and UI, reusable {slot} templates for recurring AI-persona series, and the full AI-character and UGC-style brand video workflow (mood board, persona sheet, character still, talking video, edit) with testimonial rules. Also plans seams for multi-generation takes and the join. Use whenever someone wants to generate footage or animation with a video model, asks to make a prompt "more specific", "more detailed" or "like this one", wants to write or fix a text-to-video or image-to-video prompt, keep a character, product or style consistent, wants to create an AI character, AI creator or AI UGC video (Arcads or similar), or asks why a generated clip drifted, lost a prop, changed a face or cut badly.
 ---
 
 # Scene prompt
@@ -19,14 +19,15 @@ References:
 - `references/seams.md`: splitting one take across generations
 - `references/vocabulary.md`: viewpoints, moves, light, looks, verbs
 - `references/failure-modes.md`: symptom, cause, fix
+- `references/character-and-ugc.md`: building a recurring AI character (mood board, persona sheet, character still, reference set) and the UGC-style brand video workflow, with the testimonial rules
 
 If the shot belongs to a film, `/creative-director` decides the beat first.
 
 ## 1. Gate
 
-- **People.** A real person's face, voice or body needs their written permission (CLAUDE.md). Without it, the subject is a generated, fictional person. Say so once and move on.
+- **People.** A real person's face, voice or body needs their written permission (CLAUDE.md). Without it, the subject is a generated, fictional person. A photo found online (Pinterest, Instagram, stock with a face) is a real person: use it for mood, setting and wardrobe, never as the identity reference. Say so once and move on.
 - **Adults only.** Every person reads as an adult. Romantic shots stay non-explicit.
-- **No deception.** No fake news footage, fake testimonials, real brands' products or people shown doing what they don't do. Realistic AI people posted as real creators carry the platform's AI-generated label and never give fake reviews or endorsements.
+- **No deception.** No fake news footage, fake testimonials, real brands' products or people shown doing what they don't do. Realistic AI people posted as real creators carry the platform's AI-generated label. In brand videos they are brand characters: they show, explain and react, and never claim time used, personal results, or to be a customer (FTC testimonial rule; `references/character-and-ugc.md`).
 
 ## 2. Route
 
@@ -51,7 +52,7 @@ Pick one. Read its file before expanding; its example is the density target.
 | 11 | `11-abstract-loop.md` | Backgrounds under type, brand loops |
 | 12 | `12-morph-transition.md` | One thing becoming another |
 | 13 | `13-text-and-ui.md` | Routed to code; in-world text when unavoidable |
-| 14 | `14-creator-talking.md` | Creator "yapping" to their phone with a script: lively face and hands, voice, a reusable `{image1}` / `{script}` template for a series |
+| 14 | `14-creator-talking.md` (character first: `character-and-ugc.md`) | Creator "yapping" to their phone with a script: lively face and hands, voice, a reusable `{image1}` / `{script}` template for a series |
 
 A shot that seems to be two scenarios is two shots. Cut between them.
 
@@ -119,6 +120,6 @@ Deliver in this order:
 5. **The prompt(s)**, one fenced block per generation, at sample density
 6. **Seed-frame and join notes**
 
-For a recurring series, also deliver the prompt as a template with `{slots}` for what changes per episode.
+For a recurring series, also deliver the prompt as a template with `{slots}` for what changes per episode. For a new AI character, deliver the persona sheet, the character-still prompt and the three locked strings first (`references/character-and-ugc.md`).
 
 Save it as `prompts/<shot>.md` inside the video's project folder (`examples/<project>/`). Keyframes, seed PNGs and generated clips are source footage and stay out of git. The brief template (`templates/scene-brief.md`) is for long shoots with many shots; for one shot, the block map and assumptions are enough.

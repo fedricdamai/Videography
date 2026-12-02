@@ -30,7 +30,7 @@ What it leaves open, and what expansion fixes:
 
 ## Questions to answer
 
-- Who is `{image1}`? A generated person, or a real person with written permission. Nobody else.
+- Who is `{image1}`? A generated person, or a real person with written permission. Nobody else. To build a new character (mood board, persona sheet, still, reference set), follow `../character-and-ugc.md` first.
 - Which hand holds the mic or phone or product, and which gestures?
 - Pose: which knee, which way the chair is angled?
 - Script length: at a conversational 2.5 words per second, 15 s holds about 32 to 38 words. Longer scripts get rushed or cut.
@@ -47,7 +47,7 @@ What it leaves open, and what expansion fixes:
 
 ## Disclosure
 
-Realistic AI people posted as if they were real creators must carry the platform's AI-generated label, and never deliver fake reviews, testimonials or endorsements. Same gate as every other scenario.
+Realistic AI people posted as if they were real creators must carry the platform's AI-generated label. In brand videos the character shows, explains and reacts; it never claims time used, personal results, or to be a customer. Rules and line rewrites: `../character-and-ugc.md`.
 
 ## The template
 
