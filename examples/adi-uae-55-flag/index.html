@@ -122,10 +122,9 @@
     tl.to("#cam", { scale: S_END, duration: 1.1, ease: "power3.inOut" }, 3.0);
     tl.to("#ui", { opacity: 0, duration: 0.45, ease: "power1.in" }, 3.05);
 
-    // 3. hand over to the identical full-frame clip, then let the shot settle back to 1:1
+    // 3. hand over to the identical full-frame clip and hold that framing: one zoom in, no zoom out
     tl.set("#full", { opacity: 0, scale: MATCH }, 0);
     tl.set("#full", { opacity: 1 }, 4.1);
-    tl.to("#full", { scale: 1, duration: 1.3, ease: "power2.out" }, 4.1);
     tl.set("#wash", { opacity: 0 }, 0);
     tl.to("#wash", { opacity: 1, duration: 0.8, ease: "power1.out" }, 4.3);
 
