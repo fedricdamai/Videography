@@ -2,11 +2,16 @@
 
 The person writes one line. The model needs three hundred words. This file is how to get from one to the other without guessing and without padding.
 
-The benchmark is the hotel-hallway POV prompt the person shared: two generations, about 350 words each, every noun pinned, every risk locked, every second accounted for. Every prompt this skill writes should be that dense. Not that long for its own sake: dense. If a word isn't visual, timed, positional or a lock, it goes.
+There are two benchmarks, and they're dense in different ways. Use the one that matches the shot:
+
+- **Choreographed** (the hotel-hallway POV, `scenarios/01`): a short take where action is the point. Every second is a timed beat.
+- **Behavioral** (the "yapping" creator talking head, `scenarios/14`): a script fills the take, so the words set the timing; the prompt describes behavior, voice and rules, then closes with REQUIREMENTS and INTENT.
+
+The first benchmark, the hotel-hallway POV prompt the person shared, is two generations, about 350 words each, every noun pinned, every risk locked, every second accounted for. Every prompt this skill writes should be that dense. Not that long for its own sake: dense. If a word isn't visual, timed, positional or a lock, it goes.
 
 ## Step 1: Pick the blocks the scene needs
 
-Ten blocks exist (`anatomy.md`). A scene uses a block only if the block has something to guard. Ask one question per block:
+Ten core blocks and two closers exist (`anatomy.md`). A scene uses a block only if the block has something to guard. Ask one question per block:
 
 | Block | Use it when... | Skip it when... |
 |---|---|---|
@@ -19,7 +24,9 @@ Ten blocks exist (`anatomy.md`). A scene uses a block only if the block has some
 | Look | Always; photoreal or made, never both | Never |
 | Action | Always; actors can be light, liquid, weather, camera | Never |
 | End state | Always | Never |
-| Audio | The target model makes sound | It doesn't, or audio is added later; then write `AUDIO: none` or omit |
+| Voice and audio | The target model makes sound; split into SCRIPT + VOICE & DELIVERY when there's a real script | It doesn't, or audio is added later; then write `AUDIO: none` or omit |
+| Requirements (closer) | The model tends to add captions, music, cuts or filters, or a script must be exact | A short, simple take with none of those risks |
+| Intent (closer) | The prompt is long or busy, or two goals can conflict | Short prompts where nothing competes |
 
 Write the block map down before the prompt: `Using: Format, Viewpoint (mounted), Space, Subject (product), PRODUCT LOCK, NO TEXT LOCK, SURFACE LOCK, Look (photoreal studio), Action, End. Skipping: Continuity (one take), POV and FACE (no person), Audio (added later).`
 
@@ -61,7 +68,7 @@ For each kept block, answer these. If the person didn't say, choose a sensible d
 
 ## Step 4: Write it in the sample's grammar
 
-Ten habits from the sample. Use every one that applies.
+Habits from both benchmarks. Use every one that applies.
 
 1. **Every noun gets a visual modifier.** `a dark wooden door`, not `a door`. `round rose-gold glasses`, not `glasses`.
 2. **Every position is in screen terms.** `on the LEFT side of the frame`, `from lower-left`, `to the RIGHT`.
@@ -73,6 +80,10 @@ Ten habits from the sample. Use every one that applies.
 8. **Name the failure as the lock's title.** `GLASSES LOCK`, `PRESENCE LOCK`, `FACE LOCK: her face never drifts Western or into a different person`. Short, scannable, one per line.
 9. **Beats are seconds, actor, verb, detail.** `0-2.5s his right hand rises and gently touches the side of her NECK; she smiles shyly and her hand rises to hold his hand there.` Both actors accounted for in each beat.
 10. **The look names what it is and what it is not.** `real phone video look: warm amber light, soft focus, natural skin texture, no studio light, no sharpening.`
+11. **Personality becomes behavior.** "Charismatic and playful" becomes eyebrows lifting on surprising words, a smile breaking mid-sentence, an open palm when explaining. Give the free hand a side and a rest position.
+12. **Scripts come with rules.** Exact words in quotes, "word for word", "starts speaking within the first half second", "no invented, repeated or skipped words", and a voice described by pace, breath and what it must not sound like.
+13. **Close with REQUIREMENTS and INTENT.** Output-level "no"s (captions, music, cuts, filters) live in one list at the end; one sentence says what it must feel like and what wins if something has to give.
+14. **Slots for series.** When the same look repeats across episodes, write `{image1}`, `{script}`, `{product}` slots and lock everything else once.
 
 ## Step 5: Density check
 
@@ -82,7 +93,8 @@ Read the prompt against the person's original line. Every word of theirs should 
 - [ ] Any position without LEFT, RIGHT, center, foreground or background? Fix.
 - [ ] Any state without a duration? Fix.
 - [ ] Any lock without its exception, where an exception exists? Fix.
-- [ ] Any beat without seconds, or with an actor doing nothing? Fix.
+- [ ] Choreographed: any beat without seconds, or with an actor doing nothing? Behavioral: any personality adjective not turned into a visible behavior, or a hand without a side? Fix.
+- [ ] Script: within about 2.5 words per second of take, with the word-for-word rules? Fix.
 - [ ] Is the most important locked element in at least two blocks, including the end? Fix.
 - [ ] Any sentence that isn't visual, positional, timed or a lock? Cut it.
 - [ ] Any block present that guards nothing in this scene (a FACE LOCK on a landscape)? Cut it.

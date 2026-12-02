@@ -1,11 +1,11 @@
 ---
 name: scene-prompt
-description: Expand a normal one-line video prompt into a locked, sample-density prompt for an AI video model (Veo, Kling, Seedance, HeyGen, LTX, Muse, Sora, Runway) - every noun pinned with visual modifiers and screen positions, every risk locked with its exception, every second of action timed - using only the blocks the scene needs, so a landscape gets no face lock and an abstract loop gets no camera holder. Twelve scenarios with full before-and-after expansions (POV, talking head, two people, product, macro and food, landscape, action, 3D character, 2D and painterly, stop-motion, abstract loops, morphs) plus routing for text and UI. Also plans seams for multi-generation takes and the join. Use whenever someone wants to generate footage or animation with a video model, asks to make a prompt "more specific", "more detailed" or "like this one", wants to write or fix a text-to-video or image-to-video prompt, keep a character, product or style consistent, or asks why a generated clip drifted, lost a prop, changed a face or cut badly.
+description: Expand a normal one-line video prompt into a locked, sample-density prompt for an AI video model (Veo, Kling, Seedance, Wan, HeyGen, LTX, Muse, Sora, Runway) - every noun pinned with visual modifiers and screen positions, every risk locked with its exception, every second of action timed - using only the blocks the scene needs, so a landscape gets no face lock and an abstract loop gets no camera holder. Thirteen scenarios with full before-and-after expansions (POV, calm talking head, creator "yapping" talking head with script and voice, two people, product, macro and food, landscape, action, 3D character, 2D and painterly, stop-motion, abstract loops, morphs) plus routing for text and UI, and reusable {slot} templates for recurring AI-persona series. Also plans seams for multi-generation takes and the join. Use whenever someone wants to generate footage or animation with a video model, asks to make a prompt "more specific", "more detailed" or "like this one", wants to write or fix a text-to-video or image-to-video prompt, keep a character, product or style consistent, or asks why a generated clip drifted, lost a prop, changed a face or cut badly.
 ---
 
 # Scene prompt
 
-The person writes one line. The model needs every gap filled, or it fills them with its own average: the average face, the average light, the average camera, the average 3D style. This skill turns the one line into a prompt as dense as the benchmark: the hotel-hallway POV prompt the person shared, about 350 words per generation, nothing left to chance.
+The person writes one line. The model needs every gap filled, or it fills them with its own average: the average face, the average light, the average camera, the average 3D style. This skill turns the one line into a prompt as dense as the two benchmarks the person shared: the hotel-hallway POV (choreographed: every second a timed beat) and the creator talking head (behavioral: a script sets the timing, the prompt sets behavior, voice and hard rules).
 
 Dense means pinned, not padded. Every word is visual, positional, timed or a lock. And only the blocks the scene needs: a perfume bottle gets no FACE LOCK, a drone shot gets no camera holder, an abstract loop gets no room.
 
@@ -13,9 +13,9 @@ Work in this order: **gate, route, scenario, expand, seams, check, generate, joi
 
 References:
 
-- `references/expansion.md`: **the core.** Block selection, the specificity ladder, the questions per block, the ten habits of the sample's grammar, the density check
+- `references/expansion.md`: **the core.** Block selection, the specificity ladder, the questions per block, the habits of both benchmark prompts, the density check
 - `references/scenarios/`: one file per kind of shot, each with its block map, its questions, its traps, and a full before-and-after expansion at sample density
-- `references/anatomy.md`: what each of the ten blocks does and why the order matters
+- `references/anatomy.md`: what each of the ten blocks and two closers does and why the order matters
 - `references/seams.md`: splitting one take across generations
 - `references/vocabulary.md`: viewpoints, moves, light, looks, verbs
 - `references/failure-modes.md`: symptom, cause, fix
@@ -26,7 +26,7 @@ If the shot belongs to a film, `/creative-director` decides the beat first.
 
 - **People.** A real person's face, voice or body needs their written permission (CLAUDE.md). Without it, the subject is a generated, fictional person. Say so once and move on.
 - **Adults only.** Every person reads as an adult. Romantic shots stay non-explicit.
-- **No deception.** No fake news footage, fake testimonials, real brands' products or people shown doing what they don't do.
+- **No deception.** No fake news footage, fake testimonials, real brands' products or people shown doing what they don't do. Realistic AI people posted as real creators carry the platform's AI-generated label and never give fake reviews or endorsements.
 
 ## 2. Route
 
@@ -39,7 +39,7 @@ Pick one. Read its file before expanding; its example is the density target.
 | # | File | Use for |
 |---|---|---|
 | 1 | `01-pov-handheld.md` | A person filmed by someone in the scene: boyfriend, friend, UGC |
-| 2 | `02-talking-to-camera.md` | Presenter, founder, explainer, avatar |
+| 2 | `02-talking-to-camera.md` | Calm presenter, founder, explainer: still hands, steady eye line |
 | 3 | `03-two-people.md` | Dialogue, handoffs, couples, staff and customer |
 | 4 | `04-product-hero.md` | A product turning, lit, revealed |
 | 5 | `05-macro-food-materials.md` | Pours, drips, textures, cooking |
@@ -51,6 +51,7 @@ Pick one. Read its file before expanding; its example is the density target.
 | 11 | `11-abstract-loop.md` | Backgrounds under type, brand loops |
 | 12 | `12-morph-transition.md` | One thing becoming another |
 | 13 | `13-text-and-ui.md` | Routed to code; in-world text when unavoidable |
+| 14 | `14-creator-talking.md` | Creator "yapping" to their phone with a script: lively face and hands, voice, a reusable `{image1}` / `{script}` template for a series |
 
 A shot that seems to be two scenarios is two shots. Cut between them.
 
@@ -61,8 +62,9 @@ Follow `references/expansion.md`, every time:
 1. **Block map.** Write which blocks you use and which you skip, and why. A block that guards nothing is cut.
 2. **Ladder.** Climb every vague word in the person's line to rung 5: category, kind, parts with visual modifiers, screen positions, duration and rule.
 3. **Questions.** Answer the scenario's questions. What the person didn't say, choose and write down as an assumption.
-4. **Write** in the sample's grammar: visual modifier on every noun, screen positions, durations on every state, "the camera IS / is NOT", locks with their exceptions, entrances with direction and description, key facts repeated in two or three blocks, beats as seconds + actor + verb + detail, look as what it is and what it isn't.
-5. **Density check** (end of `expansion.md`). Fix every miss.
+4. **Pick the performance mode.** Choreographed (timed beats) for short action takes; behavioral (personality as visible behavior, driven by a script) when speech fills the take.
+5. **Write** in the benchmarks' grammar: visual modifier on every noun, screen positions, durations on every state, "the camera IS / is NOT", locks with their exceptions, entrances with direction and description, key facts repeated in two or three blocks, beats as seconds + actor + verb + detail, look as what it is and what it isn't; for scripts, SCRIPT and VOICE & DELIVERY blocks; for long or busy prompts, REQUIREMENTS and INTENT closers.
+6. **Density check** (end of `expansion.md`). Fix every miss.
 
 Length follows density: the sample runs about 350 words per generation and holds, and the scenario examples run 310 to 460. Under 200 words, something is unpinned. Past about 500, models start dropping the end, so cut whatever isn't visual, positional, timed or a lock. (These ranges are working rules from the examples, not published limits.)
 
@@ -83,6 +85,8 @@ One generation is one take of 4 to 10 s (check the model). Longer takes are seve
 - [ ] The most important locked element appears in two or three blocks, including the end
 - [ ] Beats are timed, one verb each, every actor accounted for, adding up to the generated length
 - [ ] One move per take; one look family per shot
+- [ ] Scripts fit about 2.5 words per second and carry the word-for-word rules
+- [ ] Output-level "no"s (captions, music, cuts, filters) sit in REQUIREMENTS; scene-level risks are positive locks
 - [ ] Every seam before an entrance, touch or transformation
 - [ ] Identity string and locks identical, word for word, across every part
 
@@ -114,5 +118,7 @@ Deliver in this order:
 4. **Seam plan**, if more than one generation
 5. **The prompt(s)**, one fenced block per generation, at sample density
 6. **Seed-frame and join notes**
+
+For a recurring series, also deliver the prompt as a template with `{slots}` for what changes per episode.
 
 Save it as `prompts/<shot>.md` inside the video's project folder (`examples/<project>/`). Keyframes, seed PNGs and generated clips are source footage and stay out of git. The brief template (`templates/scene-brief.md`) is for long shoots with many shots; for one shot, the block map and assumptions are enough.

@@ -1,6 +1,6 @@
 # Anatomy of a scene prompt
 
-Ten blocks, always in this order. Not every scenario uses all ten: a landscape has no performance lock, an abstract loop has no space in the room sense, a flat 2D shot has no camera move. Each file in `scenarios/` opens with the block map for that kind of shot; `expansion.md` says how to choose. The examples below come from a POV shot because it uses all ten; each block notes how it changes for other scenarios.
+Ten core blocks, always in this order, plus two closers. Not every scenario uses all of them: a landscape has no performance lock, an abstract loop has no space in the room sense, a flat 2D shot has no camera move. Each file in `scenarios/` opens with the block map for that kind of shot; `expansion.md` says how to choose. The examples below come from a POV shot because it uses all ten; each block notes how it changes for other scenarios.
 
 The order matters. Models weight the start of a prompt most and drop clauses from the end first, so the things that set the whole frame come first and the things that only matter late come last, restated where they matter.
 
@@ -106,6 +106,8 @@ Name the medium (stylized 3D, 2D cel, watercolor, clay, paper cut-out, abstract 
 
 Seconds, actor, one verb, the detail that makes it visual. Entry direction for anything that enters (`from lower-left`). Two to four beats per 10 s; a fifth beat gets dropped or rushed. Speech: about 2.5 words per second at most, and short lines, or lips go wrong.
 
+**Two modes.** The above is **choreographed**: timed beats, right for short takes where the action is the point. When a spoken script fills the take (scenario 14), the words set the timing and seconds would fight them. Use **behavioral** mode instead: who they are in visible terms (`talks like she's telling a close friend something she just found out`), a face inventory (blinks, eyebrows lifting on surprising words, a smile breaking mid-sentence, a glance away and back), a hand inventory with sides (`LEFT hand: a pinch when precise, an open palm when explaining`), a rest position between gestures, and "no gesture repeats more than twice". Then tie it to the words: `gestures land on the meaning of the script`.
+
 Without a performer the beats still have actors: light (`0-3s a band of light slides across the bottle from LEFT to RIGHT`), weather (`fog lifts off the river`), material (`the honey folds over itself and settles`), the camera itself (`the drone crests the ridge and the valley opens`). Animated characters act in key poses (`0-2s crouches, ears flat. 2-4s springs up, arms wide`). Abstract shots name the flow (`ribbons drift upward and curl RIGHT, then slow`).
 
 ## 9. End state
@@ -114,14 +116,32 @@ Without a performer the beats still have actors: light (`0-3s a band of light sl
 
 Restate where everything is. This is the frame the next seam may seed from, and the frame most likely to have drifted.
 
-## 10. Audio
+## 10. Voice and audio
 
 `AUDIO: she speaks softly and sweetly in Indonesian, close to the phone mic; quiet hotel corridor hum; no music.`
 
-Only for models that make sound. Put the actual words in quotes when the model can speak them. Say "no music" when you want none, or many models add a bed.
+Only for models that make sound. Say "no music" when you want none, or many models add a bed.
+
+When there's a real script, split it into two blocks:
+
+- **SCRIPT:** `she starts speaking within the first half second and says exactly this, word for word: "..."`. About 2.5 words per second of take, minus half a second at each end.
+- **VOICE & DELIVERY:** a new voice (age, accent, energy), pace, intonation, breaths, pitch on surprises, and what it must not sound like (`never reading or selling`). Then sync: `lips in exact sync; expressions and gestures land on the meaning of the words`.
+
+## 11. Requirements (closer)
+
+`REQUIREMENTS: exactly 15 seconds; only the script, no invented, repeated or skipped words; no on-screen text, subtitles or captions; no music; no cuts, graphics or B-roll.`
+
+A short hard list at the end for **output-level** rules: duration, script fidelity, captions, music, cuts, filters. These are things the model adds by default and that aren't part of the scene, so naming them doesn't plant them. Things inside the scene (his face, a second cup) still get positive locks, not a "no" here. Because it sits at the end, this list also re-anchors the essentials where long prompts lose clauses.
+
+## 12. Intent (closer)
+
+`INTENT: a real creator's spontaneous Reel from her armchair at night. If anything has to give, keep in this order: her identity, the lip sync, the natural gestures, then the phone look.`
+
+One sentence of what the result must feel like, then a priority order. The model makes trade-offs either way; this tells it which. Use it for any long or busy prompt.
 
 ## What to cut
 
+- **Personality adjectives.** "Charismatic, confident, expressive" can't be rendered; the behaviors that show them can.
 - **Adjective stacks.** "Stunning, gorgeous, beautiful woman" adds nothing a model can render and pushes it toward the stock-photo average.
 - **Lens jargon that fights the device.** "85 mm f/1.2" in a phone-POV prompt contradicts "phone video". Pick one.
 - **Words you need spelled.** Text, labels, logos and UI go on in code (`/kinetic-type`, `/stageshow`), not in the prompt.

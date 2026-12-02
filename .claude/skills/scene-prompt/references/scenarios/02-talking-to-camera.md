@@ -1,6 +1,6 @@
 # 2. Talking to camera
 
-**Use for:** a presenter, founder, teacher or host speaking straight to the lens. Fictional people, or real ones with written permission.
+**Use for:** a calm presenter, founder, teacher or host speaking straight to the lens, hands still. Fictional people, or real ones with written permission. For a lively creator who gestures, glances away and "yaps" to their phone, use `14-creator-talking.md`.
 
 ## Block map
 

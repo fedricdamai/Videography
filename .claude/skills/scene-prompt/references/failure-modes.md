@@ -39,4 +39,11 @@ Generate again only for a fault you can name. Find it here, apply the fix, try o
 | Morph invents a third object | Start and end don't share composition | Match position, size and angle of the main shape in both frames |
 | Two people swap faces or sides | Identities too alike, sides unnamed | SIDES lock; make them differ in two obvious ways; one acts per beat |
 | Limbs fuse or wheels spin backwards at speed | Real-time fast action | Slow motion; ANATOMY or MECHANICS lock; one action per take |
+| Invented, skipped or repeated words | Script too long, or no fidelity rule | About 2.5 words per second; "word for word, no invented, repeated or skipped words" in SCRIPT and REQUIREMENTS |
+| Late start, dead air at the top | No start rule | "starts speaking within the first half second" |
+| Talking head looks frozen or robotic | Choreographed beats or "hands still" on a lively creator | Behavioral mode: face and hand inventory, rest position, "no gesture repeats more than twice" |
+| Same gesture loops | Inventory too short | Three or more distinct gestures, each tied to a kind of moment |
+| Held mic or product switches hands | Side never named | Lock it to a hand by side, "never switches hands" |
+| Sounds like an ad read | Delivery described by quality, not by contrast | "talking to a friend, never reading or selling"; breaths; filler words in the script |
+| Captions or music appear | Output defaults | REQUIREMENTS closer: no subtitles, captions or music |
 | Refused for content policy | Wording reads as unsafe | One reworded try that states adults and the non-explicit action plainly; then stop and ask |
