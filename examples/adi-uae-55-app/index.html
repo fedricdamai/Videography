@@ -1,0 +1,179 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    /* ADI brand family: Staff (R-Typography) */
+    @font-face { font-family: "Staff XXX Condensed"; src: url("assets/fonts/staff-xxx-condensed-bold.otf") format("opentype"); font-weight: 700; }
+    @font-face { font-family: "Staff XX Condensed"; src: url("assets/fonts/staff-xx-condensed-semibold.otf") format("opentype"); font-weight: 600; }
+    @font-face { font-family: "Staff"; src: url("assets/fonts/staff-regular.otf") format("opentype"); font-weight: 400; }
+    @font-face { font-family: "Staff"; src: url("assets/fonts/staff-medium.otf") format("opentype"); font-weight: 500; }
+
+    /* ADI Chain palette (brand guideline v1, Section 03) */
+    :root { --navy: #0E1A3A; --ink: #071026; --orange: #F2622E; --blue: #2A4BFF; --paper: #F5EFE2; --mute: rgba(245,239,226,0.56); --line: rgba(245,239,226,0.10); }
+    html, body { margin: 0; background: var(--ink); }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Staff", sans-serif; color: var(--paper); }
+
+    #ground { position: absolute; inset: 0;
+      background:
+        radial-gradient(75% 45% at 0% 0%, rgba(242,98,46,0.30) 0%, rgba(90,26,31,0.18) 45%, rgba(7,16,38,0) 75%),
+        linear-gradient(180deg, var(--ink) 0%, var(--navy) 100%); }
+    #dots { position: absolute; inset: 0; opacity: 0.09;
+      background-image: radial-gradient(circle, var(--paper) 1.4px, transparent 1.6px); background-size: 36px 36px; }
+
+    /* headline block, above the phone in the final frame */
+    #logo { position: absolute; left: 96px; top: 290px; height: 60px; }
+    #head { position: absolute; left: 96px; right: 60px; top: 446px;
+      font-family: "Staff XXX Condensed", sans-serif; font-weight: 700; font-size: 170px; line-height: 0.92; }
+    #head span { display: block; }
+    #h2 { color: var(--orange); }
+    #eyebrow { position: absolute; left: 96px; top: 392px; font-family: "Staff XX Condensed", sans-serif; font-weight: 600;
+      font-size: 34px; letter-spacing: 0.08em; color: var(--orange); }
+
+    /* phone: real proportions, bleeds off the bottom in the final frame */
+    #cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 1480px; }
+    #phone { position: absolute; left: 240px; top: 860px; width: 600px; height: 1240px; border-radius: 92px;
+      background: #04070f; box-shadow: 0 0 0 3px #2a3150, 0 40px 120px rgba(0,0,0,0.55); }
+    #screen { position: absolute; inset: 16px; border-radius: 76px; overflow: hidden; background: var(--ink); }
+    #island { position: absolute; left: 50%; top: 22px; width: 150px; height: 44px; margin-left: -75px; border-radius: 22px; background: #000; z-index: 30; }
+    .status { position: absolute; left: 0; right: 0; top: 26px; height: 40px; padding: 0 50px; display: flex; justify-content: space-between; align-items: center;
+      font-weight: 500; font-size: 26px; z-index: 29; }
+    .status svg { display: block; }
+
+    /* lock screen */
+    #lock { position: absolute; inset: 0;
+      background: radial-gradient(90% 55% at 100% 0%, rgba(242,98,46,0.28), rgba(7,16,38,0) 70%), linear-gradient(180deg, #0a1430, var(--ink)); }
+    #lock-date { position: absolute; left: 0; right: 0; top: 112px; text-align: center; font-weight: 500; font-size: 28px; color: rgba(245,239,226,0.85); }
+    #lock-time { position: absolute; left: 0; right: 0; top: 140px; text-align: center; font-family: "Staff XXX Condensed", sans-serif; font-weight: 700;
+      font-size: 210px; line-height: 1; color: var(--paper); }
+    #notif { position: absolute; left: 22px; right: 22px; top: 560px; height: 132px; border-radius: 34px;
+      background: rgba(245,239,226,0.14); border: 1px solid rgba(245,239,226,0.10); display: flex; align-items: center; gap: 20px; padding: 0 26px; box-sizing: border-box; }
+    .appicon { width: 72px; height: 72px; border-radius: 18px; background: var(--navy); display: flex; align-items: center; justify-content: center; flex: none;
+      box-shadow: inset 0 0 0 1px rgba(245,239,226,0.12); }
+    .appicon img { height: 46px; }
+    #notif .txt { flex: 1; min-width: 0; }
+    #notif .top { display: flex; justify-content: space-between; font-size: 22px; color: var(--mute); }
+    #notif .title { font-weight: 500; font-size: 28px; margin-top: 4px; }
+    #notif .body { font-size: 24px; color: rgba(245,239,226,0.8); margin-top: 2px; }
+
+    .lockbtn { position: absolute; bottom: 70px; width: 96px; height: 96px; border-radius: 50%; background: rgba(245,239,226,0.14);
+      display: flex; align-items: center; justify-content: center; }
+    #btn-l { left: 54px; } #btn-r { right: 54px; }
+
+    /* app: payment receipt */
+    #app { position: absolute; inset: 0; background: var(--navy); }
+    #app-bar { position: absolute; left: 36px; right: 36px; top: 96px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    #app-bar .t { font-weight: 500; font-size: 30px; }
+    #app-bar img { height: 40px; }
+    #pill { position: absolute; left: 0; right: 0; top: 196px; display: flex; justify-content: center; }
+    #pill div { display: flex; align-items: center; gap: 10px; padding: 10px 22px 10px 14px; border-radius: 999px; background: rgba(242,98,46,0.14);
+      color: var(--orange); font-weight: 500; font-size: 26px; }
+    #amount { position: absolute; left: 0; right: 0; top: 262px; display: flex; justify-content: center; }
+    #amount .wrap { position: relative; }
+    #amount .cur { position: absolute; right: 100%; top: 30px; margin-right: 12px; font-family: "Staff XX Condensed", sans-serif; font-weight: 600; font-size: 54px; color: var(--mute); }
+    #amount .val { font-family: "Staff XXX Condensed", sans-serif; font-weight: 700; font-size: 230px; line-height: 1; }
+    #amt-date { position: absolute; left: 0; right: 0; top: 500px; text-align: center; font-size: 26px; color: var(--mute); }
+    #card { position: absolute; left: 30px; right: 30px; top: 568px; border-radius: 34px; background: rgba(245,239,226,0.05); border: 1px solid var(--line); }
+    .row { height: 92px; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; font-size: 27px; }
+    .row + .row { border-top: 1px solid var(--line); }
+    .row .k { color: var(--mute); }
+    .row .v { font-weight: 500; display: flex; align-items: center; gap: 10px; }
+    .row .v img { height: 28px; }
+    #share { position: absolute; left: 30px; right: 30px; bottom: 70px; height: 100px; border-radius: 50px; background: var(--paper); color: var(--navy);
+      display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 30px; }
+    .home { position: absolute; left: 50%; bottom: 18px; width: 200px; height: 7px; margin-left: -100px; border-radius: 4px; background: rgba(245,239,226,0.7); }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="13" data-width="1080" data-height="1920"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="bg" class="clip" data-start="0" data-duration="13" data-track-index="0"><div id="ground"></div><div id="dots"></div></div>
+
+    <div id="cam" class="clip" data-start="0" data-duration="13" data-track-index="1">
+      <div id="phone">
+        <div id="screen">
+          <div id="island"></div>
+          <div class="status">
+            <span>9:41</span>
+            <svg width="96" height="22" viewBox="0 0 96 22"><g fill="#F5EFE2"><rect x="0" y="14" width="5" height="8" rx="1.5"/><rect x="8" y="10" width="5" height="12" rx="1.5"/><rect x="16" y="6" width="5" height="16" rx="1.5"/><rect x="24" y="2" width="5" height="20" rx="1.5"/></g><rect x="50" y="2" width="38" height="19" rx="5.5" fill="none" stroke="#F5EFE2" stroke-opacity=".5" stroke-width="2"/><rect x="53" y="5" width="28" height="13" rx="3" fill="#F5EFE2"/><rect x="90" y="8" width="3" height="7" rx="1.5" fill="#F5EFE2" fill-opacity=".5"/></svg>
+          </div>
+
+          <div id="lock">
+            <div id="lock-date">Wednesday, 2 December</div>
+            <div id="lock-time">9:41</div>
+            <div id="notif">
+              <div class="appicon"><img src="assets/adi-glyph.svg" alt=""></div>
+              <div class="txt">
+                <div class="top"><span>ADI</span><span>now</span></div>
+                <div class="title">AED 55.00 settled</div>
+                <div class="body">Eid Al Etihad payment</div>
+              </div>
+            </div>
+            <div id="btn-l" class="lockbtn"><svg width="34" height="44" viewBox="0 0 34 44"><path d="M7 2h20v8l-5 8v22a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V18l-5-8z" fill="none" stroke="#F5EFE2" stroke-width="3" stroke-linejoin="round"/></svg></div>
+            <div id="btn-r" class="lockbtn"><svg width="44" height="36" viewBox="0 0 44 36"><path d="M4 9h8l4-6h12l4 6h8v24H4z" fill="none" stroke="#F5EFE2" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="20" r="7" fill="none" stroke="#F5EFE2" stroke-width="3"/></svg></div>
+          </div>
+
+          <div id="app">
+            <div id="app-bar">
+              <svg width="22" height="36" viewBox="0 0 22 36"><path d="M18 3 3 18l15 15" fill="none" stroke="#F5EFE2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="t">Payment</span>
+              <img src="assets/adi-glyph.svg" alt="">
+            </div>
+            <div id="pill"><div><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#F2622E"/><path id="tick" d="M8.5 15.5l4.2 4.2 8.8-9" fill="none" stroke="#071026" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Settled</span></div></div>
+            <div id="amount"><span class="wrap"><span class="cur">AED</span><span class="val" id="val">0.00</span></span></div>
+            <div id="amt-date">2 December 2026</div>
+            <div id="card">
+              <div class="row"><span class="k">Network</span><span class="v"><img src="assets/adi-glyph.svg" alt="">ADI Chain</span></div>
+              <div class="row"><span class="k">Asset</span><span class="v">AED stablecoin</span></div>
+              <div class="row"><span class="k">Memo</span><span class="v">Eid Al Etihad</span></div>
+            </div>
+            <div id="share">Share receipt</div>
+          </div>
+          <div class="home"></div>
+        </div>
+      </div>
+    </div>
+
+    <img id="logo" class="clip" data-start="0" data-duration="13" data-track-index="2" src="assets/adi-logo-white.svg" alt="ADI">
+    <div id="eyebrow" class="clip" data-start="0" data-duration="13" data-track-index="3">2 DECEMBER 1971 TO 2026</div>
+    <div id="head" class="clip" data-start="0" data-duration="13" data-track-index="4">
+      <span id="h1">HAPPY 55TH</span><span id="h2">UAE NATIONAL DAY</span>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // camera starts close on the phone (scaled about the phone's centre, lifted into frame)
+    tl.set("#cam", { scale: 1.22, y: -560 }, 0);
+
+    // 1. lock screen; the notification arrives
+    tl.fromTo("#notif", { y: -60, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.4)" }, 0.15);
+
+    // 2. tap: the notification opens into the app
+    tl.to("#notif", { scale: 0.97, duration: 0.12, ease: "power2.out" }, 1.6);
+    tl.set("#app", { opacity: 0 }, 0);
+    tl.fromTo("#app", { opacity: 0, scale: 0.94, transformOrigin: "50% 22%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 1.75);
+    tl.to("#lock", { opacity: 0, duration: 0.3, ease: "none" }, 1.8);
+
+    // 3. the amount settles: count, tick, rows
+    const amt = { v: 0 }, val = document.querySelector("#val");
+    tl.to(amt, { v: 55, duration: 1.1, ease: "power2.out", onUpdate: () => { val.textContent = amt.v.toFixed(2); } }, 2.05);
+    tl.fromTo("#tick", { strokeDasharray: 22, strokeDashoffset: 22 }, { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 3.1);
+    tl.fromTo("#pill div", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 3.05);
+    tl.fromTo(".row", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out", stagger: 0.08 }, 2.3);
+
+    // 4. camera pulls back; the headline and logo land above the phone
+    tl.to("#cam", { scale: 1, y: 44, duration: 1.0, ease: "power3.inOut" }, 4.6);
+    tl.fromTo("#logo", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.3);
+    tl.fromTo("#eyebrow", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 5.35);
+    tl.fromTo("#h1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 5.45);
+    tl.fromTo("#h2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 5.6);
+    tl.set({}, {}, 13);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines.main = tl;
+  </script>
+</body>
+</html>

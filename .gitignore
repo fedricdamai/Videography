@@ -11,4 +11,4 @@ examples/**/check.png
 *.wav
 
 # Licensed fonts (Staff trial files): supply locally, do not commit
-examples/adi-uae-55/assets/fonts/staff-*.otf
+examples/**/staff-*.otf
