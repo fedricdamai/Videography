@@ -1,0 +1,147 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    /* ADI brand family: Staff (R-Typography) */
+    @font-face { font-family: "Staff XXX Condensed"; src: url("assets/fonts/staff-xxx-condensed-bold.otf") format("opentype"); font-weight: 700; }
+    @font-face { font-family: "Staff"; src: url("assets/fonts/staff-regular.otf") format("opentype"); font-weight: 400; }
+    @font-face { font-family: "Staff"; src: url("assets/fonts/staff-medium.otf") format("opentype"); font-weight: 500; }
+
+    :root { --navy: #0E1A3A; --ink: #071026; --orange: #F2622E; --paper: #F5EFE2; --mute: rgba(245,239,226,0.62); }
+    html, body { margin: 0; background: var(--ink); }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Staff", sans-serif; color: var(--paper); }
+
+    #ground { position: absolute; inset: 0;
+      background:
+        radial-gradient(60% 70% at 100% 0%, rgba(242,98,46,0.30) 0%, rgba(90,26,31,0.18) 45%, rgba(7,16,38,0) 75%),
+        linear-gradient(180deg, var(--ink) 0%, var(--navy) 100%); }
+    #dots { position: absolute; inset: 0; opacity: 0.09;
+      background-image: radial-gradient(circle, var(--paper) 1.4px, transparent 1.6px); background-size: 36px 36px; }
+
+    /* Geometry. The clip is the 1920x1080 landscape flag shot.
+       At the end of the push the screen shows it at 1.06x, centred on source (1010, 540).
+       Full layer: 1920*1.06 x 1080*1.06, placed so source (1010,540) sits at stage (960,540).
+       Wallpaper: same clip at 1208/1080 = 1.1185x in screen space; camera ends at 1.06/1.1185 = 0.94768. */
+    #full { position: absolute; left: -110.6px; top: -32.4px; width: 2035.2px; height: 1144.8px; object-fit: fill; }
+
+    #cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 960px 540px; }
+    #phone { position: absolute; left: 660px; top: -80px; width: 600px; height: 1240px; border-radius: 92px;
+      background: #04070f; box-shadow: 0 0 0 3px #2a3150, 0 40px 120px rgba(0,0,0,0.55); }
+    #screen { position: absolute; inset: 16px; border-radius: 76px; overflow: hidden; background: #000; }
+    #wall { position: absolute; left: -845.70px; top: 0; width: 2147.56px; height: 1208px; object-fit: fill; }
+    #ui { position: absolute; inset: 0; }
+    #shade { position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(7,16,38,0.80) 0%, rgba(7,16,38,0.55) 22%, rgba(7,16,38,0.05) 40%, rgba(7,16,38,0) 55%, rgba(7,16,38,0.45) 100%); }
+    #island { position: absolute; left: 50%; top: 22px; width: 150px; height: 44px; margin-left: -75px; border-radius: 22px; background: #000; }
+    .status { position: absolute; left: 0; right: 0; top: 26px; height: 40px; padding: 0 50px; display: flex; justify-content: space-between; align-items: center;
+      font-weight: 500; font-size: 26px; }
+    .status svg { display: block; }
+    #lock-date { position: absolute; left: 0; right: 0; top: 112px; text-align: center; font-weight: 500; font-size: 28px; color: rgba(245,239,226,0.9); }
+    #lock-time { position: absolute; left: 0; right: 0; top: 140px; text-align: center; font-family: "Staff XXX Condensed", sans-serif; font-weight: 700;
+      font-size: 210px; line-height: 1; color: var(--paper); }
+    #notif { position: absolute; left: 22px; right: 22px; top: 800px; min-height: 136px; border-radius: 34px;
+      background: rgba(10,18,40,0.78); border: 1px solid rgba(245,239,226,0.12); display: flex; align-items: center; gap: 20px; padding: 22px 26px; box-sizing: border-box; }
+    .appicon { width: 72px; height: 72px; border-radius: 18px; background: var(--navy); display: flex; align-items: center; justify-content: center; flex: none;
+      box-shadow: inset 0 0 0 1px rgba(245,239,226,0.14); }
+    .appicon img { height: 46px; }
+    #notif .txt { flex: 1; min-width: 0; }
+    #notif .top { display: flex; justify-content: space-between; font-size: 22px; color: var(--mute); }
+    #notif .title { font-weight: 500; font-size: 28px; margin-top: 4px; white-space: nowrap; }
+    #notif .body { font-size: 24px; line-height: 1.3; color: rgba(245,239,226,0.82); margin-top: 4px; }
+    .lockbtn { position: absolute; bottom: 70px; width: 96px; height: 96px; border-radius: 50%; background: rgba(10,18,40,0.55);
+      display: flex; align-items: center; justify-content: center; }
+    #btn-l { left: 54px; } #btn-r { right: 54px; }
+    .home { position: absolute; left: 50%; bottom: 18px; width: 200px; height: 7px; margin-left: -100px; border-radius: 4px; background: rgba(245,239,226,0.8); }
+
+    /* left navy panel: wash over the footage, carries the type */
+    #wash { position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7,16,38,0.94) 0%, rgba(7,16,38,0.90) 30%, rgba(7,16,38,0.45) 42%, rgba(7,16,38,0) 56%),
+        linear-gradient(180deg, rgba(7,16,38,0.18) 0%, rgba(7,16,38,0.05) 50%, rgba(7,16,38,0.30) 100%); }
+    #head { position: absolute; left: 112px; top: 372px;
+      font-family: "Staff XXX Condensed", sans-serif; font-weight: 700; font-size: 130px; line-height: 0.92; }
+    #head span { display: block; }
+    #h2 { color: var(--orange); }
+    #logo { position: absolute; left: 112px; top: 664px; height: 56px; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="10.9" data-width="1920" data-height="1080"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="bg" class="clip" data-start="0" data-duration="10.9" data-track-index="0"><div id="ground"></div><div id="dots"></div></div>
+
+    <video id="full" class="clip" data-start="0" data-duration="10.9" data-track-index="1" src="assets/flag-landscape.mp4" muted playsinline></video>
+
+    <div id="cam">
+      <div id="phone">
+        <div id="screen">
+          <video id="wall" class="clip" data-start="0" data-duration="4.6" data-track-index="2" src="assets/flag-landscape.mp4" muted playsinline></video>
+          <div id="ui">
+            <div id="shade"></div>
+            <div id="island"></div>
+            <div class="status">
+              <span>9:41</span>
+              <svg width="96" height="22" viewBox="0 0 96 22"><g fill="#F5EFE2"><rect x="0" y="14" width="5" height="8" rx="1.5"/><rect x="8" y="10" width="5" height="12" rx="1.5"/><rect x="16" y="6" width="5" height="16" rx="1.5"/><rect x="24" y="2" width="5" height="20" rx="1.5"/></g><rect x="50" y="2" width="38" height="19" rx="5.5" fill="none" stroke="#F5EFE2" stroke-opacity=".5" stroke-width="2"/><rect x="53" y="5" width="28" height="13" rx="3" fill="#F5EFE2"/><rect x="90" y="8" width="3" height="7" rx="1.5" fill="#F5EFE2" fill-opacity=".5"/></svg>
+            </div>
+            <div id="lock-date">Wednesday, 2 December</div>
+            <div id="lock-time">9:41</div>
+            <div id="notif">
+              <div class="appicon"><img src="assets/adi-glyph.svg" alt=""></div>
+              <div class="txt">
+                <div class="top"><span>ADI</span><span>now</span></div>
+                <div class="title">Reminder: UAE National Day</div>
+                <div class="body">The UAE turns 55 today.</div>
+              </div>
+            </div>
+            <div id="btn-l" class="lockbtn"><svg width="34" height="44" viewBox="0 0 34 44"><path d="M7 2h20v8l-5 8v22a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V18l-5-8z" fill="none" stroke="#F5EFE2" stroke-width="3" stroke-linejoin="round"/></svg></div>
+            <div id="btn-r" class="lockbtn"><svg width="44" height="36" viewBox="0 0 44 36"><path d="M4 9h8l4-6h12l4 6h8v24H4z" fill="none" stroke="#F5EFE2" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="20" r="7" fill="none" stroke="#F5EFE2" stroke-width="3"/></svg></div>
+            <div class="home"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="wash" class="clip" data-start="0" data-duration="10.9" data-track-index="4"></div>
+    <div id="head" class="clip" data-start="0" data-duration="10.9" data-track-index="5">
+      <span id="h1">HAPPY 55TH</span><span id="h2">UAE NATIONAL DAY</span>
+    </div>
+    <img id="logo" class="clip" data-start="0" data-duration="10.9" data-track-index="6" src="assets/adi-logo-white.svg" alt="ADI">
+
+    <!-- Music: client-supplied "alhambra.mp3", from 7.14s so the rhythm entry lands on the 4.1s handover (set_music.py in the story project) -->
+    <audio id="music" class="clip" data-start="0" data-duration="10.9" data-track-index="7" data-volume="1" src="assets/music.m4a"></audio>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const S_END = 1.06 / (1208 / 1080);   // 0.94768: the screen's content lands at 1.06x, same as the full layer
+
+    // 1. phone on navy; the flag is the live wallpaper; the ADI notification lands
+    tl.fromTo("#cam", { scale: 0.72 }, { scale: 0.78, duration: 3.0, ease: "none" }, 0);
+    tl.fromTo("#notif", { y: 60, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.4)" }, 0.25);
+
+    // 2. one push in, until the screen fills the frame's height
+    tl.to("#cam", { scale: S_END, duration: 1.1, ease: "power3.inOut" }, 3.0);
+    tl.to("#ui", { opacity: 0, duration: 0.45, ease: "power1.in" }, 3.05);
+
+    // 3. the matching full-frame shot takes over inside the screen, then opens sideways to the full frame
+    //    screen rect inside #full's box: 801.5px from the left, 695.5px from the right, radius 72
+    tl.set("#full", { opacity: 0, clipPath: "inset(0px 695.5px 0px 801.5px round 72px)" }, 0);
+    tl.set("#full", { opacity: 1 }, 4.1);
+    tl.to("#cam", { opacity: 0, duration: 0.2, ease: "none" }, 4.1);
+    tl.to("#full", { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.85, ease: "power2.inOut" }, 4.15);
+
+    // 4. navy panel and type on the left
+    tl.set("#wash", { opacity: 0 }, 0);
+    tl.to("#wash", { opacity: 1, duration: 0.6, ease: "power1.out" }, 4.45);
+    tl.fromTo("#h1", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 4.75);
+    tl.fromTo("#h2", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 4.9);
+    tl.fromTo("#logo", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 5.25);
+    tl.set({}, {}, 10.9);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines.main = tl;
+  </script>
+</body>
+</html>
