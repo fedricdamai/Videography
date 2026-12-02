@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Staff XXX Condensed"; src: url("assets/fonts/staff-xxx-condensed-bold.otf") format("opentype"); font-weight: 700; }
+    :root { --ink: #071026; --orange: #F2622E; --paper: #F5EFE2; }
+    html, body { margin: 0; background: var(--ink); }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--paper); }
+
+    #flag { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 540px 700px; }
+    /* cool wash, guideline: photography is never used raw; deep at the foot for the type */
+    #wash { position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(7,16,38,0.30) 0%, rgba(7,16,38,0.08) 35%, rgba(7,16,38,0.60) 55%, rgba(7,16,38,0.86) 66%, rgba(7,16,38,0.95) 100%); }
+
+    #head { position: absolute; left: 96px; right: 60px; top: 1236px;
+      font-family: "Staff XXX Condensed", sans-serif; font-weight: 700; font-size: 170px; line-height: 0.92; }
+    .line { display: block; overflow: hidden; padding-bottom: 0.04em; }
+    .line span { display: inline-block; }
+    #h2 span { color: var(--orange); }
+    #logo { position: absolute; left: 96px; top: 1580px; height: 58px; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920"
+       data-layout-allow-overflow data-layout-allow-overlap>
+    <video id="flag" class="clip" data-start="0" data-duration="9" data-track-index="0" src="assets/flag.mp4" muted playsinline></video>
+    <div id="wash" class="clip" data-start="0" data-duration="9" data-track-index="1"></div>
+    <div id="head" class="clip" data-start="0" data-duration="9" data-track-index="2">
+      <span class="line" id="h1"><span>HAPPY 55TH</span></span>
+      <span class="line" id="h2"><span>UAE NATIONAL DAY</span></span>
+    </div>
+    <img id="logo" class="clip" data-start="0" data-duration="9" data-track-index="3" src="assets/adi-logo-white.svg" alt="ADI">
+    <!-- Music: client-supplied "alhambra.mp3" from 10.24s, rhythm entry lands at 1.0s with the headline -->
+    <audio id="music" class="clip" data-start="0" data-duration="9" data-track-index="4" data-volume="1" src="assets/music.m4a"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // one slow push in across the whole film
+    tl.fromTo("#flag", { scale: 1.0 }, { scale: 1.1, duration: 9, ease: "none" }, 0);
+    // headline rises out of its masks on the music's entry, then the logo
+    tl.fromTo("#h1 span", { yPercent: 105 }, { yPercent: 0, duration: 0.75, ease: "power4.out" }, 0.95);
+    tl.fromTo("#h2 span", { yPercent: 105 }, { yPercent: 0, duration: 0.75, ease: "power4.out" }, 1.12);
+    tl.fromTo("#logo", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.6);
+    tl.set({}, {}, 9);
+    window.__timelines = window.__timelines || {};
+    window.__timelines.main = tl;
+  </script>
+</body>
+</html>

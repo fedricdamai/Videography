@@ -1,12 +1,12 @@
 """Drop any music file into the film: cut 10.9s, fade, master to -14 LUFS -> assets/music.m4a
 
-Usage: python3 set_music.py path/to/track.mp3 [start_seconds]
+Usage: python3 set_music.py path/to/track.mp3 [start_seconds] [length_seconds]
 Without start_seconds it picks the loudest 10.9s window in the first 60s (skips quiet intros).
 """
 import json, subprocess, sys
 
 src = sys.argv[1]
-LEN = 10.9
+LEN = float(sys.argv[3]) if len(sys.argv) > 3 else 10.9
 
 def window_start():
     r = subprocess.run(["ffmpeg", "-hide_banner", "-t", "60", "-i", src, "-af",
