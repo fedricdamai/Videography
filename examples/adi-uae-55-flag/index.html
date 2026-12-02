@@ -37,15 +37,15 @@
     #lock-date { position: absolute; left: 0; right: 0; top: 112px; text-align: center; font-weight: 500; font-size: 28px; color: rgba(245,239,226,0.9); }
     #lock-time { position: absolute; left: 0; right: 0; top: 140px; text-align: center; font-family: "Staff XXX Condensed", sans-serif; font-weight: 700;
       font-size: 210px; line-height: 1; color: var(--paper); }
-    #notif { position: absolute; left: 22px; right: 22px; top: 820px; height: 136px; border-radius: 34px;
-      background: rgba(10,18,40,0.78); border: 1px solid rgba(245,239,226,0.12); display: flex; align-items: center; gap: 20px; padding: 0 26px; box-sizing: border-box; }
+    #notif { position: absolute; left: 22px; right: 22px; top: 800px; min-height: 136px; border-radius: 34px;
+      background: rgba(10,18,40,0.78); border: 1px solid rgba(245,239,226,0.12); display: flex; align-items: center; gap: 20px; padding: 22px 26px; box-sizing: border-box; }
     .appicon { width: 72px; height: 72px; border-radius: 18px; background: var(--navy); display: flex; align-items: center; justify-content: center; flex: none;
       box-shadow: inset 0 0 0 1px rgba(245,239,226,0.14); }
     .appicon img { height: 46px; }
     #notif .txt { flex: 1; min-width: 0; }
     #notif .top { display: flex; justify-content: space-between; font-size: 22px; color: var(--mute); }
-    #notif .title { font-weight: 500; font-size: 28px; margin-top: 4px; }
-    #notif .body { font-size: 24px; color: rgba(245,239,226,0.82); margin-top: 2px; }
+    #notif .title { font-weight: 500; font-size: 28px; margin-top: 4px; white-space: nowrap; }
+    #notif .body { font-size: 24px; line-height: 1.3; color: rgba(245,239,226,0.82); margin-top: 4px; }
     .lockbtn { position: absolute; bottom: 70px; width: 96px; height: 96px; border-radius: 50%; background: rgba(10,18,40,0.55);
       display: flex; align-items: center; justify-content: center; }
     #btn-l { left: 54px; } #btn-r { right: 54px; }
@@ -86,8 +86,8 @@
               <div class="appicon"><img src="assets/adi-glyph.svg" alt=""></div>
               <div class="txt">
                 <div class="top"><span>ADI</span><span>now</span></div>
-                <div class="title">Happy 55th UAE National Day</div>
-                <div class="body">Eid Al Etihad Mubarak</div>
+                <div class="title">Not a regular business day.</div>
+                <div class="body">2 December 1971.<br>The Union turns 55.</div>
               </div>
             </div>
             <div id="btn-l" class="lockbtn"><svg width="34" height="44" viewBox="0 0 34 44"><path d="M7 2h20v8l-5 8v22a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V18l-5-8z" fill="none" stroke="#F5EFE2" stroke-width="3" stroke-linejoin="round"/></svg></div>
@@ -105,8 +105,8 @@
     </div>
     <img id="logo" class="clip" data-start="0" data-duration="10.9" data-track-index="6" src="assets/adi-logo-white.svg" alt="ADI">
 
-    <!-- Tarrega, Recuerdos de la Alhambra (PD); Mutopia / Orfeo Tracio Edition, CC BY-SA 3.0. Rebuild: make_audio.py -->
-    <audio id="music" class="clip" data-start="0" data-duration="10.9" data-track-index="7" data-volume="1" src="assets/alhambra-10s.m4a"></audio>
+    <!-- Music bed: assets/music.m4a, made by set_music.py from the chosen Pixabay track (Alhambra version: make_audio.py) -->
+    <audio id="music" class="clip" data-start="0" data-duration="10.9" data-track-index="7" data-volume="1" src="assets/music.m4a"></audio>
   </div>
 
   <script>
