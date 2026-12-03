@@ -41,6 +41,8 @@ Collect 6 to 12 pins: setting, wardrobe, light, framing, energy. Then translate 
 
 Skip the faces. If a pin's appeal *is* the face, describe the qualities (`open, friendly face, quick to smile`) and invent the features.
 
+For a ready-made fictional face, outfit or pose, use the free reference galleries in `reference-libraries.md` (CC0 AI faces, outfit-only images, mannequin poses from five angles). Record each image's ID in the persona sheet.
+
 ## Stage 2: Persona sheet
 
 The "detailed prompt to bring your character to life", written once and reused everywhere. Fill every row; every row ends up in a lock somewhere.

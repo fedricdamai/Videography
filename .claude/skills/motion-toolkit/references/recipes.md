@@ -1,8 +1,8 @@
 # Seek-safe recipes
 
-Every recipe draws a frame from `t` (seconds) alone. The protocol comes from `hyperframes/references/runtimes.md`: listen for `hf-seek`, draw for `e.detail.time`, set `data-duration` on the root, and never use `requestAnimationFrame`, timers or the clock. Vendor library files into the project's `lib/` folder; renders never fetch.
+Every recipe draws a frame from `t` (seconds) alone. The protocol comes from `hyperframes/references/runtimes.md`: listen for `hf-seek`, draw for `e.detail.time`, set `data-duration` on the root, and never use `requestAnimationFrame`, timers or the clock. Copy the library file from `vendor/` (run `node tools/vendor.mjs verify` first) into the project's `lib/` folder; renders never fetch.
 
-Only the Rough.js seed behaviour was run here (2026-12-03). The other recipes follow the documented protocol but have not been rendered in this repo yet: render one short test and watch the MP4 before building on a recipe.
+The Rough.js, Zdog and p5 recipes were seek-tested here with the vendored files (2026-12-03): same time, same frame. The other recipes follow the documented protocol but have not been rendered in this repo yet: render one short test and watch the MP4 before building on a recipe.
 
 ## Rough.js
 

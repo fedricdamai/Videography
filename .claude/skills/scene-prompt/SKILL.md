@@ -21,6 +21,7 @@ References:
 - `references/failure-modes.md`: symptom, cause, fix
 - `references/stills.md`: still-image prompts (keyframes, character turnaround sheets, scene stills edited from a sheet, slide photos) and the edit-don't-regenerate rule
 - `references/character-and-ugc.md`: building a recurring AI character (mood board, persona sheet, character still, reference set) and the UGC-style brand video workflow, with the testimonial rules
+- `references/reference-libraries.md`: free galleries of fictional AI faces (CC0), outfit-only images and mannequin poses (line art and depth) for character creation, with each site's rules and how to cite IDs
 
 If the shot belongs to a film, `/creative-director` decides the beat first.
 

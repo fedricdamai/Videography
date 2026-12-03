@@ -9,3 +9,7 @@ examples/**/check.png
 .venv/
 *.mp3
 *.wav
+
+# Downloaded reference images (faces, costumes, poses): keep locally, cite IDs instead
+/refs/
+examples/**/refs/

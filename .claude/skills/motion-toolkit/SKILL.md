@@ -56,14 +56,18 @@ When in doubt, pre-render: it always works, it just can't be re-timed inside Hyp
 | Hands-only and product demos | sakuga-vfx-style hit effects on UI taps, ported into `/stageshow` |
 | Launch films | Zdog hero objects, three.quarks sparks on a reveal, papercraft pop-up worlds |
 
+## Our own copies
+
+Every tool here has a reviewed, pinned copy in `vendor/` (Manim and Motion Canvas are pinned by version). Use those, never the upstream repo or a CDN, so a deleted or hijacked upstream can't break or infect a render. Run `node tools/vendor.mjs verify` before copying a file into a project's `lib/`. How to update: `vendor/README.md`.
+
 ## Rules for agent skills from outside
 
-anidoodle, line-art-animation, papercraft, huashu-art-motion and pixelfx ship as agent skills: instructions plus scripts that run on this machine.
+anidoodle, line-art-animation, papercraft, huashu-art-motion and pixelfx ship as agent skills: instructions plus scripts that run on this machine. Their vendored copies in `vendor/repos/` are inactive.
 
-- **Read SKILL.md and every script before installing.** They run code and can tell the agent what to do.
-- **Pin a commit**, not a branch, so a later push can't change what runs.
+- **Read SKILL.md and every script before activating one** (copying it into `.claude/skills/`). They run code and can tell the agent what to do.
+- **Pin a commit**, not a branch, so a later push can't change what runs. The vendored copies already are.
 - **Their style cards follow the same rule as `/scene-prompt`:** describe technique, never imitate a named studio or living artist, even if a card offers one.
-- **Credit and keep licenses** (MIT or Apache-2.0 for these; keep the license file with any copied code).
+- **Credit and keep licenses** (MIT, or Apache-2.0 for anidoodle; keep the license file, and NOTICE where there is one, with any copied code).
 
 ## References
 
