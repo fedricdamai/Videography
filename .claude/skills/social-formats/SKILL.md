@@ -45,3 +45,4 @@ Deliver: the one-line audience and promise, the format chosen and why, 10 hooks 
 - `references/honesty.md`: likeness, AI labels, testimonials, health and money claims, copying
 - `references/platform-specs.md`: sizes, safe zones, lengths
 - `tools/carousel.mjs` (repo root): renders slides from a JSON deck
+- `/motion-toolkit`: hand-drawn boxes and underlines (Rough.js), ink inserts, fluid or noise backgrounds, Manim for math, each with its seek-safe recipe
