@@ -1,0 +1,63 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#04070f}
+.stage{position:relative;width:1920px;height:1080px;
+  background:
+    radial-gradient(120% 85% at 22% 38%, #5684ff 0%, #2d57e8 26%, #15289e 52%, #070e30 78%, #03060f 100%);
+  font-family:Inter,system-ui,sans-serif;overflow:hidden}
+/* very fine, low-contrast screen - half the buzz of v5 */
+.screen{position:absolute;inset:0;
+  background-image:radial-gradient(circle at center, rgba(255,255,255,.14) 0.8px, transparent 0.9px);
+  background-size:7px 7px;opacity:.5;mix-blend-mode:soft-light}
+.vign{position:absolute;inset:0;background:radial-gradient(110% 80% at 26% 42%, transparent 30%, rgba(2,5,20,.72) 100%)}
+.type{position:absolute;left:150px;top:50%;transform:translateY(-50%);z-index:5}
+h1{font-size:92px;line-height:1.02;font-weight:600;letter-spacing:-.035em;color:#fff}
+h1 .dim{color:rgba(255,255,255,.55);font-weight:500}
+.sub{margin-top:26px;font-size:26px;font-weight:450;letter-spacing:.01em;color:rgba(255,255,255,.62)}
+.keywrap{position:absolute;right:160px;top:50%;transform:translateY(-50%) rotate(-19deg);
+  width:720px;filter:drop-shadow(0 46px 80px rgba(2,6,30,.6))}
+svg{width:100%;height:auto;display:block}
+</style></head><body><div class="stage">
+<div class="screen"></div>
+
+<div class="keywrap">
+<svg viewBox="0 0 860 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="met" x1="60" y1="60" x2="800" y2="280" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#eaf1ff"/>
+    <stop offset=".55" stop-color="#b7ccff"/><stop offset=".74" stop-color="#ffffff"/>
+    <stop offset="1" stop-color="#d8e5ff"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="60" x2="0" y2="280" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="rgba(255,255,255,1)"/><stop offset="1" stop-color="rgba(150,182,255,.4)"/></linearGradient>
+  <filter id="soft" x="-25%" y="-80%" width="150%" height="260%">
+    <feGaussianBlur stdDeviation="16"/></filter>
+  <mask id="hole">
+    <rect width="860" height="300" fill="#fff"/>
+    <circle cx="150" cy="150" r="40" fill="#000"/>
+  </mask>
+ </defs>
+ <g opacity=".4" filter="url(#soft)">
+   <circle cx="150" cy="150" r="86" fill="#9dbcff"/>
+   <rect x="214" y="124" width="520" height="52" rx="26" fill="#9dbcff"/>
+ </g>
+ <g mask="url(#hole)">
+   <circle cx="150" cy="150" r="86" fill="url(#met)"/>
+   <rect x="214" y="126" width="500" height="48" rx="24" fill="url(#met)"/>
+   <rect x="556" y="162" width="38" height="66" rx="19" fill="url(#met)"/>
+   <rect x="620" y="162" width="38" height="98" rx="19" fill="url(#met)"/>
+   <rect x="676" y="162" width="36" height="52" rx="18" fill="url(#met)"/>
+ </g>
+ <circle cx="150" cy="150" r="86" fill="none" stroke="url(#edge)" stroke-width="1.8" opacity=".85"/>
+ <circle cx="150" cy="150" r="40" fill="none" stroke="url(#edge)" stroke-width="1.6" opacity=".7"/>
+ <rect x="236" y="133" width="470" height="11" rx="6" fill="#fff" opacity=".9"/>
+ <rect x="236" y="162" width="300" height="7" rx="4" fill="#7e9fe8" opacity=".35"/>
+</svg>
+</div>
+
+<div class="type">
+  <h1>Your keys.<br><span class="dim">Your coins.</span></h1>
+  <div class="sub">Self-custody by default. Nobody holds them but you.</div>
+</div>
+<div class="vign"></div>
+</div></body></html>

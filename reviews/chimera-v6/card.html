@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+.stage{position:relative;width:1920px;height:1080px;font-family:Inter,system-ui,sans-serif;
+ background:radial-gradient(120% 85% at 24% 36%, #5684ff 0%, #2d57e8 26%, #15289e 52%, #070e30 78%, #03060f 100%)}
+.vign{position:absolute;inset:0;background:radial-gradient(110% 80% at 26% 40%, transparent 30%, rgba(2,5,20,.72) 100%)}
+.scene{position:absolute;inset:0;perspective:2400px}
+.card{position:absolute;left:580px;top:232px;width:800px;
+ transform:rotateX(7deg) rotateY(-11deg) rotateZ(-1.5deg);
+ transform-style:preserve-3d;
+ background:linear-gradient(165deg,#111826 0%,#0b1120 58%,#080d18 100%);
+ border-radius:30px;padding:46px 48px 50px;
+ box-shadow:0 60px 120px rgba(2,6,28,.62), 0 10px 28px rgba(2,6,28,.45);
+ outline:1px solid rgba(255,255,255,.085);outline-offset:0}
+.card::before{content:"";position:absolute;inset:0;border-radius:30px;pointer-events:none;
+ background:linear-gradient(150deg, rgba(255,255,255,.14), rgba(255,255,255,0) 42%)}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:44px}
+.ttl{font-size:27px;font-weight:600;color:#fff;letter-spacing:-.01em}
+.chip{font-size:15px;font-weight:500;color:rgba(255,255,255,.62);
+ border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 15px}
+.lbl{font-size:16px;font-weight:500;color:rgba(255,255,255,.5);margin:0 0 30px 2px;letter-spacing:.005em}
+.field{height:72px;border-radius:18px;background:rgba(255,255,255,.055);
+ border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;padding:0 24px;
+ font-size:19px;color:rgba(255,255,255,.42)}
+.field.focus{border-color:rgba(120,160,255,.6);box-shadow:0 0 0 3px rgba(70,115,255,.12)}
+.row{display:flex;gap:16px;margin-top:30px}
+.btn{flex:1;height:68px;border-radius:18px;background:linear-gradient(180deg,#3f72ff,#2a55ef);
+ color:#fff;font-size:19px;font-weight:600;display:flex;align-items:center;justify-content:center;
+ box-shadow:0 14px 34px rgba(36,76,230,.42)}
+.btn.ghost{flex:0 0 190px;background:rgba(255,255,255,.07);box-shadow:none;
+ border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.8);font-weight:500}
+.word{position:absolute;left:150px;bottom:190px;font-size:128px;font-weight:600;
+ letter-spacing:-.04em;color:#fff;line-height:.9}
+.word small{display:block;font-size:24px;font-weight:450;letter-spacing:0;
+ color:rgba(255,255,255,.6);margin-top:22px}
+</style></head><body><div class="stage">
+<div class="scene"><div class="card">
+  <div class="hd"><div class="ttl">Receive USDT</div><div class="chip">Ethereum</div></div>
+  <div class="lbl">Your Ethereum address</div>
+  <div class="field focus">0x7a3F…9c21</div>
+  <div class="row"><div class="btn">Copy address</div><div class="btn ghost">Share</div></div>
+</div></div>
+<div class="word">Deposit<small>Any chain in. Bitcoin out.</small></div>
+<div class="vign"></div>
+</div></body></html>
