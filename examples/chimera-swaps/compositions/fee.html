@@ -1,0 +1,34 @@
+<template>
+<style>
+#root{position:absolute;inset:0;font-family:Inter,sans-serif;color:#fff}
+.fe-wrap{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center}
+.fe-h{font-size:104px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.fe-pills{margin-top:52px;display:flex;gap:18px;justify-content:center}
+.fe-pill{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);
+  border-radius:999px;padding:18px 32px;font-size:29px;font-weight:500;
+  color:rgba(255,255,255,.82);display:flex;align-items:center;gap:14px}
+.fe-pill b{font-weight:600;color:#fff}
+.fe-pill.good{border-color:rgba(120,230,170,.34);background:rgba(60,200,140,.12);color:#9ff0c8}
+</style>
+<div id="root" data-composition-id="fee" data-width="1920" data-height="1080">
+  <div class="clip fe-wrap" id="fe-clip" data-start="0" data-duration="2.2" data-track-index="1" style="z-index:1">
+    <div class="fe-h" id="fe-h">Check the fee.</div>
+    <div class="fe-pills">
+      <div class="fe-pill fe-p" id="fe-p1">Network fee <b>0.0000042 BTC</b></div>
+      <div class="fe-pill fe-p good" id="fe-p2">Chimera fee <b>0.9 USDT</b></div>
+      <div class="fe-pill fe-p" id="fe-p3">Arrives in <b>~2 min</b></div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#fe-h", { opacity: 0, filter: "blur(11px)", y: 14 },
+    { opacity: 1, filter: "blur(0px)", y: 0, duration: .3, ease: "expo.out" }, 0);
+  tl.fromTo(".fe-p", { opacity: 0, y: 22, filter: "blur(7px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: .4, ease: "expo.out", stagger: .09 }, .28);
+  tl.to("#fe-clip", { opacity: 0, duration: .2, ease: "power3.in" }, 1.94);
+  window.__timelines["fee"] = tl;
+})();
+</script>
+</template>

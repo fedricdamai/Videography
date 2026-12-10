@@ -1,0 +1,49 @@
+<template>
+<style>
+#root{position:absolute;inset:0;font-family:Inter,sans-serif;color:#fff}
+.mt-wrap{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center}
+.mt-mark{height:132px;margin:0 auto 34px;display:block}
+.mt-word{font-size:124px;font-weight:700;letter-spacing:-.045em;line-height:1}
+.mt-word .q{color:rgba(255,255,255,.55);font-weight:500}
+.mt-sub{margin-top:24px;font-size:30px;font-weight:450;letter-spacing:.26em;
+  text-transform:uppercase;color:rgba(255,255,255,.52)}
+</style>
+<div id="root" data-composition-id="meet" data-width="1920" data-height="1080">
+  <div class="clip mt-wrap" id="mt-clip" data-start="0" data-duration="2.55" data-track-index="1" style="z-index:1">
+    <svg class="mt-mark" id="mt-mark" viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="mt-g" x1="130" y1="0" x2="130" y2="150" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fbcff"/>
+        </linearGradient>
+      </defs>
+      <g stroke="url(#mt-g)" stroke-linecap="round" fill="none">
+        <path class="mt-s" d="M130 6 C130 60 130 100 130 142" stroke-width="10"/>
+        <path class="mt-s" d="M101 22 C103 70 102 108 100 142" stroke-width="7.5"/>
+        <path class="mt-s" d="M159 22 C157 70 158 108 160 142" stroke-width="7.5"/>
+        <path class="mt-s" d="M74 46 C80 88 78 118 71 142" stroke-width="6"/>
+        <path class="mt-s" d="M186 46 C180 88 182 118 189 142" stroke-width="6"/>
+        <path class="mt-s" d="M50 74 C60 104 56 126 46 142" stroke-width="4.5"/>
+        <path class="mt-s" d="M210 74 C200 104 204 126 214 142" stroke-width="4.5"/>
+      </g>
+    </svg>
+    <div class="mt-word" id="mt-word"><span class="q">Meet</span> Chimera.</div>
+    <div class="mt-sub" id="mt-sub">Wallet</div>
+  </div>
+</div>
+<script>
+(() => {
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#mt-mark .mt-s",
+    { opacity: 0, scaleY: .55, transformOrigin: "50% 100%" },
+    { opacity: 1, scaleY: 1, duration: .34, ease: "expo.out", stagger: { each: .038, from: "center" } }, 0);
+  tl.fromTo("#mt-word",
+    { opacity: 0, filter: "blur(12px)", scale: 1.06 },
+    { opacity: 1, filter: "blur(0px)", scale: 1, duration: .34, ease: "expo.out" }, .08);
+  tl.fromTo("#mt-sub",
+    { opacity: 0, scaleX: 1.14, transformOrigin: "50% 50%" },
+    { opacity: 1, scaleX: 1, duration: .46, ease: "power3.out" }, .3);
+  tl.to("#mt-clip", { opacity: 0, duration: .2, ease: "power3.in" }, 2.39);
+  window.__timelines["meet"] = tl;
+})();
+</script>
+</template>

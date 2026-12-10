@@ -1,0 +1,97 @@
+<template>
+<style>
+#root{position:absolute;inset:0;font-family:Inter,sans-serif;color:#fff;perspective:2400px}
+.py-card{position:absolute;left:250px;top:196px;width:760px;transform-style:preserve-3d;
+  background:linear-gradient(165deg,#111826 0%,#0b1120 58%,#080d18 100%);
+  border-radius:30px;padding:42px 44px 44px;
+  box-shadow:0 60px 120px rgba(2,6,28,.62), 0 10px 28px rgba(2,6,28,.45);
+  outline:1px solid rgba(255,255,255,.085)}
+.py-card::before{content:"";position:absolute;inset:0;border-radius:30px;pointer-events:none;
+  background:linear-gradient(150deg, rgba(255,255,255,.14), rgba(255,255,255,0) 42%)}
+.py-hd{font-size:24px;font-weight:600;text-align:center;margin-bottom:34px;
+  color:rgba(255,255,255,.86)}
+.py-who{display:flex;align-items:center;gap:16px;margin-bottom:34px}
+.py-av{width:52px;height:52px;border-radius:15px;background:linear-gradient(160deg,#ffd166,#f0a63c);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#3a2600}
+.py-nm{font-size:22px;font-weight:600}
+.py-nm small{display:block;font-size:15px;font-weight:450;color:rgba(255,255,255,.5);margin-top:4px}
+.py-amt{font-size:66px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.py-amt span{font-size:38px;font-weight:600}
+.py-fiat{font-size:19px;color:rgba(255,255,255,.5);margin-top:10px}
+.py-rows{margin-top:32px;border-top:1px solid rgba(255,255,255,.09)}
+.py-r{display:flex;justify-content:space-between;padding:17px 0;font-size:17px;
+  color:rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.07)}
+.py-r b{color:rgba(255,255,255,.88);font-weight:500}
+.py-btn{margin-top:30px;height:70px;border-radius:19px;
+  background:linear-gradient(180deg,#4a7aff,#2a55ef);font-size:20px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 14px 34px rgba(36,76,230,.42)}
+.py-ok{position:absolute;inset:0;border-radius:30px;background:linear-gradient(165deg,#0e1a16,#081310);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+  outline:1px solid rgba(120,230,170,.2)}
+.py-tick{width:124px;height:124px;border-radius:50%;border:3px solid rgba(120,230,170,.55);
+  display:flex;align-items:center;justify-content:center}
+.py-tick svg{width:60px;height:60px}
+.py-okt{font-size:40px;font-weight:600}
+.py-okd{font-size:28px;color:rgba(255,255,255,.55);margin-top:-12px}
+.py-type{position:absolute;right:150px;top:50%;transform:translateY(-50%);text-align:right;width:600px}
+.py-l1{font-size:46px;font-weight:450;color:rgba(255,255,255,.72)}
+.py-l2{font-size:132px;font-weight:700;letter-spacing:-.045em;line-height:.95;margin-top:2px}
+</style>
+<div id="root" data-composition-id="pay" data-width="1920" data-height="1080">
+  <div class="clip" id="py-card-clip" data-start="0" data-duration="3.2" data-track-index="1" style="z-index:1">
+    <div class="py-card" id="py-card" data-layout-ignore>
+      <div class="py-hd">Pay invoice</div>
+      <div class="py-who"><div class="py-av">N</div>
+        <div class="py-nm">Northwind Studio<small>Invoice #2048 &#183; Due today</small></div></div>
+      <div class="py-amt">0.00250 <span>BTC</span></div>
+      <div class="py-fiat">&#8776; $249.60</div>
+      <div class="py-rows">
+        <div class="py-r"><span>Network</span><b>Bitcoin</b></div>
+        <div class="py-r"><span>Network fee</span><b>0.0000042 BTC</b></div>
+      </div>
+      <div class="py-btn" id="py-btn">Confirm payment</div>
+      <div class="py-ok" id="py-ok" style="opacity:0">
+        <div class="py-tick" id="py-tick">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path id="py-check" d="M10 25 L20 35 L38 14" stroke="#8ef0bd" stroke-width="5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="py-okt">Payment complete</div>
+        <div class="py-okd">Sent to Northwind</div>
+      </div>
+    </div>
+  </div>
+  <div class="clip py-type" id="py-type-clip" data-start="0.26" data-duration="2.94" data-track-index="2" style="z-index:2">
+    <div class="py-l1" id="py-l1">Pay with</div>
+    <div class="py-l2" id="py-l2">Bitcoin.</div>
+  </div>
+</div>
+<script>
+(() => {
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#py-card",
+    { opacity: 0, rotateX: 13, rotateY: -19, rotateZ: -2.4, y: 44, filter: "blur(10px)" },
+    { opacity: 1, rotateX: 6.5, rotateY: -10, rotateZ: -1.2, y: 0, filter: "blur(0px)",
+      duration: .78, ease: "expo.out" }, 0);
+  tl.fromTo("#py-card", { rotateY: -10 }, { rotateY: -6.5, duration: 2.2, ease: "none", immediateRender: false }, .82);
+
+  tl.fromTo("#py-btn", { scale: 1 }, { scale: .962, duration: .1, ease: "power3.in" }, 1.18);
+  tl.to("#py-btn", { scale: 1, duration: .22, ease: "back.out(2)" }, 1.28);
+
+  tl.fromTo("#py-ok", { opacity: 0 }, { opacity: 1, duration: .26, ease: "power2.inOut" }, 1.56);
+  tl.fromTo("#py-tick", { scale: .72, opacity: 0 },
+    { scale: 1, opacity: 1, duration: .5, ease: "back.out(1.7)" }, 1.62);
+
+  tl.fromTo("#py-l1", { opacity: 0, filter: "blur(7px)" },
+    { opacity: 1, filter: "blur(0px)", duration: .18, ease: "power4.out" }, .26);
+  tl.fromTo("#py-l2", { opacity: 0, filter: "blur(12px)", y: 16 },
+    { opacity: 1, filter: "blur(0px)", y: 0, duration: .3, ease: "expo.out" }, .4);
+
+  tl.to("#py-type-clip", { opacity: 0, duration: .2, ease: "power3.in" }, 2.94);
+  tl.to("#py-card-clip", { opacity: 0, duration: .2, ease: "power3.in" }, 2.96);
+  window.__timelines["pay"] = tl;
+})();
+</script>
+</template>

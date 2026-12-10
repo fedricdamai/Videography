@@ -1,0 +1,50 @@
+<template>
+<style>
+#root{position:absolute;inset:0;font-family:Inter,sans-serif;color:#fff}
+.ec-wrap{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center}
+.ec-mark{height:104px;margin:0 auto 20px;display:block}
+.ec-name{font-size:28px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;
+  color:rgba(255,255,255,.72);margin-bottom:44px}
+.ec-h{font-size:152px;font-weight:700;letter-spacing:-.045em;line-height:.94}
+.ec-btn{margin:52px auto 0;width:392px;height:82px;border-radius:999px;background:#fff;color:#0d1b3f;
+  font-size:29px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:14px;
+  box-shadow:0 22px 50px rgba(2,6,30,.45)}
+.ec-url{margin-top:26px;font-size:28px;color:rgba(255,255,255,.72);letter-spacing:.02em}
+</style>
+<div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+  <div class="clip ec-wrap" id="ec-clip" data-start="0" data-duration="3.0" data-track-index="1" style="z-index:1">
+    <svg class="ec-mark" id="ec-mark" viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="ec-g" x1="130" y1="0" x2="130" y2="150" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fbcff"/></linearGradient></defs>
+      <g stroke="url(#ec-g)" stroke-linecap="round" fill="none">
+        <path class="ec-s" d="M130 6 C130 60 130 100 130 142" stroke-width="10"/>
+        <path class="ec-s" d="M101 22 C103 70 102 108 100 142" stroke-width="7.5"/>
+        <path class="ec-s" d="M159 22 C157 70 158 108 160 142" stroke-width="7.5"/>
+        <path class="ec-s" d="M74 46 C80 88 78 118 71 142" stroke-width="6"/>
+        <path class="ec-s" d="M186 46 C180 88 182 118 189 142" stroke-width="6"/>
+        <path class="ec-s" d="M50 74 C60 104 56 126 46 142" stroke-width="4.5"/>
+        <path class="ec-s" d="M210 74 C200 104 204 126 214 142" stroke-width="4.5"/>
+      </g>
+    </svg>
+    <div class="ec-name" id="ec-name">Chimera Wallet</div>
+    <div class="ec-h" id="ec-h">DeFi on Bitcoin</div>
+    <div class="ec-btn" id="ec-btn">Explore Chimera <span>&#8594;</span></div>
+    <div class="ec-url" id="ec-url">chimerawallet.com</div>
+  </div>
+</div>
+<script>
+(() => {
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#ec-mark .ec-s", { opacity: 0, scaleY: .25, transformOrigin: "50% 100%" },
+    { opacity: 1, scaleY: 1, duration: .5, ease: "expo.out", stagger: { each: .05, from: "center" } }, 0);
+  tl.fromTo("#ec-name", { opacity: 0, scaleX: 1.12, transformOrigin: "50% 50%" },
+    { opacity: 1, scaleX: 1, duration: .55, ease: "power3.out" }, .2);
+  tl.fromTo("#ec-h", { opacity: 0, filter: "blur(14px)", scale: 1.05 },
+    { opacity: 1, filter: "blur(0px)", scale: 1, duration: .42, ease: "expo.out" }, .38);
+  tl.fromTo("#ec-btn", { opacity: 0, y: 24 },
+    { opacity: 1, y: 0, duration: .46, ease: "expo.out" }, .74);
+  tl.fromTo("#ec-url", { opacity: 0 }, { opacity: 1, duration: .3, ease: "power3.out" }, .82);
+  window.__timelines["endcard"] = tl;
+})();
+</script>
+</template>

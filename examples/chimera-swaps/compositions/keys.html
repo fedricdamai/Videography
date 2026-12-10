@@ -1,0 +1,77 @@
+<template>
+<style>
+#root{position:absolute;inset:0;font-family:Inter,sans-serif;color:#fff}
+.ky-type{position:absolute;left:150px;top:50%;transform:translateY(-50%);width:820px}
+.ky-h{font-size:96px;line-height:1.02;font-weight:600;letter-spacing:-.035em}
+.ky-h .dim{color:rgba(255,255,255,.74);font-weight:500}
+.ky-sub{margin-top:26px;font-size:30px;font-weight:450;color:rgba(255,255,255,.72)}
+.ky-key{position:absolute;right:160px;top:50%;width:720px;margin-top:-126px}
+.ky-key svg{width:100%;height:auto;display:block;
+  filter:drop-shadow(0 46px 80px rgba(2,6,30,.6))}
+</style>
+<div id="root" data-composition-id="keys" data-width="1920" data-height="1080">
+
+  <div class="clip ky-key" id="ky-key-clip" data-start="0" data-duration="3.0" data-track-index="1" style="z-index:1">
+   <div class="ky-key-in" style="transform-origin:14% 50%">
+    <svg viewBox="0 0 860 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ky-met" x1="60" y1="60" x2="800" y2="280" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#eaf1ff"/>
+          <stop offset=".55" stop-color="#b7ccff"/><stop offset=".74" stop-color="#ffffff"/>
+          <stop offset="1" stop-color="#d8e5ff"/></linearGradient>
+        <linearGradient id="ky-edge" x1="0" y1="60" x2="0" y2="280" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="rgba(255,255,255,1)"/><stop offset="1" stop-color="rgba(150,182,255,.4)"/></linearGradient>
+        <filter id="ky-soft" x="-25%" y="-80%" width="150%" height="260%">
+          <feGaussianBlur stdDeviation="16"/></filter>
+        <mask id="ky-hole">
+          <rect width="860" height="300" fill="#fff"/>
+          <circle cx="150" cy="150" r="40" fill="#000"/>
+        </mask>
+      </defs>
+      <g opacity=".4" filter="url(#ky-soft)">
+        <circle cx="150" cy="150" r="86" fill="#9dbcff"/>
+        <rect x="214" y="124" width="520" height="52" rx="26" fill="#9dbcff"/>
+      </g>
+      <g mask="url(#ky-hole)">
+        <circle cx="150" cy="150" r="86" fill="url(#ky-met)"/>
+        <rect id="ky-shaft" x="214" y="126" width="500" height="48" rx="24" fill="url(#ky-met)"/>
+        <rect class="ky-tooth" x="556" y="162" width="38" height="66" rx="19" fill="url(#ky-met)"/>
+        <rect class="ky-tooth" x="620" y="162" width="38" height="98" rx="19" fill="url(#ky-met)"/>
+        <rect class="ky-tooth" x="676" y="162" width="36" height="52" rx="18" fill="url(#ky-met)"/>
+      </g>
+      <circle cx="150" cy="150" r="86" fill="none" stroke="url(#ky-edge)" stroke-width="1.8" opacity=".85"/>
+      <circle cx="150" cy="150" r="40" fill="none" stroke="url(#ky-edge)" stroke-width="1.6" opacity=".7"/>
+      <rect id="ky-spec" x="236" y="133" width="470" height="11" rx="6" fill="#fff" opacity=".9"/>
+      <rect x="236" y="162" width="300" height="7" rx="4" fill="#7e9fe8" opacity=".35"/>
+    </svg>
+   </div>
+  </div>
+
+  <div class="clip ky-type" id="ky-type-clip" data-start="0.06" data-duration="2.94" data-track-index="2" style="z-index:2">
+    <div class="ky-h"><span id="ky-h1">Your keys.</span><br><span class="dim" id="ky-h2">Your coins.</span></div>
+    <div class="ky-sub" id="ky-sub">Nobody holds them but you.</div>
+  </div>
+</div>
+<script>
+(() => {
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#ky-key-clip .ky-key-in",
+    { opacity: 0, rotate: -34, scale: .88, filter: "blur(12px)" },
+    { opacity: 1, rotate: -19, scale: 1, filter: "blur(0px)", duration: .78, ease: "expo.out" }, 0);
+  tl.fromTo("#ky-key-clip .ky-key-in", { rotate: -19 }, { rotate: -16, duration: 2.0, ease: "none", immediateRender: false }, .78);
+  tl.fromTo("#ky-spec", { attr: { x: 236 }, opacity: 0 },
+    { attr: { x: 500 }, opacity: .9, duration: .44, ease: "power2.inOut" }, .62);
+  tl.to("#ky-spec", { opacity: 0, duration: .3, ease: "power2.out" }, 1.1);
+
+  tl.fromTo("#ky-h1", { opacity: 0, filter: "blur(9px)" },
+    { opacity: 1, filter: "blur(0px)", duration: .2, ease: "power4.out" }, .06);
+  tl.fromTo("#ky-h2", { opacity: 0, filter: "blur(9px)" },
+    { opacity: 1, filter: "blur(0px)", duration: .2, ease: "power4.out" }, .2);
+  tl.fromTo("#ky-sub", { opacity: 0 }, { opacity: 1, duration: .24, ease: "power3.out" }, .62);
+
+  tl.to("#ky-type-clip", { opacity: 0, duration: .2, ease: "power3.in" }, 2.74);
+  tl.to("#ky-key-clip", { opacity: 0, duration: .2, ease: "power3.in" }, 2.76);
+  window.__timelines["keys"] = tl;
+})();
+</script>
+</template>

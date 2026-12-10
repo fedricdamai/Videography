@@ -1,0 +1,68 @@
+<template>
+<style>
+#root{position:absolute;inset:0;font-family:Inter,sans-serif;color:#fff;perspective:2400px}
+.dp-card{position:absolute;left:580px;top:214px;width:800px;
+  transform-style:preserve-3d;
+  background:linear-gradient(165deg,#111826 0%,#0b1120 58%,#080d18 100%);
+  border-radius:30px;padding:46px 48px 50px;
+  box-shadow:0 60px 120px rgba(2,6,28,.62), 0 10px 28px rgba(2,6,28,.45);
+  outline:1px solid rgba(255,255,255,.085)}
+.dp-card::before{content:"";position:absolute;inset:0;border-radius:30px;pointer-events:none;
+  background:linear-gradient(150deg, rgba(255,255,255,.14), rgba(255,255,255,0) 42%)}
+.dp-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:44px}
+.dp-ttl{font-size:27px;font-weight:600;letter-spacing:-.01em}
+.dp-chip{font-size:15px;font-weight:500;color:rgba(255,255,255,.62);
+  border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 15px}
+.dp-lbl{font-size:16px;font-weight:500;color:rgba(255,255,255,.5);margin:0 0 30px 2px}
+.dp-field{height:72px;border-radius:18px;background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;padding:0 24px;
+  font-size:19px;color:rgba(255,255,255,.52);font-family:'IBM Plex Mono',monospace}
+.dp-row{display:flex;gap:16px;margin-top:30px}
+.dp-btn{flex:1;height:68px;border-radius:18px;background:linear-gradient(180deg,#4a7aff,#2a55ef);
+  color:#fff;font-size:19px;font-weight:600;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 14px 34px rgba(36,76,230,.42)}
+.dp-btn.ghost{flex:0 0 190px;background:rgba(255,255,255,.07);box-shadow:none;
+  border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.8);font-weight:500}
+.dp-word{position:absolute;left:150px;bottom:186px;font-size:132px;font-weight:600;
+  letter-spacing:-.04em;line-height:.9}
+.dp-word small{display:block;font-size:30px;font-weight:450;letter-spacing:0;
+  color:rgba(255,255,255,.62);margin-top:24px}
+</style>
+<div id="root" data-composition-id="deposit" data-width="1920" data-height="1080">
+  <div class="clip" id="dp-card-clip" data-start="0" data-duration="3.4" data-track-index="1" style="z-index:1">
+    <div class="dp-card" id="dp-card">
+      <div class="dp-hd"><div class="dp-ttl" data-layout-ignore>Receive USDT</div><div class="dp-chip" data-layout-ignore>Ethereum</div></div>
+      <div class="dp-lbl" data-layout-ignore>Your Ethereum address</div>
+      <div class="dp-field" id="dp-field" data-layout-ignore>0x7a3F&#8230;9c21</div>
+      <div class="dp-row"><div class="dp-btn" id="dp-btn" data-layout-ignore>Copy address</div><div class="dp-btn ghost" data-layout-ignore>Share</div></div>
+    </div>
+  </div>
+  <div class="clip" id="dp-word-clip" data-start="0.22" data-duration="3.18" data-track-index="2" style="z-index:2">
+    <div class="dp-word"><span id="dp-word-main">Deposit</span><small id="dp-word-sub">Any chain in. Bitcoin out.</small></div>
+  </div>
+</div>
+<script>
+(() => {
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#dp-card",
+    { opacity: 0, rotateX: 14, rotateY: -22, rotateZ: -3, y: 46, filter: "blur(10px)" },
+    { opacity: 1, rotateX: 7, rotateY: -11, rotateZ: -1.5, y: 0, filter: "blur(0px)",
+      duration: .8, ease: "expo.out" }, 0);
+  tl.fromTo("#dp-card", { rotateY: -11 }, { rotateY: -7.5, duration: 2.3, ease: "none", immediateRender: false }, .85);
+  tl.fromTo("#dp-field",
+    { borderColor: "rgba(255,255,255,.1)", boxShadow: "0 0 0 0px rgba(70,115,255,0)" },
+    { borderColor: "rgba(120,160,255,.6)", boxShadow: "0 0 0 3px rgba(70,115,255,.12)",
+      duration: .3, ease: "power2.out" }, .95);
+  tl.fromTo("#dp-btn", { scale: 1 }, { scale: .965, duration: .09, ease: "power3.in" }, 1.75);
+  tl.to("#dp-btn", { scale: 1, duration: .24, ease: "back.out(2)" }, 1.84);
+
+  tl.fromTo("#dp-word-main", { opacity: 0, filter: "blur(12px)", y: 18 },
+    { opacity: 1, filter: "blur(0px)", y: 0, duration: .3, ease: "expo.out" }, .22);
+  tl.fromTo("#dp-word-sub", { opacity: 0 }, { opacity: 1, duration: .22, ease: "power3.out" }, .5);
+
+  tl.to("#dp-word-clip", { opacity: 0, duration: .2, ease: "power3.in" }, 3.14);
+  tl.to("#dp-card-clip", { opacity: 0, duration: .2, ease: "power3.in" }, 3.16);
+  window.__timelines["deposit"] = tl;
+})();
+</script>
+</template>

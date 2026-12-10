@@ -1,0 +1,79 @@
+<template>
+<style>
+#root{position:absolute;inset:0;font-family:Inter,sans-serif;color:#fff;perspective:2400px}
+.sw-card{position:absolute;left:170px;top:206px;width:820px;transform-style:preserve-3d;
+  background:linear-gradient(165deg,#111826 0%,#0b1120 58%,#080d18 100%);
+  border-radius:30px;padding:44px 46px 48px;
+  box-shadow:0 60px 120px rgba(2,6,28,.62), 0 10px 28px rgba(2,6,28,.45);
+  outline:1px solid rgba(255,255,255,.085)}
+.sw-card::before{content:"";position:absolute;inset:0;border-radius:30px;pointer-events:none;
+  background:linear-gradient(150deg, rgba(255,255,255,.14), rgba(255,255,255,0) 42%)}
+.sw-hd{font-size:26px;font-weight:600;margin-bottom:34px;letter-spacing:-.01em}
+.sw-leg{height:120px;border-radius:22px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.09);display:flex;align-items:center;
+  justify-content:space-between;padding:0 26px}
+.sw-tok{display:flex;align-items:center;gap:16px}
+.sw-dot{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:24px;font-weight:700;color:#0b1120}
+.sw-nm{font-size:23px;font-weight:600}
+.sw-nm small{display:block;font-size:15px;font-weight:450;color:rgba(255,255,255,.48);margin-top:4px}
+.sw-amt{text-align:right;font-size:40px;font-weight:600;letter-spacing:-.02em}
+.sw-amt small{display:block;font-size:15px;font-weight:450;color:rgba(255,255,255,.48);
+  margin-top:6px;letter-spacing:0}
+.sw-mid{height:30px;position:relative}
+.sw-arrow{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;
+  border-radius:50%;background:#1a2336;border:1px solid rgba(255,255,255,.14);
+  display:flex;align-items:center;justify-content:center;font-size:26px;color:rgba(255,255,255,.8);z-index:3}
+.sw-rate{margin-top:28px;display:flex;justify-content:space-between;font-size:17px;
+  color:rgba(255,255,255,.55)}
+.sw-type{position:absolute;right:150px;top:50%;transform:translateY(-50%);text-align:right;width:620px}
+.sw-l1{font-size:46px;font-weight:450;color:rgba(255,255,255,.72);letter-spacing:-.01em}
+.sw-l2{font-size:150px;font-weight:700;letter-spacing:-.045em;line-height:.94;margin-top:2px}
+</style>
+<div id="root" data-composition-id="swap" data-width="1920" data-height="1080">
+  <div class="clip" id="sw-card-clip" data-start="0" data-duration="3.4" data-track-index="1" style="z-index:1">
+    <div class="sw-card" id="sw-card" data-layout-ignore>
+      <div class="sw-hd">Swap</div>
+      <div class="sw-leg">
+        <div class="sw-tok"><div class="sw-dot" style="background:#26a17b;color:#fff">&#8366;</div>
+          <div class="sw-nm">Tether<small>USDT &#183; Ethereum</small></div></div>
+        <div class="sw-amt" id="sw-amt-in">142<small>USDT</small></div>
+      </div>
+      <div class="sw-mid"><div class="sw-arrow" id="sw-arrow">&#8595;</div></div>
+      <div class="sw-leg">
+        <div class="sw-tok"><div class="sw-dot" style="background:#f7931a;color:#fff">&#8383;</div>
+          <div class="sw-nm">Bitcoin<small>BTC &#183; Native</small></div></div>
+        <div class="sw-amt" id="sw-amt-out">0.00142<small>BTC</small></div>
+      </div>
+      <div class="sw-rate"><span>Rate</span><span>1 BTC = 99,840 USDT</span></div>
+    </div>
+  </div>
+  <div class="clip sw-type" id="sw-type-clip" data-start="0.3" data-duration="3.1" data-track-index="2" style="z-index:2">
+    <div class="sw-l1" id="sw-l1">One tap.</div>
+    <div class="sw-l2" id="sw-l2">Swap.</div>
+  </div>
+</div>
+<script>
+(() => {
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#sw-card",
+    { opacity: 0, rotateX: 12, rotateY: 18, rotateZ: 2.5, y: 44, filter: "blur(10px)" },
+    { opacity: 1, rotateX: 6, rotateY: 9, rotateZ: 1.2, y: 0, filter: "blur(0px)",
+      duration: .8, ease: "expo.out" }, 0);
+  tl.fromTo("#sw-card", { rotateY: 9 }, { rotateY: 5.5, duration: 2.3, ease: "none", immediateRender: false }, .85);
+  tl.fromTo("#sw-arrow", { rotate: -180, scale: .6, opacity: 0 },
+    { rotate: 0, scale: 1, opacity: 1, duration: .55, ease: "back.out(1.6)" }, .72);
+  tl.fromTo("#sw-amt-out", { opacity: .25, filter: "blur(6px)" },
+    { opacity: 1, filter: "blur(0px)", duration: .3, ease: "power4.out" }, 1.18);
+
+  tl.fromTo("#sw-l1", { opacity: 0, filter: "blur(7px)" },
+    { opacity: 1, filter: "blur(0px)", duration: .18, ease: "power4.out" }, .3);
+  tl.fromTo("#sw-l2", { opacity: 0, filter: "blur(12px)", y: 16 },
+    { opacity: 1, filter: "blur(0px)", y: 0, duration: .3, ease: "expo.out" }, .44);
+
+  tl.to("#sw-type-clip", { opacity: 0, duration: .2, ease: "power3.in" }, 3.14);
+  tl.to("#sw-card-clip", { opacity: 0, duration: .2, ease: "power3.in" }, 3.16);
+  window.__timelines["swap"] = tl;
+})();
+</script>
+</template>
