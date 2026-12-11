@@ -15,8 +15,8 @@ cards = [
  ("into one", "sans", "3-in-1 training experience.", "serif"),
  ("And let me tell you,", "sans", None, None),
  ("it's a lot harder than it looks!", "bold", None, None),
- ("The controlled movements,", "sans", "resistance", "sans"),
- ("and balance work challenged me", "sans", "in ways I wasn't expecting.", "serif"),
+ ("The controlled movements,", "sans", "resistance and balance work", "sans"),
+ ("challenged me", "sans", "in ways I wasn't expecting.", "serif"),
  ("It reminded me that", "sans", "strength isn't just about", "serif"),
  ("how hard you can push", "sans", "or how much you can lift.", "serif"),
  ("Sometimes it's about", "sans", None, None),
@@ -24,7 +24,7 @@ cards = [
  ("and knowing", "sans", "how to move well.", "serif"),
  ("And that's something I think", "sans", "every athlete can benefit from.", "serif"),
 ]
-END = 35.2
+END = 35.17
 i = 0
 out = []
 for c in cards:
@@ -60,7 +60,7 @@ for k, lines in enumerate(out):
             js.append(f'  tl.fromTo("#{lid}", {{opacity:0, filter:"blur(12px)", scaleX:1.4}}, {{opacity:1, filter:"blur(0px)", scaleX:1, duration:0.24, ease:"power3.out"}}, {t0:.2f});')
     html_groups.append(f'    <div id="{gid}" class="grp clip" data-start="{s:.2f}" data-duration="{e - s:.2f}" data-track-index="0">\n' + "\n".join(inner) + "\n    </div>")
     js.append(f'  tl.set("#{gid}", {{opacity:0}}, {e - 0.005:.3f});')
-tpl = open('captions.tpl.html').read()
+tpl = open('captions.tpl').read()
 open('compositions/captions.html','w').write(
     tpl.replace("%GROUPS%", "\n".join(html_groups)).replace("%JS%", "\n".join(js)).replace("%DUR%", f"{END}"))
 print("ok", len(out), "cards")
