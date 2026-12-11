@@ -23,26 +23,26 @@
     /* Layout tokens. Default 16:9; container queries switch to 4:5 and 9:16.
        The ADI logo sits above these, in the scene (see formats/build.py for its slot). */
     #g-frame {
-      --head-top: 45cqh;
+      --head-top: 48cqh;
       --head-size: 13cqh;
-      --sub-top: 60cqh;
+      --sub-top: 64cqh;
       --sub-size: 3.2cqh;
       position: absolute;
       inset: 0;
     }
     @container (max-aspect-ratio: 9/10) {
       #g-frame {
-        --head-top: 42cqh;
+        --head-top: 51cqh;
         --head-size: 9cqh;
-        --sub-top: 54cqh;
+        --sub-top: 62.6cqh;
         --sub-size: 2.6cqh;
       }
     }
     @container (max-aspect-ratio: 2/3) {
       #g-frame {
-        --head-top: 44.5cqh;
+        --head-top: 55.7cqh;
         --head-size: 6.6cqh;
-        --sub-top: 53.4cqh;
+        --sub-top: 64cqh;
         --sub-size: 1.95cqh;
       }
     }

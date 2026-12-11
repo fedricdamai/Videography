@@ -14,4 +14,7 @@ ffmpeg -v error -y -ss 0.5 -i .src/2710.mp4 -t 9.0 -an -vf "fps=30,scale=3840:21
 ffmpeg -v error -y -ss 79.75 -t 9.0 -i .src/93.mp3 \
   -af "afade=t=in:st=0:d=0.25,afade=t=out:st=8.1:d=0.9,loudnorm=I=-14:TP=-1.5:LRA=11" \
   -ar 48000 -c:a aac -b:a 256k assets/audio/music.m4a
+# Reflection map for the ADI ornament: the tree itself, heavily blurred.
+mkdir -p assets/env
+ffmpeg -v error -y -ss 4 -i assets/footage/tree.mp4 -frames:v 1 -vf "scale=1024:512,gblur=sigma=18,eq=brightness=0.04:saturation=1.2" assets/env/tree-env.jpg
 echo "media ready"
