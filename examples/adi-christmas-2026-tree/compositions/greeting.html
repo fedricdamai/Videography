@@ -20,10 +20,9 @@
       container-type: size;
       pointer-events: none;
     }
-    /* Layout tokens. Default 16:9; container queries switch to 4:5 and 9:16. */
+    /* Layout tokens. Default 16:9; container queries switch to 4:5 and 9:16.
+       The ADI logo sits above these, in the scene (see formats/build.py for its slot). */
     #g-frame {
-      --logo-top: 25cqh;
-      --logo-h: 13cqh;
       --head-top: 45cqh;
       --head-size: 13cqh;
       --sub-top: 60cqh;
@@ -33,8 +32,6 @@
     }
     @container (max-aspect-ratio: 9/10) {
       #g-frame {
-        --logo-top: 29cqh;
-        --logo-h: 8cqh;
         --head-top: 42cqh;
         --head-size: 9cqh;
         --sub-top: 54cqh;
@@ -43,43 +40,11 @@
     }
     @container (max-aspect-ratio: 2/3) {
       #g-frame {
-        --logo-top: 33.5cqh;
-        --logo-h: 6.4cqh;
         --head-top: 44.5cqh;
         --head-size: 6.6cqh;
         --sub-top: 53.4cqh;
         --sub-size: 1.95cqh;
       }
-    }
-
-    /* Elegant Burgundy washes over the defocused tree; its lights keep glowing through. */
-    #g-wash {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 90% 80% at 50% 45%, rgba(62, 0, 13, 0.42) 0%, rgba(43, 0, 9, 0.82) 100%);
-    }
-    #g-logo {
-      position: absolute;
-      left: 50%;
-      top: var(--logo-top);
-      height: var(--logo-h);
-      aspect-ratio: 678 / 231;
-      translate: -50% 0;
-    }
-    #g-glow {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 190%;
-      aspect-ratio: 1.6;
-      translate: -50% -50%;
-      background: radial-gradient(ellipse, rgba(255, 113, 10, 0.3) 0%, rgba(255, 113, 10, 0.08) 38%, rgba(255, 113, 10, 0) 68%);
-    }
-    #g-logo-img {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: block;
     }
     #g-head {
       position: absolute;
@@ -119,12 +84,6 @@
   <div id="root" data-composition-id="greeting" data-width="1920" data-height="1080"
     data-composition-variables='[{"id":"word1","type":"string","label":"Headline word 1","default":"MERRY"},{"id":"word2","type":"string","label":"Headline word 2","default":"CHRISTMAS"},{"id":"year","type":"string","label":"Year (orange)","default":"2026"},{"id":"subline","type":"string","label":"Subline","default":"From all of us at ADI."}]'>
     <div id="g-frame">
-      <div id="g-wash" data-layout-ignore></div>
-      <div id="g-logo" data-layout-allow-overflow>
-        <div id="g-glow" data-layout-ignore></div>
-        <!-- The official ADI lockup (white, full-colour symbol), unaltered. -->
-        <img id="g-logo-img" src="assets/logo/adi-white-fullcolor.svg" alt="ADI" />
-      </div>
       <div id="g-head"><span id="g-w1" data-var-text="word1">MERRY</span><span id="g-w2" data-var-text="word2">CHRISTMAS</span><span id="g-year" data-var-text="year">2026</span></div>
       <div id="g-sub" data-var-text="subline">From all of us at ADI.</div>
     </div>
@@ -132,22 +91,12 @@
 
   <script>
     (function () {
-      // "Tinsel and Mistletoe", cut so its onsets fall at 3.99s and 4.30s and its final chord at 5.39s.
+      // "Tinsel and Mistletoe" is cut so its final chord lands at 5.39s.
       const CHORD = 5.39;
       const tl = gsap.timeline({ paused: true });
-
-      // The wash rolls in as the tree defocuses.
-      tl.fromTo("#g-wash", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.inOut" }, 4.0);
-
-      // The ADI logo rises in on the 4.30s beat, a warm glow blooming behind it.
-      tl.fromTo("#g-logo-img", { opacity: 0, y: 24, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "expo.out" }, 4.3);
-      tl.fromTo("#g-glow", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 1.2, ease: "power2.out" }, 4.35);
-
-      // Then the greeting, word by word, on the final chord.
       ["#g-w1", "#g-w2", "#g-year"].forEach((w, k) =>
         tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, CHORD + k * 0.1));
       tl.fromTo("#g-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power4.out" }, CHORD + 0.7);
-
       tl.set({}, {}, 8.99);
       window.__timelines["greeting"] = tl;
     })();

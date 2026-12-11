@@ -1,6 +1,6 @@
 # ADI: Merry Christmas 2026 (one shot)
 
-A 9s greeting: one shot of a lit tree, then the ADI logo, then "Merry Christmas 2026". See `SCRIPT.md`.
+A 9s greeting: one camera move across a lit tree that lands on the ADI symbol, then the ADI wordmark, then "Merry Christmas 2026". See `SCRIPT.md`.
 
 ```bash
 ./fetch-media.sh                 # footage + music (Mixkit, free license); copy Staff fonts into assets/fonts/
