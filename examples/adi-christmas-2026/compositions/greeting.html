@@ -1,0 +1,452 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Staff XXX Condensed";
+      src: url("assets/fonts/StaffXXXCondensed-Bold.otf") format("opentype");
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: "Staff";
+      src: url("assets/fonts/Staff-Regular.otf") format("opentype");
+      font-weight: 400;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      /* One scene, three mounts (16:9, 9:16, 4:5): always fill the host, whatever data-width says. */
+      width: 100% !important;
+      height: 100% !important;
+      overflow: hidden;
+      container-type: size;
+      background: #3e000d;
+    }
+    /* Layout tokens. Default: 16:9. Container queries switch to 4:5 and 9:16. */
+    #g-frame {
+      --tree-top: 5.5cqh;
+      --tree-h: 58cqh;
+      --head-top: 67cqh;
+      --head-size: 10cqh;
+      --sub-top: 79.6cqh;
+      --sub-size: 2.9cqh;
+      --logo-bottom: 6.2cqh;
+      --logo-h: 4.4cqh;
+      position: absolute;
+      inset: 0;
+    }
+    @container (max-aspect-ratio: 9/10) {
+      #g-frame {
+        --tree-top: 7cqh;
+        --tree-h: 54cqh;
+        --head-top: 65cqh;
+        --head-size: 8.6cqh;
+        --sub-top: 75.8cqh;
+        --sub-size: 2.6cqh;
+        --logo-bottom: 7cqh;
+        --logo-h: 3.9cqh;
+      }
+    }
+    @container (max-aspect-ratio: 2/3) {
+      #g-frame {
+        --tree-top: 12cqh;
+        --tree-h: 44cqh;
+        --head-top: 61cqh;
+        --head-size: 6.2cqh;
+        --sub-top: 69.2cqh;
+        --sub-size: 1.9cqh;
+        --logo-bottom: 10cqh;
+        --logo-h: 2.9cqh;
+      }
+    }
+
+    /* The surface: matte burgundy card under one soft key light. */
+    .g-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #g-key {
+      background: radial-gradient(ellipse 70% 62% at 50% 34%, rgba(99, 36, 49, 0.95) 0%, rgba(99, 36, 49, 0) 70%);
+    }
+    #g-warm {
+      background: radial-gradient(ellipse 75% 55% at 50% 108%, rgba(255, 113, 10, 0.26) 0%, rgba(255, 113, 10, 0) 70%);
+    }
+    #g-fibre {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.9  0 0 0 0 0.9  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+      background-size: 600px 600px;
+      opacity: 0.06;
+      mix-blend-mode: soft-light;
+    }
+    #g-vignette {
+      background: radial-gradient(ellipse 85% 85% at 50% 45%, rgba(43, 0, 9, 0) 55%, rgba(24, 0, 6, 0.72) 100%);
+    }
+    #g-grain {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' seed='11' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      background-size: 256px 256px;
+      opacity: 0.085;
+      mix-blend-mode: overlay;
+    }
+
+    /* The tree. Positioned by CSS, moved by the camera wrapper only. */
+    #g-tree-pos {
+      position: absolute;
+      left: 50%;
+      top: var(--tree-top);
+      height: var(--tree-h);
+      aspect-ratio: 600 / 740;
+      translate: -50% 0;
+    }
+    #g-tree-cam {
+      width: 100%;
+      height: 100%;
+    }
+    #g-tree {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .g-wire {
+      fill: none;
+      stroke: #fffdfa;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .g-wire.outer {
+      stroke-width: 2.6;
+      opacity: 0.95;
+    }
+    .g-wire.inner {
+      stroke-width: 1.4;
+      opacity: 0.62;
+    }
+    .g-shadow {
+      fill: none;
+      stroke: #120004;
+      stroke-linecap: round;
+      opacity: 0.55;
+    }
+
+    /* Type. Centered under the motif, per the brief. */
+    #g-head {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: var(--head-top);
+      text-align: center;
+      font-family: "Staff XXX Condensed", sans-serif;
+      font-weight: 700;
+      font-size: var(--head-size);
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: #fffdfa;
+      white-space: nowrap;
+    }
+    #g-head span {
+      display: inline-block;
+      margin: 0 0.09em;
+    }
+    #g-year {
+      color: #ff710a;
+    }
+    #g-sub {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: var(--sub-top);
+      text-align: center;
+      font-family: "Staff", sans-serif;
+      font-weight: 400;
+      font-size: var(--sub-size);
+      letter-spacing: 0.01em;
+      color: #fffdfa;
+      opacity: 0.86;
+    }
+    #g-logo {
+      position: absolute;
+      left: 50%;
+      bottom: var(--logo-bottom);
+      height: var(--logo-h);
+      translate: -50% 0;
+    }
+    #g-logo img {
+      height: 100%;
+      width: auto;
+      display: block;
+    }
+
+    /* Snow: a few flakes in front of the lens, out of focus. */
+    #g-snow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .g-flake {
+      position: absolute;
+      left: 0;
+      top: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 253, 250, 0.95) 0%, rgba(255, 253, 250, 0.5) 45%, rgba(255, 253, 250, 0) 72%);
+    }
+  </style>
+
+  <div id="root" data-composition-id="greeting" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"word1","type":"string","label":"Headline word 1","default":"MERRY"},{"id":"word2","type":"string","label":"Headline word 2","default":"CHRISTMAS"},{"id":"year","type":"string","label":"Year (orange)","default":"2026"},{"id":"subline","type":"string","label":"Subline","default":"From all of us at ADI."}]'>
+    <div id="g-frame">
+      <div id="g-key" class="g-layer" data-layout-ignore></div>
+      <div id="g-warm" class="g-layer" data-layout-ignore></div>
+      <div id="g-fibre" class="g-layer" data-layout-ignore></div>
+
+      <div id="g-tree-pos" data-layout-allow-overflow>
+        <div id="g-tree-cam">
+          <svg id="g-tree" viewBox="0 0 600 740" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="g-soft" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="2.2" />
+              </filter>
+              <radialGradient id="g-halo">
+                <stop offset="0" stop-color="#ff8a2e" stop-opacity="0.62" />
+                <stop offset="0.35" stop-color="#ff710a" stop-opacity="0.22" />
+                <stop offset="1" stop-color="#ff710a" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="g-bulb" cx="0.42" cy="0.38" r="0.65">
+                <stop offset="0" stop-color="#fff6e8" />
+                <stop offset="0.45" stop-color="#ffb070" />
+                <stop offset="1" stop-color="#ff710a" />
+              </radialGradient>
+              <radialGradient id="g-star-halo">
+                <stop offset="0" stop-color="#ff710a" stop-opacity="0.4" />
+                <stop offset="0.5" stop-color="#ff710a" stop-opacity="0.1" />
+                <stop offset="1" stop-color="#ff710a" stop-opacity="0" />
+              </radialGradient>
+              <!-- Official ADI symbol gradient, from the logo kit file. -->
+              <linearGradient id="g-sym-grad" x1="71.6572" y1="141.128" x2="71.6572" y2="37.3942" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FE7109" />
+                <stop offset="1" stop-color="#003BFF" />
+              </linearGradient>
+              <linearGradient id="g-glint-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="0" />
+                <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.75" />
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+              <clipPath id="g-sym-clip">
+                <path id="g-sym-path" d="M0.640192 117.48C-0.21137 116.077 -0.2114 114.319 0.640132 112.916L67.8723 2.12827C69.5929 -0.706839 73.7177 -0.706931 75.4384 2.12809L142.674 112.908C143.525 114.311 143.525 116.07 142.674 117.473L75.4382 228.26C73.7176 231.095 69.5927 231.095 67.8722 228.26L0.640192 117.48ZM111.062 121.911C112.846 118.973 110.724 115.219 107.28 115.219L36.0275 115.219C32.5828 115.219 30.461 118.973 32.2449 121.911L67.8724 180.594C69.5932 183.428 73.7171 183.428 75.4378 180.593L111.062 121.911ZM71.6552 152.977C64.7262 152.977 59.1084 147.366 59.1084 140.445C59.1091 133.525 64.7269 127.916 71.6552 127.916C78.5839 127.916 84.2013 133.525 84.2024 140.445C84.2024 147.366 78.5842 152.977 71.6552 152.977Z" />
+              </clipPath>
+            </defs>
+            <g id="g-warmpools"></g>
+            <g id="g-shadows" transform="translate(3.5 6)" filter="url(#g-soft)"></g>
+            <g id="g-wires"></g>
+            <g id="g-bulbs"></g>
+            <!-- The star: the official ADI symbol, unaltered, 130 units tall, its lower point on the apex. -->
+            <g id="g-star">
+              <circle id="g-star-halo" cx="300" cy="86" r="150" fill="url(#g-star-halo)" />
+              <g transform="translate(262.48 28) scale(0.5195)">
+                <path id="g-star-shadow" d="M0.640192 117.48C-0.21137 116.077 -0.2114 114.319 0.640132 112.916L67.8723 2.12827C69.5929 -0.706839 73.7177 -0.706931 75.4384 2.12809L142.674 112.908C143.525 114.311 143.525 116.07 142.674 117.473L75.4382 228.26C73.7176 231.095 69.5927 231.095 67.8722 228.26L0.640192 117.48Z" fill="#120004" opacity="0.5" transform="translate(7 11)" filter="url(#g-soft)" />
+                <use href="#g-sym-path" fill="url(#g-sym-grad)" />
+                <g clip-path="url(#g-sym-clip)">
+                  <g id="g-glint"><rect x="-90" y="-40" width="70" height="320" fill="url(#g-glint-grad)" transform="rotate(18 71 115)" /></g>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div id="g-head"><span id="g-w1" data-var-text="word1">MERRY</span><span id="g-w2" data-var-text="word2">CHRISTMAS</span><span id="g-year" data-var-text="year">2026</span></div>
+      <div id="g-sub" data-var-text="subline">From all of us at ADI.</div>
+      <div id="g-logo"><img id="g-logo-img" src="assets/logo/adi-white-mono.svg" alt="ADI" /></div>
+
+      <div id="g-snow" data-layout-ignore></div>
+      <div id="g-vignette" class="g-layer" data-layout-ignore></div>
+      <div id="g-grain" class="g-layer" data-layout-ignore></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const NS = "http://www.w3.org/2000/svg";
+      const DUR = 12;
+
+      // ---------- Geometry: a six-row lattice tree, apex at (300,158), base at y=660. ----------
+      const APEX_Y = 158, BASE_Y = 660, HALF = 250, ROWS = 5;
+      const rowY = (r) => APEX_Y + (r * (BASE_Y - APEX_Y)) / ROWS;
+      const node = (r, i) => ({ x: 300 - (HALF * r) / ROWS + ((2 * HALF) / ROWS) * i, y: rowY(r) });
+
+      const wires = document.getElementById("g-wires");
+      const shadows = document.getElementById("g-shadows");
+      const bulbs = document.getElementById("g-bulbs");
+      const pools = document.getElementById("g-warmpools");
+
+      function line(id, a, b, kind) {
+        const d = `M${a.x} ${a.y} L${b.x} ${b.y}`;
+        const p = document.createElementNS(NS, "path");
+        p.setAttribute("d", d);
+        p.setAttribute("pathLength", "1");
+        p.setAttribute("class", "g-wire " + kind);
+        p.setAttribute("id", "g-l-" + id);
+        p.style.strokeDasharray = "1";
+        p.style.strokeDashoffset = "1";
+        wires.appendChild(p);
+        const s = p.cloneNode();
+        s.setAttribute("class", "g-shadow");
+        s.setAttribute("id", "g-s-" + id);
+        s.setAttribute("stroke-width", kind === "outer" ? "3.2" : "1.8");
+        shadows.appendChild(s);
+        return ["#g-l-" + id, "#g-s-" + id];
+      }
+
+      const apex = node(0, 0);
+      const baseL = node(ROWS, 0), baseR = node(ROWS, ROWS), baseC = { x: 300, y: BASE_Y };
+      const outline = {
+        left: line("left", apex, baseL, "outer"),
+        right: line("right", apex, baseR, "outer"),
+        baseL: line("baseL", baseC, baseL, "outer"),
+        baseR: line("baseR", baseC, baseR, "outer"),
+        trunkL: line("trunkL", { x: 280, y: BASE_Y }, { x: 280, y: 716 }, "outer"),
+        trunkR: line("trunkR", { x: 320, y: BASE_Y }, { x: 320, y: 716 }, "outer"),
+        trunkB: line("trunkB", { x: 280, y: 716 }, { x: 320, y: 716 }, "outer"),
+      };
+      const tiers = [];
+      for (let r = 1; r < ROWS; r++) tiers.push(line("t" + r, node(r, 0), node(r, r), "inner"));
+      const diags = [];
+      for (let r = 0; r < ROWS; r++) {
+        const row = [];
+        for (let i = 0; i <= r; i++) {
+          // down-left edge, skip the outer left side
+          if (i !== 0) row.push(line(`dl${r}-${i}`, node(r, i), node(r + 1, i), "inner"));
+          // down-right edge, skip the outer right side
+          if (i !== r) row.push(line(`dr${r}-${i}`, node(r, i), node(r + 1, i + 1), "inner"));
+        }
+        diags.push(row);
+      }
+
+      // Bulbs on every joint below the apex, grouped by row.
+      const bulbRows = [];
+      for (let r = 1; r <= ROWS; r++) {
+        const row = [];
+        for (let i = 0; i <= r; i++) {
+          const n = node(r, i);
+          const id = `g-b${r}-${i}`;
+          const pool = document.createElementNS(NS, "circle");
+          pool.setAttribute("cx", n.x); pool.setAttribute("cy", n.y + 4); pool.setAttribute("r", "46");
+          pool.setAttribute("fill", "url(#g-halo)"); pool.setAttribute("id", id + "-pool");
+          pool.style.opacity = "0";
+          pools.appendChild(pool);
+          const g = document.createElementNS(NS, "g");
+          g.setAttribute("id", id);
+          g.innerHTML =
+            `<circle cx="${n.x + 2.5}" cy="${n.y + 5}" r="6.5" fill="#120004" opacity="0.5" filter="url(#g-soft)"/>` +
+            `<circle cx="${n.x}" cy="${n.y}" r="6.5" fill="#fffdfa" fill-opacity="0.16" stroke="#fffdfa" stroke-opacity="0.7" stroke-width="1.2"/>` +
+            `<circle id="${id}-core" cx="${n.x}" cy="${n.y}" r="6.5" fill="url(#g-bulb)" opacity="0"/>`;
+          bulbs.appendChild(g);
+          row.push({ group: "#" + id, core: "#" + id + "-core", pool: "#" + id + "-pool" });
+        }
+        bulbRows.push(row);
+      }
+
+      // ---------- Snow: seeded, every position a function of time. ----------
+      function mulberry32(a) {
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rand = mulberry32(2026);
+      const root = document.querySelector('[data-composition-id="greeting"]');
+      const W = root.clientWidth || 1920, H = root.clientHeight || 1080;
+      const unit = Math.min(W, H) / 1080;
+      const snowEl = document.getElementById("g-snow");
+      const flakes = [];
+      for (let k = 0; k < 26; k++) {
+        const depth = rand(); // 0 far, 1 near
+        const size = (5 + depth * 16) * unit;
+        const el = document.createElement("div");
+        el.className = "g-flake";
+        el.style.width = el.style.height = size + "px";
+        el.style.filter = `blur(${(0.6 + depth * depth * 5).toFixed(2)}px)`;
+        el.style.opacity = (0.22 + 0.36 * (1 - Math.abs(depth - 0.45))).toFixed(2);
+        snowEl.appendChild(el);
+        flakes.push({
+          el, x0: rand() * W, y0: rand() * (H + 80), speed: (28 + depth * 70) * unit,
+          sway: (6 + rand() * 16) * unit, freq: 0.35 + rand() * 0.5, ph: rand() * 6.283,
+        });
+      }
+      function placeSnow(t) {
+        for (const f of flakes) {
+          const y = ((f.y0 + f.speed * t) % (H + 80)) - 40;
+          const x = f.x0 + Math.sin(f.ph + t * f.freq) * f.sway;
+          f.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+        }
+      }
+      placeSnow(0);
+
+      // ---------- Camera: the tree starts centred and larger, then eases back to its place. ----------
+      const pos = document.getElementById("g-tree-pos");
+      const treeTop = pos.offsetTop, treeH = pos.offsetHeight;
+      const START_SCALE = 1.16;
+      const startY = H / 2 - (treeTop + treeH / 2);
+
+      // ---------- Timeline ----------
+      const tl = gsap.timeline({ paused: true });
+      const draw = (targets, dur, at, ease) =>
+        tl.fromTo(targets, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: dur, ease: ease || "power2.inOut" }, at);
+
+      // Surface and life that run the whole film.
+      tl.fromTo("#g-warm", { opacity: 0 }, { opacity: 1, duration: 3, ease: "power2.inOut" }, 0);
+      // Grain re-rolls 24 times a second: each step jumps the tile ~100px, so the noise flickers instead of sliding.
+      tl.fromTo("#g-grain", { backgroundPosition: "0px 0px" }, { backgroundPosition: `${97 * 24 * DUR}px ${61 * 24 * DUR}px`, duration: DUR, ease: `steps(${24 * DUR})` }, 0);
+      const snowProxy = { t: 0 };
+      tl.fromTo(snowProxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => placeSnow(snowProxy.t) }, 0);
+
+      // 0-3s: the outline draws as wire.
+      draw([...outline.left, ...outline.right], 1.3, 0.2);
+      draw([...outline.baseL, ...outline.baseR], 0.8, 1.3);
+      draw([...outline.trunkL, ...outline.trunkR], 0.45, 1.85, "power2.out");
+      draw(outline.trunkB, 0.3, 2.2, "power2.out");
+
+      // 2.2-3.4s: the lattice stitches the inside, top to bottom.
+      tiers.forEach((t, k) => draw(t, 0.5, 2.25 + k * 0.16, "power3.out"));
+      diags.forEach((row, r) => row.forEach((d, k) => draw(d, 0.42, 2.3 + r * 0.17 + k * 0.025, "power3.out")));
+
+      // Unlit bulbs appear as the lattice reaches their row.
+      bulbRows.forEach((row, k) =>
+        tl.fromTo(row.map((b) => b.group), { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out", stagger: 0.02 }, 2.55 + k * 0.17));
+
+      // 3.4-4.8s: bulbs flick on, bottom row first.
+      const ROW_T = [3.45, 3.75, 4.05, 4.35, 4.65]; // row 5 .. row 1
+      for (let k = 0; k < ROWS; k++) {
+        const row = bulbRows[ROWS - 1 - k];
+        row.forEach((b, i) => {
+          const at = ROW_T[k] + i * 0.03;
+          // A filament flick: on, dip, on.
+          tl.to(b.core, { keyframes: [ { opacity: 1, duration: 0.05 }, { opacity: 0.45, duration: 0.05 }, { opacity: 1, duration: 0.08 } ] }, at);
+          tl.fromTo(b.pool, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, at + 0.04);
+        });
+      }
+
+      // 5.0s: the ADI symbol lands on the apex like a star; one glint.
+      tl.fromTo("#g-star", { opacity: 0, y: -46 }, { opacity: 1, y: 0, duration: 0.75, ease: "expo.out" }, 5.0);
+      tl.fromTo("#g-star-halo", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.out" }, 5.1);
+      tl.fromTo("#g-glint", { x: 0 }, { x: 330, duration: 0.65, ease: "power2.inOut" }, 5.75);
+
+      // 6.0-7.0s: the camera eases back to make room for the greeting.
+      tl.fromTo("#g-tree-cam", { y: startY, scale: START_SCALE }, { y: 0, scale: 1, duration: 1.05, ease: "power2.inOut" }, 6.0);
+
+      // 6.7s on: headline word by word, subline, then the mark.
+      ["#g-w1", "#g-w2", "#g-year"].forEach((w, k) =>
+        tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 6.7 + k * 0.1));
+      tl.fromTo("#g-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 0.86, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 7.5);
+      tl.fromTo("#g-logo-img", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, 8.2);
+
+      // 9.4s: one wave of light runs up the tree to the star.
+      for (let k = 0; k < ROWS; k++) {
+        const rowPools = bulbRows[ROWS - 1 - k].map((b) => b.pool);
+        tl.fromTo(rowPools, { scale: 1 }, { keyframes: [ { scale: 1.4, duration: 0.22, ease: "power2.out" }, { scale: 1, duration: 0.55, ease: "power2.inOut" } ], transformOrigin: "50% 50%" }, 9.4 + k * 0.12);
+      }
+      tl.fromTo("#g-star-halo", { scale: 1 }, { keyframes: [ { scale: 1.22, duration: 0.28, ease: "power2.out" }, { scale: 1, duration: 0.7, ease: "power2.inOut" } ], transformOrigin: "50% 50%" }, 9.4 + ROWS * 0.12);
+
+      tl.set({}, {}, DUR - 0.01);
+      window.__timelines["greeting"] = tl;
+    })();
+  </script>
+</template>
