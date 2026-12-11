@@ -1,0 +1,221 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Staff XXX Condensed";
+      src: url("assets/fonts/StaffXXXCondensed-Bold.otf") format("opentype");
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: "Staff";
+      src: url("assets/fonts/Staff-Regular.otf") format("opentype");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "Staff";
+      src: url("assets/fonts/Staff-Medium.otf") format("opentype");
+      font-weight: 500;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      /* One overlay, three mounts (16:9, 9:16, 4:5): always fill the host. */
+      width: 100% !important;
+      height: 100% !important;
+      overflow: hidden;
+      container-type: size;
+      pointer-events: none;
+    }
+    /* Layout tokens. Default 16:9; container queries switch to 4:5 and 9:16. */
+    #o-frame {
+      --line-bottom: 10cqh;
+      --line-size: 3.6cqh;
+      --star-top: 17cqh;
+      --star-h: 15cqh;
+      --head-top: 38.5cqh;
+      --head-size: 13cqh;
+      --sub-top: 55.5cqh;
+      --sub-size: 3.2cqh;
+      --logo-bottom: 7cqh;
+      --logo-h: 5.2cqh;
+      position: absolute;
+      inset: 0;
+    }
+    @container (max-aspect-ratio: 9/10) {
+      #o-frame {
+        --line-bottom: 11cqh;
+        --line-size: 3cqh;
+        --star-top: 20cqh;
+        --star-h: 11cqh;
+        --head-top: 37cqh;
+        --head-size: 9cqh;
+        --sub-top: 49.5cqh;
+        --sub-size: 2.6cqh;
+        --logo-bottom: 7.5cqh;
+        --logo-h: 4.2cqh;
+      }
+    }
+    @container (max-aspect-ratio: 2/3) {
+      #o-frame {
+        --line-bottom: 16cqh;
+        --line-size: 2.3cqh;
+        --star-top: 27cqh;
+        --star-h: 8cqh;
+        --head-top: 39.5cqh;
+        --head-size: 6.6cqh;
+        --sub-top: 48.6cqh;
+        --sub-size: 1.95cqh;
+        --logo-bottom: 10cqh;
+        --logo-h: 3cqh;
+      }
+    }
+
+    /* Montage: a soft floor so the held line reads on any shot. */
+    #o-floor {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(43, 0, 9, 0.62) 0%, rgba(43, 0, 9, 0) 34%);
+    }
+    #o-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: var(--line-bottom);
+      text-align: center;
+      font-family: "Staff", sans-serif;
+      font-weight: 500;
+      font-size: var(--line-size);
+      letter-spacing: 0.01em;
+      color: #fffdfa;
+      text-shadow: 0 2px 18px rgba(43, 0, 9, 0.55);
+    }
+
+    /* End card: Elegant Burgundy washes over the defocused tree, its lights still glowing through. */
+    #o-wash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 90% 80% at 50% 42%, rgba(62, 0, 13, 0.48) 0%, rgba(43, 0, 9, 0.84) 100%);
+    }
+    #o-star-wrap {
+      position: absolute;
+      left: 50%;
+      top: var(--star-top);
+      height: var(--star-h);
+      aspect-ratio: 143.3 / 231;
+      translate: -50% 0;
+    }
+    #o-star-glow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 520%;
+      aspect-ratio: 1;
+      translate: -50% -50%;
+      background: radial-gradient(circle, rgba(255, 113, 10, 0.42) 0%, rgba(255, 113, 10, 0.12) 32%, rgba(255, 113, 10, 0) 62%);
+    }
+    #o-star {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #o-head {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: var(--head-top);
+      text-align: center;
+      font-family: "Staff XXX Condensed", sans-serif;
+      font-weight: 700;
+      font-size: var(--head-size);
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: #fffdfa;
+      white-space: nowrap;
+    }
+    #o-head span {
+      display: inline-block;
+      margin: 0 0.09em;
+    }
+    #o-year {
+      color: #ff710a;
+    }
+    #o-sub {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: var(--sub-top);
+      text-align: center;
+      font-family: "Staff", sans-serif;
+      font-weight: 400;
+      font-size: var(--sub-size);
+      letter-spacing: 0.01em;
+      color: #fffdfa;
+    }
+    #o-logo {
+      position: absolute;
+      left: 50%;
+      bottom: var(--logo-bottom);
+      height: var(--logo-h);
+      translate: -50% 0;
+    }
+    #o-logo img {
+      height: 100%;
+      width: auto;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="greeting" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"line","type":"string","label":"Montage line","default":"Here’s to every connection."},{"id":"word1","type":"string","label":"Headline word 1","default":"MERRY"},{"id":"word2","type":"string","label":"Headline word 2","default":"CHRISTMAS"},{"id":"year","type":"string","label":"Year (orange)","default":"2026"},{"id":"subline","type":"string","label":"Subline","default":"From all of us at ADI."}]'>
+    <div id="o-frame">
+      <div id="o-floor" data-layout-ignore></div>
+      <div id="o-line" data-var-text="line">Here’s to every connection.</div>
+
+      <div id="o-wash" data-layout-ignore></div>
+      <div id="o-star-wrap" data-layout-allow-overflow>
+        <div id="o-star-glow" data-layout-ignore></div>
+        <!-- The official ADI symbol, unaltered, in its kit gradient. -->
+        <svg id="o-star" viewBox="0 0 143.3 231" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="o-sym-grad" x1="71.6572" y1="141.128" x2="71.6572" y2="37.3942" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FE7109" />
+              <stop offset="1" stop-color="#003BFF" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#o-sym-grad)" d="M0.640192 117.48C-0.21137 116.077 -0.2114 114.319 0.640132 112.916L67.8723 2.12827C69.5929 -0.706839 73.7177 -0.706931 75.4384 2.12809L142.674 112.908C143.525 114.311 143.525 116.07 142.674 117.473L75.4382 228.26C73.7176 231.095 69.5927 231.095 67.8722 228.26L0.640192 117.48ZM111.062 121.911C112.846 118.973 110.724 115.219 107.28 115.219L36.0275 115.219C32.5828 115.219 30.461 118.973 32.2449 121.911L67.8724 180.594C69.5932 183.428 73.7171 183.428 75.4378 180.593L111.062 121.911ZM71.6552 152.977C64.7262 152.977 59.1084 147.366 59.1084 140.445C59.1091 133.525 64.7269 127.916 71.6552 127.916C78.5839 127.916 84.2013 133.525 84.2024 140.445C84.2024 147.366 78.5842 152.977 71.6552 152.977Z" />
+        </svg>
+      </div>
+      <div id="o-head"><span id="o-w1" data-var-text="word1">MERRY</span><span id="o-w2" data-var-text="word2">CHRISTMAS</span><span id="o-year" data-var-text="year">2026</span></div>
+      <div id="o-sub" data-var-text="subline">From all of us at ADI.</div>
+      <div id="o-logo"><img id="o-logo-img" src="assets/logo/adi-white-mono.svg" alt="ADI" /></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Beat grid: "Tinsel and Mistletoe" at 107.7 BPM, cut from 78.6s so its final chord lands at 6.55s.
+      const CHORD = 6.55;
+      const tl = gsap.timeline({ paused: true });
+
+      // Montage line: in on the first beat, held across four shots, out before the wash.
+      tl.fromTo("#o-floor", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
+      tl.fromTo("#o-line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.4);
+      tl.to("#o-line", { opacity: 0, filter: "blur(6px)", duration: 0.2, ease: "power2.in" }, 5.6);
+      tl.to("#o-floor", { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 5.6);
+
+      // The wash: burgundy floods in while the tree defocuses (blur lives on the footage itself).
+      tl.fromTo("#o-wash", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.inOut" }, 5.75);
+
+      // The ADI star arrives just ahead of the chord, the headline on it.
+      tl.fromTo("#o-star", { opacity: 0, y: -30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, CHORD - 0.3);
+      tl.fromTo("#o-star-glow", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 1.1, ease: "power2.out" }, CHORD - 0.2);
+      ["#o-w1", "#o-w2", "#o-year"].forEach((w, k) =>
+        tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, CHORD + k * 0.1));
+      tl.fromTo("#o-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, CHORD + 0.75);
+      tl.fromTo("#o-logo-img", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, CHORD + 1.45);
+
+      tl.set({}, {}, 11.99);
+      window.__timelines["greeting"] = tl;
+    })();
+  </script>
+</template>
