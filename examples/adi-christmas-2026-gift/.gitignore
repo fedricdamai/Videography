@@ -1,0 +1,7 @@
+# Licensed media stays out of git: Mixkit footage and music, downloaded fonts.
+# Run ./fetch-media.sh to rebuild assets/footage and assets/audio.
+assets/footage/
+assets/audio/
+.src/
+preview/
+renders/
