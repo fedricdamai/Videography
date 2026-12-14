@@ -1,7 +1,7 @@
 """Writes the three root files: index.html (16:9), formats/vertical.html (9:16), formats/portrait.html (4:5).
 
 One real, top-down shot of a Christmas table. Hands set a wrapped present down, then stick a
-blue note on it. The note reads MERRY CHRISTMAS! - ADI in pencil, with the ADI symbol sketched
+note on it. The note reads MERRY CHRISTMAS! - ADI in pencil, with the ADI symbol sketched
 beside the name (composited by tools/tag_plate.py). Once the note is down, the camera leans in
 until it can be read. Nothing else is added.
 
@@ -61,11 +61,12 @@ def page(w, h, label, k0, c0, k1, c1):
       window.__timelines = window.__timelines || {{}};
       const tl = gsap.timeline({{ paused: true }});
       // A slow lean-in on the note once it is down, as if someone stepped closer to read it.
-      // The zoom pivots on the camera's centre, which is placed at the middle of the frame.
-      tl.fromTo("#world",
-        {{ x: {w / 2 - c0[0]}, y: {h / 2 - c0[1]}, scale: {k0}, transformOrigin: "{c0[0]}px {c0[1]}px" }},
-        {{ x: {w / 2 - c1[0]}, y: {h / 2 - c1[1]}, scale: {k1}, transformOrigin: "{c1[0]}px {c1[1]}px", duration: {PUSH[1] - PUSH[0]}, ease: "power2.inOut" }},
-        {PUSH[0]});
+      // One camera value (centre and zoom) is tweened and the transform is set from it each frame,
+      // so the zoom always pivots on the centre and the view never leaves the footage.
+      const cam = {{ cx: {c0[0]}, cy: {c0[1]}, k: {k0} }};
+      const place = () => gsap.set("#world", {{ x: {w / 2} - cam.k * cam.cx, y: {h / 2} - cam.k * cam.cy, scale: cam.k, transformOrigin: "0px 0px" }});
+      place();
+      tl.to(cam, {{ cx: {c1[0]}, cy: {c1[1]}, k: {k1}, duration: {PUSH[1] - PUSH[0]}, ease: "power2.inOut", onUpdate: place }}, {PUSH[0]});
       tl.set({{}}, {{}}, {LENGTH - 0.01});
       window.__timelines["main"] = tl;
     </script>

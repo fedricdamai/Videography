@@ -24,11 +24,12 @@
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       // A slow lean-in on the note once it is down, as if someone stepped closer to read it.
-      // The zoom pivots on the camera's centre, which is placed at the middle of the frame.
-      tl.fromTo("#world",
-        { x: -960.0, y: -540.0, scale: 0.5, transformOrigin: "1920px 1080px" },
-        { x: -2006.0, y: -640.0, scale: 1.1, transformOrigin: "2966px 1180px", duration: 4.0, ease: "power2.inOut" },
-        5.6);
+      // One camera value (centre and zoom) is tweened and the transform is set from it each frame,
+      // so the zoom always pivots on the centre and the view never leaves the footage.
+      const cam = { cx: 1920, cy: 1080, k: 0.5 };
+      const place = () => gsap.set("#world", { x: 960.0 - cam.k * cam.cx, y: 540.0 - cam.k * cam.cy, scale: cam.k, transformOrigin: "0px 0px" });
+      place();
+      tl.to(cam, { cx: 2966, cy: 1180, k: 1.1, duration: 4.0, ease: "power2.inOut", onUpdate: place }, 5.6);
       tl.set({}, {}, 10.99);
       window.__timelines["main"] = tl;
     </script>
