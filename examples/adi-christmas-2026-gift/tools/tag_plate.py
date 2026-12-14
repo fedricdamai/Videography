@@ -1,6 +1,10 @@
 """Builds the gift-tag plate: Mixkit 4887 (4K) with the sticky note's pencil writing
 ("DEAR MOM!") replaced by a pencilled MERRY CHRISTMAS! signed with the ADI symbol.
 
+On brand: the red wrapping paper and the red props turn ADI burgundy (#3E000D), and the
+blue sticky note turns Electric Orange (#FF710A), a colour neon sticky notes really come in.
+Both keep the footage's own light and texture: only colour moves, shading stays.
+
 How it stays real:
 - The note is found every frame by its colour (light blue, unlike anything else in the shot).
 - The old writing is erased by a grayscale closing inside the note, which lifts thin dark
@@ -17,11 +21,12 @@ import sys, subprocess, math
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
-SRC, OUT = sys.argv[1], sys.argv[2]
+SRC, OUT = (sys.argv + ["", ""])[1:3]
 PREVIEW = "--preview" in sys.argv
 FPS = 24000 / 1001
 ROI = (2200, 600)          # x, y of the search window (the gift side of the frame)
-WRITE_FROM = 150           # first frame the note is fully in view and flat enough to carry writing
+WRITE_FROM = 150           # first frame the note is flat enough for a rigid pose
+CURL_FROM = 143            # first frame the whole note is in view; until WRITE_FROM it rides a 4-corner warp
 NOTE = 366                 # note side in source px, measured at rest
 FONT = ".src/ReenieBeanie.ttf"
 SYMBOL = ".src/symbol.png"  # official ADI symbol, rasterised from assets/logo/adi-white-mono.svg
@@ -43,6 +48,70 @@ def find_note(f):
     cs, _ = cv2.findContours(mk, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     c = max(cs, key=cv2.contourArea)
     return mk, cv2.minAreaRect(c)
+
+
+def lab_of(hexc):
+    bgr = np.array([[[int(hexc[i:i + 2], 16) / 255 for i in (4, 2, 0)]]], np.float32)
+    return cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB)[0, 0]
+
+
+BURGUNDY, ORANGE = lab_of("3E000D"), lab_of("FF710A")
+RED_L, RED_B = 0.42, -15   # tuned so the graded wrap lands on the brand burgundy's hue
+
+
+def soft(x, a, b):
+    return np.clip((x - a) / (b - a), 0, 1)
+
+
+def recolour(f, note_mk):
+    """Reds to burgundy, the note's blue to orange. Lightness keeps the paper's creases and the light."""
+    hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV).astype(np.float32)
+    h, sat, val = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    # Red: hue near 176 (wraps at 180), saturated well past skin (S 25-50 here).
+    dh = np.minimum(np.abs(h - 176), 180 - np.abs(h - 176))
+    w_red = (1 - soft(dh, 9, 14)) * soft(sat, 62, 95) * soft(val, 30, 60)
+    w_red = cv2.GaussianBlur(w_red, (0, 0), 1.5)
+    # Blue note: hue near 104 inside the (grown) note, so the blue fairy lights stay blue.
+    w_note = np.zeros_like(w_red)
+    if note_mk is not None:
+        grown = cv2.GaussianBlur(cv2.dilate(note_mk, np.ones((25, 25), np.uint8)), (0, 0), 4).astype(np.float32) / 255
+        w_note = (1 - soft(np.abs(h - 104), 14, 26)) * soft(sat, 22, 55) * grown
+        # The note's own edge pixels mix with the wrap behind them: take them whole.
+        edge = cv2.GaussianBlur(cv2.dilate(note_mk, np.ones((5, 5), np.uint8)), (0, 0), 1.5).astype(np.float32) / 255
+        w_note = np.maximum(w_note, edge)
+        w_red = w_red * (1 - w_note)
+    if w_red.max() < 0.01 and w_note.max() < 0.01:
+        return f
+    lab = cv2.cvtColor(f.astype(np.float32) / 255, cv2.COLOR_BGR2LAB)
+    L = lab[..., 0]
+    # Burgundy paper: darker, a touch more chroma, hue turned toward the brand burgundy.
+    red = np.empty_like(lab)
+    red[..., 0] = L * RED_L
+    k = np.clip(L / 40, 0.3, 1.4)[..., None]
+    red[..., 1] = BURGUNDY[1] * 1.15 * k[..., 0]
+    red[..., 2] = RED_B * k[..., 0]   # below zero on purpose: the warm grade adds yellow back
+    # Orange note: a little brighter than the blue, with the brand orange's chroma scaled by the light.
+    org = np.empty_like(lab)
+    org[..., 0] = np.clip(L * 1.12, 0, 96)
+    k = np.clip(L / 58, 0.25, 1.2)[..., None]
+    org[..., 1:] = ORANGE[1:] * 0.9 * k
+    out = lab * (1 - w_red[..., None] - w_note[..., None]) + red * w_red[..., None] + org * w_note[..., None]
+    return (cv2.cvtColor(out, cv2.COLOR_LAB2BGR) * 255).clip(0, 255).astype(np.uint8)
+
+
+def note_quad(mk):
+    """The note's four corners while it is still curled: its hull simplified to a quadrilateral."""
+    ys, xs = np.nonzero(mk)
+    if len(xs) == 0 or ys.max() >= 2155 or xs.max() >= 3835:
+        return None
+    cs, _ = cv2.findContours(mk, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    hull = cv2.convexHull(max(cs, key=cv2.contourArea))
+    per = cv2.arcLength(hull, True)
+    for e in np.linspace(0.01, 0.12, 40):
+        q = cv2.approxPolyDP(hull, e * per, True)
+        if len(q) == 4:
+            return q.reshape(4, 2).astype(np.float32)
+    return None
 
 
 def writing_layer():
@@ -78,12 +147,14 @@ def writing_layer():
 def main():
     # Pass 1: measure the note on every frame (frames are not kept: 4K is heavy).
     cap = cv2.VideoCapture(SRC)
-    rects = []
+    rects, quads = [], []
     while True:
         ok, f = cap.read()
         if not ok:
             break
-        rects.append(find_note(f)[1])
+        mk, r = find_note(f)
+        rects.append(r)
+        quads.append(note_quad(mk) if mk is not None and CURL_FROM <= len(rects) - 1 < WRITE_FROM else None)
     n = len(rects)
     rest = [r for r in rects[175:] if r]
     rest_c = np.mean([r[0] for r in rest], 0)
@@ -106,28 +177,58 @@ def main():
         pose[i] = (np.array(r[0]), a)
         prev = a
     layer = writing_layer()
+    # Curled frames: match the quad's corners to the layer's, by continuity with the next frame's pose.
+    src = np.float32([[0, 0], [NOTE, 0], [NOTE, NOTE], [0, NOTE]])
+    homs = [None] * n
+    nxt = None
+    for i in range(WRITE_FROM - 1, CURL_FROM - 1, -1):
+        q = quads[i]
+        if q is None:
+            continue
+        if nxt is None:
+            c, a = pose[WRITE_FROM]
+            M = cv2.getRotationMatrix2D((NOTE / 2, NOTE / 2), -a, 1.0)
+            M[:, 2] += c - NOTE / 2
+            nxt = cv2.transform(src[None], M)[0]
+        pred = nxt - nxt.mean(0) + q.mean(0)
+        # Same winding as the prediction, then the rotation of corners that sits closest.
+        wind = lambda p: float(cv2.contourArea(p.astype(np.float32), oriented=True))
+        if wind(q) * wind(pred) < 0:
+            q = q[::-1].copy()
+        q = min((np.roll(q, k, 0) for k in range(4)), key=lambda r: float(np.linalg.norm(r - pred, axis=1).sum()))
+        homs[i] = cv2.getPerspectiveTransform(src, q)
+        nxt = q
     ink = np.array([92, 84, 78], np.float32) / 255  # graphite in BGR, multiplied onto the paper
 
     def composite(i, f):
         mk = find_note(f)[0]
         if mk is None:
-            return f
+            return recolour(f, None)
         inner = cv2.erode(mk, np.ones((9, 9), np.uint8))
         lifted = cv2.morphologyEx(f, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19)))
         w = cv2.GaussianBlur(inner, (0, 0), 3).astype(np.float32)[..., None] / 255
         f = (f * (1 - w) + np.maximum(f, lifted) * w).astype(np.uint8)
-        if pose[i] is None:
+        f = recolour(f, mk)
+        if homs[i] is not None:
+            al = cv2.warpPerspective(layer, homs[i], (3840, 2160), flags=cv2.INTER_LINEAR)
+            c = cv2.perspectiveTransform(np.float32([[[NOTE / 2, NOTE / 2]]]), homs[i])[0, 0]
+            nx = homs[i + 1] if homs[i + 1] is not None else None
+            c2 = (cv2.perspectiveTransform(np.float32([[[NOTE / 2, NOTE / 2]]]), nx)[0, 0] if nx is not None
+                  else (pose[i + 1][0] if pose[i + 1] is not None else c))
+        elif pose[i] is not None:
+            c, a = pose[i]
+            M = cv2.getRotationMatrix2D((NOTE / 2, NOTE / 2), -a, 1.0)
+            M[:, 2] += c - NOTE / 2
+            al = cv2.warpAffine(layer, M, (3840, 2160), flags=cv2.INTER_LINEAR)
+            c2 = pose[i + 1][0] if i + 1 < n and pose[i + 1] is not None else c
+        else:
             return f
-        c, a = pose[i]
-        M = cv2.getRotationMatrix2D((NOTE / 2, NOTE / 2), -a, 1.0)
-        M[:, 2] += c - NOTE / 2
-        al = cv2.warpAffine(layer, M, (3840, 2160), flags=cv2.INTER_LINEAR)
         # Motion blur along the note's travel while the hand moves it.
-        if i + 1 < n and pose[i + 1] is not None:
-            v = pose[i + 1][0] - c
+        if True:
+            v = np.asarray(c2, np.float32) - np.asarray(c, np.float32)
             sp = float(np.hypot(*v))
-            if sp > 1.5:
-                k = int(min(31, sp * 0.8)) | 1
+            if sp > 4:
+                k = int(min(15, sp * 0.3)) | 1
                 kern = np.zeros((k, k), np.float32)
                 cv2.line(kern, (k // 2 - int(v[0] / sp * k / 2), k // 2 - int(v[1] / sp * k / 2)),
                          (k // 2 + int(v[0] / sp * k / 2), k // 2 + int(v[1] / sp * k / 2)), 1, 1)
@@ -139,12 +240,15 @@ def main():
     # Pass 2: composite in order, streaming.
     cap = cv2.VideoCapture(SRC)
     if PREVIEW:
-        want = [130, 145, 150, 154, 158, 166, 175, 200]
+        want = [100, 143, 145, 147, 149, 152, 166, 200]
         tiles = []
         for i in range(n):
             ok, f = cap.read()
             if i in want:
-                tiles.append(cv2.resize(composite(i, f)[900:2160, 2500:3640], (570, 630)))
+                g = composite(i, f)
+                if i == 200:
+                    cv2.imwrite(OUT.replace(".jpg", "-full.jpg"), cv2.resize(g, (1920, 1080)))
+                tiles.append(cv2.resize(g[900:2160, 2500:3640], (570, 630)))
         cv2.imwrite(OUT, np.vstack([np.hstack(tiles[:4]), np.hstack(tiles[4:8])]))
     else:
         # The edit: from 1.5 s (empty table) to the end, then the still tail ping-pongs to 11 s
@@ -173,4 +277,5 @@ def main():
     print("up angle", round(up_angle, 2), "rest", rest_c.round(1), round(rest_a, 2))
 
 
-main()
+if __name__ == "__main__":
+    main()
