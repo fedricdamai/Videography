@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #fff; }
+    #rc-scrim { position: absolute; inset: 0; background: rgba(6, 8, 12, 0.62); }
+    #rc-stack {
+      position: absolute; left: 0; right: 0; top: 380px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    #rc-phone-wrap { margin-top: 40px; position: relative; width: 380px; height: 380px; }
+    #rc-phone {
+      position: absolute; left: 50%; top: 50%;
+      width: 150px; height: 270px; margin: -135px 0 0 -75px;
+      border: 10px solid #fff; border-radius: 34px; box-sizing: border-box;
+    }
+    #rc-notch {
+      position: absolute; left: 50%; top: 12px; width: 44px; height: 10px;
+      margin-left: -22px; border-radius: 5px; background: #fff;
+    }
+    #rc-arrow { position: absolute; inset: 0; }
+    #rc-title { font-size: 76px; font-weight: 900; letter-spacing: -0.01em; line-height: 1; }
+    #rc-sub { margin-top: 22px; font-size: 44px; font-weight: 400; opacity: 0.85; line-height: 1.1; }
+  </style>
+  <div id="root" data-composition-variables='[{"id":"title","type":"string","label":"Title","default":"Rotate your phone"},{"id":"sub","type":"string","label":"Subtitle","default":"for the best experience"}]' data-composition-id="rotate-card" data-width="1080" data-height="1920">
+    <div id="rc-scrim"></div>
+    <div id="rc-stack">
+      <div id="rc-title" data-var-text="title">Rotate your phone</div>
+      <div id="rc-sub" data-var-text="sub">for the best experience</div>
+      <div id="rc-phone-wrap">
+        <svg id="rc-arrow" viewBox="0 0 380 380">
+          <path d="M 324 77.5 A 175 175 0 0 0 56 77.5" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+          <path d="M 56 77.5 l 32 -11.6 M 56 77.5 l 5.9 -33.5" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+        </svg>
+        <div id="rc-phone"><div id="rc-notch"></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 already reads: text and upright phone on screen.
+    // Phone turns counterclockwise, the same way the viewer should, then holds.
+    tl.fromTo("#rc-phone", { rotation: 0 }, { rotation: -90, duration: 0.7, ease: "back.inOut(1.4)" }, 0.3);
+    tl.fromTo("#rc-arrow", { opacity: 1 }, { opacity: 0.35, duration: 0.3, ease: "none" }, 1.1);
+    // Clear out before the clip ends so the film takes over.
+    tl.fromTo("#rc-stack", { opacity: 1, y: 0 }, { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" }, 2.15);
+    tl.fromTo("#rc-scrim", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power1.inOut" }, 2.15);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["rotate-card"] = tl;
+  </script>
+</template>
