@@ -5,3 +5,4 @@ assets/audio/
 .src/
 preview/
 renders/
+__pycache__/
