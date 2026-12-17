@@ -1,0 +1,274 @@
+<template>
+  <style>
+    @font-face { font-family: "Titillium Web"; font-weight: 400; src: url("assets/fonts/titillium-400.woff2") format("woff2"); }
+    @font-face { font-family: "Titillium Web"; font-weight: 600; src: url("assets/fonts/titillium-600.woff2") format("woff2"); }
+    @font-face { font-family: "Titillium Web"; font-weight: 700; src: url("assets/fonts/titillium-700.woff2") format("woff2"); }
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      font-family: "Titillium Web", sans-serif; color: #fff;
+      background-color: var(--navy, #151326);
+      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.18) 1.3px, transparent 1.8px);
+      background-size: 24px 24px; background-position: 12px 12px;
+    }
+    #cam { position: absolute; inset: 0; }
+    #phone {
+      position: absolute; left: 320px; top: 78px; width: 440px; height: 924px;
+      border-radius: 72px; background: #050508; border: 3px solid #2d2c3a;
+      box-shadow: 0 0 0 9px #0e0d18, 0 0 0 10px #2a2938, 0 50px 120px rgba(0, 0, 0, 0.6);
+    }
+    #screen { position: absolute; left: 9px; top: 9px; width: 416px; height: 900px; border-radius: 62px; overflow: hidden; background: #121212; }
+    #ui { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform: scale(1.0667); transform-origin: 0 0; }
+    .scr { position: absolute; inset: 0; }
+    .pg { position: absolute; inset: 0; background: #121212; }
+    #island { position: absolute; left: 140px; top: 11px; width: 110px; height: 32px; border-radius: 18px; background: #000; z-index: 20; }
+    #sbar { position: absolute; left: 0; right: 0; top: 0; height: 54px; z-index: 19; font-weight: 700; font-size: 15px; }
+    #sb-time { position: absolute; left: 38px; top: 17px; }
+    #sb-right { position: absolute; right: 26px; top: 17px; display: flex; align-items: center; gap: 6px; }
+    #sb-noservice { font-size: 13px; font-weight: 600; }
+    #sb-label { position: relative; display: inline-block; }
+    #sb-esim { position: absolute; right: 0; top: 0; font-size: 13px; font-weight: 700; opacity: 0; }
+    .bars { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .bars i { display: block; width: 3.5px; border-radius: 1px; background: rgba(255, 255, 255, 0.25); }
+    .bars i:nth-child(1) { height: 30%; } .bars i:nth-child(2) { height: 55%; } .bars i:nth-child(3) { height: 78%; } .bars i:nth-child(4) { height: 100%; }
+    .bar-on { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 2px; }
+    .bar-on i { background: #fff; opacity: 0; }
+    #sb-bars { position: relative; }
+    .hd { position: absolute; left: 0; right: 0; top: 60px; text-align: center; font-weight: 700; font-size: 17px; }
+    .bk { position: absolute; left: 18px; top: 60px; width: 20px; height: 20px; }
+    .btn { position: absolute; height: 48px; border-radius: 6px; background: #1f3bdb; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; }
+    .btn.g { background: #3b3b3f; }
+    .muted { color: rgba(255, 255, 255, 0.55); }
+    /* home */
+    #h-claw { position: absolute; left: 181px; top: 64px; width: 28px; }
+    #h-balt { position: absolute; left: 0; right: 0; top: 118px; text-align: center; font-size: 14px; font-weight: 600; }
+    #h-bal { position: absolute; left: 0; right: 0; top: 140px; text-align: center; font-size: 38px; font-weight: 700; letter-spacing: 2px; }
+    #h-tf { position: absolute; left: 0; right: 0; top: 200px; display: flex; justify-content: center; gap: 26px; font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.45); }
+    #h-tf b { color: #fff; }
+    #h-line { position: absolute; left: 0; right: 0; top: 330px; height: 2px; background: #1f3bdb; box-shadow: 0 0 14px #1f3bdb; }
+    #h-assets { position: absolute; left: 18px; top: 430px; font-size: 18px; font-weight: 700; }
+    .row { position: absolute; left: 18px; right: 18px; height: 44px; display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 15px; }
+    .row .l { display: flex; align-items: center; gap: 12px; }
+    .ico { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .row .r { text-align: right; font-size: 13px; line-height: 1.2; }
+    .nav { position: absolute; left: 24px; right: 24px; top: 760px; height: 62px; border-radius: 31px; background: #1e1d24; display: flex; justify-content: space-around; align-items: center; }
+    .nv { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; color: rgba(255, 255, 255, 0.6); width: 50px; }
+    .nv svg { width: 22px; height: 22px; }
+    .orb { width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #3352ff, #1426a8); box-shadow: 0 0 22px rgba(31, 59, 219, 0.9); display: flex; align-items: center; justify-content: center; margin-top: -10px; }
+    .orb img { width: 17px; }
+    .nv.on { color: #1dff78; }
+    /* apps */
+    #a-banner { position: absolute; left: 16px; right: 16px; top: 96px; height: 128px; border-radius: 12px; background: linear-gradient(115deg, #2445f0, #1226b8 60%, #0d1a8a); padding: 16px 18px; overflow: hidden; }
+    #a-banner small { display: block; color: #1dff78; font-weight: 700; font-size: 11px; letter-spacing: 1px; }
+    #a-banner b { display: block; font-size: 20px; line-height: 1.15; margin-top: 4px; }
+    #a-banner em { display: block; font-style: normal; font-weight: 700; font-size: 12px; margin-top: 16px; }
+    #a-card { position: absolute; right: -20px; top: 34px; width: 150px; height: 92px; border-radius: 10px; background: linear-gradient(135deg, #4a66ff, #1f3bdb); transform: rotate(-14deg); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+    .tile { position: absolute; width: 173px; height: 108px; border-radius: 10px; background: #232327; padding: 14px; }
+    .tile .ti { width: 34px; height: 34px; border-radius: 50%; background: #14208a; border: 1px solid #2b40d8; display: flex; align-items: center; justify-content: center; }
+    .tile .ti svg { width: 16px; height: 16px; }
+    .tile b { display: block; font-size: 15px; margin-top: 10px; }
+    .tile s { display: block; text-decoration: none; font-size: 11px; color: rgba(255, 255, 255, 0.55); margin-top: 1px; }
+    #a-esims-ring { position: absolute; left: 201px; top: 610px; width: 173px; height: 108px; border-radius: 10px; border: 2px solid #1f3bdb; box-shadow: 0 0 18px rgba(31, 59, 219, 0.8); opacity: 0; }
+    /* buy */
+    #b-price { position: absolute; left: 18px; top: 104px; font-size: 32px; font-weight: 700; }
+    #b-copy { position: absolute; left: 18px; right: 18px; top: 152px; font-size: 13px; line-height: 1.45; }
+    #b-pay { position: absolute; left: 18px; top: 214px; font-size: 13px; }
+    #b-div { position: absolute; left: 18px; right: 18px; top: 312px; height: 1px; background: #333; }
+    #b-usdt-on { opacity: 0; }
+    #b-btc-on, #b-usdt-on { position: absolute; top: 244px; width: 174px; height: 44px; border-radius: 6px; background: #1f3bdb; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+    /* loader */
+    #l-claw { position: absolute; left: 169px; top: 362px; width: 52px; }
+    /* ready */
+    #r-toast { position: absolute; left: 16px; right: 16px; top: 58px; height: 46px; border-radius: 10px; background: #1e1d24; border: 1px solid rgba(29, 255, 120, 0.45); display: flex; align-items: center; gap: 10px; padding: 0 14px; font-weight: 700; font-size: 14px; z-index: 5; }
+    .gdot { width: 9px; height: 9px; border-radius: 50%; background: #1dff78; box-shadow: 0 0 8px #1dff78; display: inline-block; }
+    #r-card { position: absolute; left: 16px; right: 16px; top: 120px; height: 196px; border-radius: 16px; background: linear-gradient(135deg, #2546f2, #151326 88%); border: 1px solid rgba(255, 255, 255, 0.22); padding: 20px; overflow: hidden; }
+    #r-card b { font-size: 20px; }
+    #r-card .st { margin-top: 6px; font-size: 14px; display: flex; align-items: center; gap: 7px; }
+    #r-card img { position: absolute; left: 20px; bottom: 20px; width: 18px; opacity: 0.85; }
+    #r-qr { position: absolute; right: 20px; bottom: 20px; width: 78px; height: 78px; background: #fff; padding: 6px; }
+    #r-qr div { width: 100%; height: 100%; background: repeating-conic-gradient(#151326 0 25%, transparent 0 50%) 0 0 / 11px 11px; }
+    #r-help { position: absolute; left: 18px; right: 18px; top: 334px; font-size: 13px; line-height: 1.45; }
+    #r-done { position: absolute; left: 16px; top: 384px; width: 358px; height: 48px; border-radius: 6px; background: #16161a; border: 1px solid rgba(29, 255, 120, 0.5); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; opacity: 0; }
+    /* touch dot */
+    #touch { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); box-shadow: 0 0 0 9px rgba(255, 255, 255, 0.14); z-index: 30; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="flow" data-width="1080" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="cam">
+      <div id="phone">
+        <div id="screen">
+          <div id="ui">
+            <div id="island"></div>
+            <div id="sbar">
+              <span id="sb-time">16:24</span>
+              <span id="sb-right">
+                <span id="sb-label"><span id="sb-noservice">No Service</span><span id="sb-esim">eSIM</span></span>
+                <span id="sb-bars" class="bars"><i></i><i></i><i></i><i></i>
+                  <span class="bar-on"><i id="bo1" style="width:3.5px;height:30%;border-radius:1px"></i><i id="bo2" style="width:3.5px;height:55%;border-radius:1px"></i><i id="bo3" style="width:3.5px;height:78%;border-radius:1px"></i><i id="bo4" style="width:3.5px;height:100%;border-radius:1px"></i></span>
+                </span>
+              </span>
+            </div>
+
+            <!-- 01 HOME -->
+            <div id="s-home" class="scr clip" data-start="0" data-duration="1.17" data-track-index="1">
+              <div class="pg" id="pg-home">
+                <img id="h-claw" src="assets/img/claw-white.png" alt="" />
+                <div id="h-balt">Wallet Balance</div>
+                <div id="h-bal">$ •••••• <svg width="20" height="20" viewBox="0 0 24 24" style="vertical-align:4px;opacity:.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="#fff" stroke-width="2"/><line x1="4" y1="20" x2="20" y2="4" stroke="#fff" stroke-width="2"/></svg></div>
+                <div id="h-tf"><span>1D</span><span>1W</span><b>1M</b><span>1Y</span><span>MAX</span></div>
+                <div id="h-line"></div>
+                <div class="btn" style="left:16px;top:350px;width:174px;height:44px;justify-content:space-between;padding:0 14px">SEND <span>↑</span></div>
+                <div class="btn" style="left:200px;top:350px;width:174px;height:44px;justify-content:space-between;padding:0 14px">RECEIVE <span>↓</span></div>
+                <div id="h-assets">Assets</div>
+                <div class="row" style="top:470px"><span class="l"><span class="ico" style="background:#f7931a"><svg width="20" height="20" viewBox="0 0 40 40"><path d="M34.9 16.1c.6-4.2-2.6-6.5-6.9-8l1.4-5.7-3.4-.9-1.4 5.5c-.9-.2-1.8-.4-2.8-.7l1.4-5.6-3.4-.9-1.4 5.7c-.7-.2-1.5-.3-2.2-.5l-4.7-1.2-.9 3.7s2.6.6 2.5.6c1.4.4 1.6 1.3 1.6 2l-1.6 6.5.4.1-.4-.1-2.2 9.1c-.2.4-.6 1.1-1.6.8 0 .1-2.5-.6-2.5-.6L5 30.1l4.5 1.1c.8.2 1.6.4 2.4.6l-1.4 5.8 3.4.9 1.4-5.7c.9.3 1.9.5 2.7.7l-1.4 5.7 3.4.9 1.4-5.8c5.9 1.1 10.3.7 12.1-4.7 1.5-4.3-.1-6.8-3.2-8.4 2.2-.5 3.9-2 4.4-5.1zM27.1 27.2c-1.1 4.3-8.3 2-10.6 1.4l1.9-7.6c2.3.6 9.8 1.7 8.7 6.2zm1-11.2c-1 3.9-7 1.9-8.9 1.4l1.7-6.9c1.9.5 8.2 1.4 7.2 5.5z" fill="#fff"/></svg></span>Bitcoin</span><span class="r">0.00 BTC<br><span class="muted">0.00 USD</span></span></div>
+                <div class="row" style="top:524px"><span class="l"><span class="ico" style="background:#1f3bdb"><img src="assets/img/claw-white.png" alt="" style="width:11px" /></span>Chimera</span><span class="r">0.00 CEXT</span></div>
+                <div class="nav">
+                  <div class="nv"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="1.8"/></svg>Card</div>
+                  <div class="nv"><svg viewBox="0 0 24 24"><path d="M5 20V11M10 20V5M15 20v-7M20 20V9" stroke="currentColor" stroke-width="2" fill="none"/></svg>Trade</div>
+                  <div class="orb"><img src="assets/img/claw-white.png" alt="" /></div>
+                  <div class="nv"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>Apps</div>
+                  <div class="nv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 2.7"/></svg>Settings</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 02 APPS -->
+            <div id="s-apps" class="scr clip" data-start="1.17" data-duration="1.4" data-track-index="1">
+              <div class="pg" id="pg-apps">
+                <div class="hd">Apps</div>
+                <div id="a-banner"><small>NEW</small><b>Reserve your<br />Chimera Card</b><em>Reserve now →</em><div id="a-card"></div></div>
+                <div class="tile" style="left:16px;top:256px"><div class="ti"><svg viewBox="0 0 16 16"><path d="M5 2v12M5 2 2 5M5 2l3 3M11 14V2M11 14l-3-3M11 14l3-3" stroke="#fff" stroke-width="1.6" fill="none"/></svg></div><b>Swap</b><s>Swap tokens instantly</s></div>
+                <div class="tile" style="left:201px;top:256px"><div class="ti"><svg viewBox="0 0 16 16"><rect x="4" y="2" width="8" height="12" rx="1.5" fill="none" stroke="#fff" stroke-width="1.5"/></svg></div><b>POS</b><s>Accept crypto payments</s></div>
+                <div class="tile" style="left:16px;top:374px"><div class="ti"><svg viewBox="0 0 16 16"><path d="M2 3h5v10H2zM9 3h5v10H9z" fill="none" stroke="#fff" stroke-width="1.5"/></svg></div><b>Address Book</b><s>Contacts &amp; bank accounts</s></div>
+                <div class="tile" style="left:201px;top:374px"><div class="ti"><svg viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="12" rx="1.5" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M5.5 8l2 2 3-3.5" stroke="#fff" stroke-width="1.5" fill="none"/></svg></div><b>Statement</b><s>Monthly statements</s></div>
+                <div class="tile" style="left:16px;top:492px"><div class="ti"><svg viewBox="0 0 16 16"><path d="M2 6h3l6-3v10L5 10H2z" fill="none" stroke="#fff" stroke-width="1.5"/></svg></div><b>Referral</b><s>Invite &amp; earn rewards</s></div>
+                <div class="tile" style="left:201px;top:492px"><div class="ti"><svg viewBox="0 0 16 16"><rect x="2" y="6" width="12" height="8" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M8 6v8M2 6h12" stroke="#fff" stroke-width="1.5"/></svg></div><b>Gift Cards</b><s>Buy &amp; redeem with crypto</s></div>
+                <div class="tile" style="left:16px;top:610px"><div class="ti"><svg viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="8" rx="1.5" fill="none" stroke="#fff" stroke-width="1.5"/></svg></div><b>Card Reservation</b><s>Get your Chimera Card</s></div>
+                <div class="tile" style="left:201px;top:610px"><div class="ti"><svg viewBox="0 0 16 16"><path d="M6 2h7v12H3V5z" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="6" y="7" width="4" height="4" fill="#fff"/></svg></div><b>eSIMs</b><s>Mobile data worldwide</s></div>
+                <div id="a-esims-ring"></div>
+                <div class="nav">
+                  <div class="nv"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="1.8"/></svg>Card</div>
+                  <div class="nv"><svg viewBox="0 0 24 24"><path d="M5 20V11M10 20V5M15 20v-7M20 20V9" stroke="currentColor" stroke-width="2" fill="none"/></svg>Trade</div>
+                  <div class="orb"><img src="assets/img/claw-white.png" alt="" /></div>
+                  <div class="nv on"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>Apps</div>
+                  <div class="nv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 2.7"/></svg>Settings</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 03 ESIMS EMPTY -->
+            <div id="s-empty" class="scr clip" data-start="2.57" data-duration="1.41" data-track-index="1">
+              <div class="pg" id="pg-empty">
+                <svg class="bk" viewBox="0 0 20 20"><path d="M17 10H4M9 4l-6 6 6 6" stroke="#fff" stroke-width="2" fill="none"/></svg>
+                <div class="hd">eSIMs</div>
+                <div class="muted" style="position:absolute;left:18px;top:104px;font-size:14px">You haven't bought any eSIMs yet.</div>
+                <div class="btn" style="left:16px;top:762px;width:358px">BUY ESIM</div>
+              </div>
+            </div>
+
+            <!-- 04 BUY -->
+            <div id="s-buy" class="scr clip" data-start="3.98" data-duration="3.28" data-track-index="1">
+              <div class="pg" id="pg-buy">
+                <svg class="bk" viewBox="0 0 20 20"><path d="M17 10H4M9 4l-6 6 6 6" stroke="#fff" stroke-width="2" fill="none"/></svg>
+                <div class="hd">Buy an eSIM</div>
+                <div id="b-price">15 EUR</div>
+                <div id="b-copy" class="muted">You pay from this wallet. Once your payment is confirmed, your eSIM appears here with its installation instructions.</div>
+                <div id="b-pay" class="muted">Pay with</div>
+                <div class="btn g" style="left:16px;top:244px;width:174px;height:44px">BITCOIN</div>
+                <div class="btn g" style="left:200px;top:244px;width:174px;height:44px">USDT</div>
+                <div id="b-btc-on" style="left:16px">BITCOIN</div>
+                <div id="b-usdt-on" style="left:200px">USDT</div>
+                <div id="b-div"></div>
+                <div class="btn" style="left:16px;top:762px;width:358px">CONTINUE</div>
+              </div>
+            </div>
+
+            <!-- 05 LOADER (mock) -->
+            <div id="s-load" class="scr clip" data-start="7.26" data-duration="1.34" data-track-index="1">
+              <div class="pg" id="pg-load"><img id="l-claw" src="assets/img/claw-white.png" alt="" /></div>
+            </div>
+
+            <!-- 06 READY (mock) -->
+            <div id="s-ready" class="scr clip" data-start="8.6" data-duration="3.6" data-track-index="1">
+              <div class="pg" id="pg-ready">
+                <svg class="bk" viewBox="0 0 20 20"><path d="M17 10H4M9 4l-6 6 6 6" stroke="#fff" stroke-width="2" fill="none"/></svg>
+                <div class="hd">eSIMs</div>
+                <div id="r-toast"><span class="gdot"></span><span>Payment confirmed</span></div>
+                <div id="r-card"><b>Chimera eSIM</b><div class="st"><span class="gdot"></span>Active</div><img src="assets/img/claw-white.png" alt="" /><div id="r-qr"><div></div></div></div>
+                <div id="r-help" class="muted">Scan the QR code or tap Install to add this eSIM to your phone.</div>
+                <div class="btn" id="r-install" style="left:16px;top:384px;width:358px">INSTALL ESIM</div>
+                <div id="r-done"><span class="gdot"></span>ESIM INSTALLED</div>
+              </div>
+            </div>
+
+            <div id="touch"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // 128 BPM beat grid
+      const B = (k) => Math.round(k * 0.46875 * 30) / 30;
+
+      // Camera: frame point of a screen point, then the translate that puts it at (tx, ty) at scale s
+      const SX = 332, SY = 90, K = 1.0667; // screen origin in the frame and UI scale
+      const cam = (lx, ly, s, tx, ty) => {
+        const fx = SX + lx * K, fy = SY + ly * K;
+        return { scale: s, x: tx - fx * s, y: ty - fy * s };
+      };
+      tl.set("#cam", { scale: 1, x: 0, y: 0, transformOrigin: "0px 0px" }, 0);
+
+      // Touch dot: arrive, press on the beat, lift
+      const tap = (x, y, t) => {
+        tl.fromTo("#touch", { x: x, y: y + 26, opacity: 0, scale: 0.7 }, { y: y, opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, t - 0.26);
+        tl.to("#touch", { scale: 0.82, duration: 0.07, ease: "power2.in" }, t);
+        tl.to("#touch", { scale: 1, opacity: 0, duration: 0.2, ease: "power2.out" }, t + 0.09);
+      };
+
+      // Each new screen comes in slightly large and settles (match on the tap's rebound)
+      const enter = (sel, t) => tl.fromTo(sel, { scale: 1.035, opacity: 0.6, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out" }, t);
+
+      // 01 Home -> Apps
+      tap(263, 788, B(2));
+      // 02 Apps -> eSIMs
+      enter("#pg-apps", 1.17);
+      tl.fromTo("#a-esims-ring", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, B(5) - 0.05);
+      tap(287, 664, B(5));
+      // 03 eSIMs -> Buy
+      enter("#pg-empty", 2.57);
+      tap(195, 786, B(8));
+      // 04 Buy: zoom in on price + pay, tap USDT, zoom out, tap Continue
+      enter("#pg-buy", 3.98);
+      tl.to("#cam", Object.assign(cam(195, 205, 1.5, 540, 470), { duration: 0.65, ease: "power2.inOut" }), 4.3);
+      tap(287, 266, B(12));
+      tl.to("#b-btc-on", { opacity: 0, duration: 0.12 }, B(12) + 0.03);
+      tl.to("#b-usdt-on", { opacity: 1, duration: 0.12 }, B(12) + 0.03);
+      tl.to("#cam", { scale: 1, x: 0, y: 0, duration: 0.6, ease: "power2.inOut" }, 6.05);
+      tap(195, 786, B(15));
+      // 05 Loader: the claw breathes twice while the payment confirms
+      tl.fromTo("#l-claw", { opacity: 0, scale: 0.85, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 7.3);
+      tl.to("#l-claw", { opacity: 0.35, duration: 0.3, ease: "sine.inOut" }, 7.65);
+      tl.to("#l-claw", { opacity: 1, duration: 0.3, ease: "sine.inOut" }, 7.95);
+      tl.to("#l-claw", { opacity: 0, scale: 1.1, duration: 0.2, ease: "power2.in" }, 8.35);
+      // 06 Ready: toast drops in, card rises, zoom on card, tap Install
+      tl.fromTo("#r-toast", { y: -70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 8.62);
+      tl.fromTo("#r-card", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 8.72);
+      tl.fromTo(["#r-help", "#r-install"], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", stagger: 0.06 }, 8.95);
+      tl.to("#cam", Object.assign(cam(195, 275, 1.45, 540, 560), { duration: 0.6, ease: "power2.inOut" }), 9.05);
+      tap(195, 408, B(22));
+      tl.to("#r-install", { opacity: 0, duration: 0.12 }, B(22) + 0.05);
+      tl.to("#r-done", { opacity: 1, duration: 0.18, ease: "power2.out" }, B(22) + 0.05);
+      tl.to("#r-toast", { y: -70, opacity: 0, duration: 0.3, ease: "power3.in" }, 10.4);
+      // 07 Push up to the status bar: No Service -> four bars + eSIM
+      tl.to("#cam", Object.assign(cam(195, 40, 2.3, 540, 380), { duration: 0.55, ease: "power2.inOut" }), 10.48);
+      tl.to("#sb-noservice", { opacity: 0, filter: "blur(4px)", duration: 0.18, ease: "power2.in" }, 10.98);
+      ["#bo1", "#bo2", "#bo3", "#bo4"].forEach((id, i) => tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.08 }, 11.03 + i * 0.1));
+      tl.fromTo("#sb-esim", { opacity: 0, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 11.4);
+
+      window.__timelines["flow"] = tl;
+    })();
+  </script>
+</template>

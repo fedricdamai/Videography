@@ -1,0 +1,27 @@
+<template>
+  <style>
+    @font-face { font-family: "Titillium Web"; font-weight: 400; src: url("assets/fonts/titillium-400.woff2") format("woff2"); }
+    @font-face { font-family: "Titillium Web"; font-weight: 700; src: url("assets/fonts/titillium-700.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; background: var(--blue, #1f3bdb); font-family: "Titillium Web", sans-serif; color: #fff; }
+    #ec-stack { position: absolute; left: 0; right: 0; top: 300px; display: flex; flex-direction: column; align-items: center; }
+    #ec-logo { width: 300px; }
+    #ec-line { margin-top: 56px; font-size: 64px; font-weight: 700; letter-spacing: -0.5px; display: flex; gap: 16px; }
+    #ec-url { margin-top: 14px; font-size: 28px; font-weight: 400; opacity: 0.85; letter-spacing: 0.5px; }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1080">
+    <div id="ec-stack">
+      <img id="ec-logo" src="assets/img/chimera_white_logo.png" alt="Chimera Wallet" />
+      <div id="ec-line"><span class="w">Buy</span><span class="w">an</span><span class="w">eSIM</span></div>
+      <div id="ec-url" data-var-text="url">app.chimerawallet.com</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ec-logo", { opacity: 0, filter: "blur(10px)", scale: 0.96 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.45, ease: "expo.out" }, 0.12);
+      tl.fromTo("#ec-line .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 0.4);
+      tl.fromTo("#ec-url", { opacity: 0, filter: "blur(6px)" }, { opacity: 0.85, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.62);
+      window.__timelines["endcard"] = tl;
+    })();
+  </script>
+</template>
