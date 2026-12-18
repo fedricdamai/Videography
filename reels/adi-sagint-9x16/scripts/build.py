@@ -6,7 +6,7 @@ SRC = "assets/source.mp4"
 DUR = 61.1
 
 # Crop layouts: (name, source x0, y0, w, h, scale, out left, out top, extra style)
-TALK_H = 1503  # every talking shot ends here; the old captions sit below source y 885
+TALK_H = 1920  # full bleed: a 9:16 window that stops at source y 885, above the old captions
 
 
 def g(cid, x, y, w, h, s, left, top, m=56, rot=False, fade=None):
@@ -19,36 +19,36 @@ def g(cid, x, y, w, h, s, left, top, m=56, rot=False, fade=None):
 
 LAYOUTS = {
     # close-up: 1.8x, window x 745-1345, y 110-885
-    "cu": [("cu", 745, 50, 600, 835, 1.8, 0, 0, "")],
+    "cu": [("cu", 796, 0, 498, 885, 1920 / 885, 0, 0, "")],
     # wide desk shot: 2.0x, window x 680-1220, y 0-697
-    "wide": [("wide", 680, 0, 540, 752, 2.0, 0, 0, "")],
+    "wide": [("wide", 706, 0, 498, 885, 1920 / 885, 0, 0, "")],
     # Graphic crops below are written as CONTENT boxes; g() widens each by a margin that fades out.
     # SAGINT: the physical world -> image card over its title
     "pw": [
-        g("pw-card", 180, 260, 901, 599, 0.70, None, 292, fade=14.95),
-        g("pw-text", 1150, 380, 480, 305, 0.92, 238, 752, fade=15.25),
+        g("pw-card", 180, 260, 901, 599, 0.80, None, 400, fade=14.95),
+        g("pw-text", 1150, 380, 480, 305, 1.05, 180, 919, fade=15.25),
     ],
     # Lot ID card over the four custody steps
     "lot": [
-        g("lot-card", 222, 271, 558, 419, 0.86, None, 292, fade=19.05),
+        g("lot-card", 222, 271, 558, 419, 0.98, None, 400, fade=19.05),
         # one crop per custody step, each faded in as the source reveals it
-        g("lot-row1", 861, 290, 765, 92, 0.88, 203, 700, m=30, fade=19.55),
-        g("lot-row2", 861, 391, 765, 92, 0.88, 203, 700 + round(101 * 0.88), m=30, fade=20.1),
-        g("lot-row3", 861, 491, 765, 92, 0.88, 203, 700 + round(201 * 0.88), m=30, fade=20.7),
-        g("lot-row4", 861, 592, 765, 92, 0.88, 203, 700 + round(302 * 0.88), m=30, fade=21.3),
+        g("lot-row1", 861, 290, 765, 92, 1.0, 158, 839, m=30, fade=19.55),
+        g("lot-row2", 861, 391, 765, 92, 1.0, 158, 839 + 101, m=30, fade=20.1),
+        g("lot-row3", 861, 491, 765, 92, 1.0, 158, 839 + 201, m=30, fade=20.7),
+        g("lot-row4", 861, 592, 765, 92, 1.0, 158, 839 + 302, m=30, fade=21.3),
     ],
     # Eligible -> Minted, stacked, arrow turned to point down
     "elig": [
-        g("elig-card", 296, 321, 518, 377, 0.74, None, 290, fade=33.5),
-        g("elig-arrow", 880, 494, 146, 32, 0.9, None, 652, m=10, rot=True, fade=34.45),
-        g("elig-mint", 1104, 321, 520, 377, 0.74, None, 748, fade=34.95),
+        g("elig-card", 296, 321, 518, 377, 0.85, None, 400, fade=33.5),
+        g("elig-arrow", 880, 494, 146, 32, 1.0, None, 784, m=10, rot=True, fade=34.45),
+        g("elig-mint", 1104, 321, 520, 377, 0.85, None, 898, fade=34.95),
     ],
     # Already deployed on: Au Co Li
     "au": [
-        g("au-label", 755, 234, 412, 30, 1.3, None, 440, m=30, fade=39.25),
-        g("au-gold", 372, 332, 360, 417, 0.76, 93, 525, fade=39.35),
-        g("au-cobalt", 782, 332, 358, 417, 0.76, 93 + round(410 * 0.76), 525, fade=39.55),
-        g("au-lithium", 1190, 332, 358, 417, 0.76, 93 + round(818 * 0.76), 525, fade=39.85),
+        g("au-label", 755, 234, 412, 30, 1.45, None, 590, m=30, fade=39.25),
+        g("au-gold", 372, 332, 360, 417, 0.84, 46, 654, fade=39.35),
+        g("au-cobalt", 782, 332, 358, 417, 0.84, 46 + round(410 * 0.84), 654, fade=39.55),
+        g("au-lithium", 1190, 332, 358, 417, 0.84, 46 + round(818 * 0.84), 654, fade=39.85),
     ],
 }
 
@@ -111,7 +111,7 @@ for lay, a, b in SEGMENTS:
         body.append(crop(f"{cid}-{n}", x0, y0, w, h, s, left, top, extra, a, b, 2))
 
 END_START = 58.6
-end_video = crop("end-logo", 420, 330, 1080, 470, 1.0, 0, 420, "", END_START, DUR, 1)
+end_video = crop("end-logo", 420, 130, 1080, 870, 1.0, 0, 220, "", END_START, DUR, 1)
 end_video = end_video.replace('class="crop"', 'class="crop end-mask"')
 
 fades = "\n".join(
@@ -152,8 +152,8 @@ html = f"""<!doctype html>
       #end {{ position: absolute; inset: 0; z-index: 6; }}
       #end-inner {{ position: absolute; inset: 0; background: var(--end-ground); opacity: 0; }}
       .end-mask {{
-        -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
-        mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 260px, #000 calc(100% - 260px), transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 260px, #000 calc(100% - 260px), transparent 100%);
       }}
     </style>
   </head>
@@ -161,7 +161,6 @@ html = f"""<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="1080" data-height="1920">
       <div id="talk-area">
 {''.join(body)}      </div>
-      <div id="bottom-fade"></div>
       <div id="end">
         <div id="end-inner">
 {end_video}        </div>

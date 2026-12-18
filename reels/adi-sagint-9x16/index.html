@@ -23,7 +23,7 @@
           linear-gradient(to bottom, transparent 0, #000 var(--f), #000 calc(100% - var(--f)), transparent 100%);
         mask-composite: intersect;
       }
-      #talk-area { position: absolute; left: 0; top: 0; width: 1080px; height: 1503px; overflow: hidden; }
+      #talk-area { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
       /* Hides the edge where the talking-shot window stops, above the old burned-in captions. */
       #bottom-fade {
         position: absolute; left: 0; top: 1280px; width: 1080px; height: 640px; z-index: 5; pointer-events: none;
@@ -32,152 +32,151 @@
       #end { position: absolute; inset: 0; z-index: 6; }
       #end-inner { position: absolute; inset: 0; background: var(--end-ground); opacity: 0; }
       .end-mask {
-        -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
-        mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 260px, #000 calc(100% - 260px), transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 260px, #000 calc(100% - 260px), transparent 100%);
       }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="61.1" data-width="1080" data-height="1920">
       <div id="talk-area">
-      <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1503px;z-index:2;">
+      <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1920px;z-index:2;">
         <video id="cu-1" class="clip" src="assets/source.mp4" muted playsinline
           data-start="0.0" data-duration="7.9" data-media-start="0.0" data-track-index="1"
-          style="width:3456px;height:1944px;left:-1341px;top:-90px;"></video>
+          style="width:4165px;height:2343px;left:-1727px;top:0px;"></video>
       </div>
-      <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1504px;z-index:2;">
+      <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1920px;z-index:2;">
         <video id="wide-1" class="clip" src="assets/source.mp4" muted playsinline
           data-start="7.9" data-duration="6.9" data-media-start="7.9" data-track-index="1"
-          style="width:3840px;height:2160px;left:-1360px;top:0px;"></video>
+          style="width:4165px;height:2343px;left:-1532px;top:0px;"></video>
       </div>
       <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1920px;z-index:1;">
         <video id="gbg-1" class="clip" src="assets/source.mp4" muted playsinline
           data-start="14.8" data-duration="4.2" data-media-start="14.8" data-track-index="2"
           style="width:7680px;height:4320px;left:-6600px;top:-1000px;"></video>
       </div>
-      <div id="pw-card-1-w" class="crop feather" data-layout-allow-overflow style="left:186px;top:253px;width:709px;height:498px;z-index:2;--f:39px;opacity:0;">
+      <div id="pw-card-1-w" class="crop feather" data-layout-allow-overflow style="left:135px;top:355px;width:810px;height:569px;z-index:2;--f:45px;opacity:0;">
         <video id="pw-card-1" class="clip" src="assets/source.mp4" muted playsinline
           data-start="14.8" data-duration="4.2" data-media-start="14.8" data-track-index="3"
-          style="width:1344px;height:756px;left:-87px;top:-143px;"></video>
+          style="width:1536px;height:864px;left:-99px;top:-163px;"></video>
       </div>
-      <div id="pw-text-1-w" class="crop feather" data-layout-allow-overflow style="left:186px;top:700px;width:545px;height:384px;z-index:2;--f:52px;opacity:0;">
+      <div id="pw-text-1-w" class="crop feather" data-layout-allow-overflow style="left:121px;top:860px;width:622px;height:438px;z-index:2;--f:59px;opacity:0;">
         <video id="pw-text-1" class="clip" src="assets/source.mp4" muted playsinline
           data-start="14.8" data-duration="4.2" data-media-start="14.8" data-track-index="3"
-          style="width:1766px;height:994px;left:-1006px;top:-298px;"></video>
+          style="width:2016px;height:1134px;left:-1149px;top:-340px;"></video>
       </div>
       <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1920px;z-index:1;">
         <video id="gbg-2" class="clip" src="assets/source.mp4" muted playsinline
           data-start="19.0" data-duration="7.2" data-media-start="19.0" data-track-index="2"
           style="width:7680px;height:4320px;left:-6600px;top:-1000px;"></video>
       </div>
-      <div id="lot-card-1-w" class="crop feather" data-layout-allow-overflow style="left:252px;top:244px;width:576px;height:457px;z-index:2;--f:48px;opacity:0;">
+      <div id="lot-card-1-w" class="crop feather" data-layout-allow-overflow style="left:212px;top:345px;width:657px;height:520px;z-index:2;--f:55px;opacity:0;">
         <video id="lot-card-1" class="clip" src="assets/source.mp4" muted playsinline
           data-start="19.0" data-duration="7.2" data-media-start="19.0" data-track-index="3"
-          style="width:1651px;height:929px;left:-143px;top:-185px;"></video>
+          style="width:1882px;height:1058px;left:-163px;top:-211px;"></video>
       </div>
-      <div id="lot-row1-1-w" class="crop feather" data-layout-allow-overflow style="left:177px;top:674px;width:726px;height:134px;z-index:2;--f:26px;opacity:0;">
+      <div id="lot-row1-1-w" class="crop feather" data-layout-allow-overflow style="left:128px;top:809px;width:825px;height:152px;z-index:2;--f:30px;opacity:0;">
         <video id="lot-row1-1" class="clip" src="assets/source.mp4" muted playsinline
           data-start="19.0" data-duration="7.2" data-media-start="19.0" data-track-index="3"
-          style="width:1690px;height:950px;left:-731px;top:-229px;"></video>
+          style="width:1920px;height:1080px;left:-831px;top:-260px;"></video>
       </div>
-      <div id="lot-row2-1-w" class="crop feather" data-layout-allow-overflow style="left:177px;top:763px;width:726px;height:134px;z-index:2;--f:26px;opacity:0;">
+      <div id="lot-row2-1-w" class="crop feather" data-layout-allow-overflow style="left:128px;top:910px;width:825px;height:152px;z-index:2;--f:30px;opacity:0;">
         <video id="lot-row2-1" class="clip" src="assets/source.mp4" muted playsinline
           data-start="19.0" data-duration="7.2" data-media-start="19.0" data-track-index="3"
-          style="width:1690px;height:950px;left:-731px;top:-318px;"></video>
+          style="width:1920px;height:1080px;left:-831px;top:-361px;"></video>
       </div>
-      <div id="lot-row3-1-w" class="crop feather" data-layout-allow-overflow style="left:177px;top:851px;width:726px;height:134px;z-index:2;--f:26px;opacity:0;">
+      <div id="lot-row3-1-w" class="crop feather" data-layout-allow-overflow style="left:128px;top:1010px;width:825px;height:152px;z-index:2;--f:30px;opacity:0;">
         <video id="lot-row3-1" class="clip" src="assets/source.mp4" muted playsinline
           data-start="19.0" data-duration="7.2" data-media-start="19.0" data-track-index="3"
-          style="width:1690px;height:950px;left:-731px;top:-406px;"></video>
+          style="width:1920px;height:1080px;left:-831px;top:-461px;"></video>
       </div>
-      <div id="lot-row4-1-w" class="crop feather" data-layout-allow-overflow style="left:177px;top:940px;width:726px;height:134px;z-index:2;--f:26px;opacity:0;">
+      <div id="lot-row4-1-w" class="crop feather" data-layout-allow-overflow style="left:128px;top:1111px;width:825px;height:152px;z-index:2;--f:30px;opacity:0;">
         <video id="lot-row4-1" class="clip" src="assets/source.mp4" muted playsinline
           data-start="19.0" data-duration="7.2" data-media-start="19.0" data-track-index="3"
-          style="width:1690px;height:950px;left:-731px;top:-495px;"></video>
+          style="width:1920px;height:1080px;left:-831px;top:-562px;"></video>
       </div>
-      <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1503px;z-index:2;">
+      <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1920px;z-index:2;">
         <video id="cu-2" class="clip" src="assets/source.mp4" muted playsinline
           data-start="26.2" data-duration="0.2" data-media-start="26.2" data-track-index="1"
-          style="width:3456px;height:1944px;left:-1341px;top:-90px;"></video>
+          style="width:4165px;height:2343px;left:-1727px;top:0px;"></video>
       </div>
-      <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1504px;z-index:2;">
+      <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1920px;z-index:2;">
         <video id="wide-2" class="clip" src="assets/source.mp4" muted playsinline
           data-start="26.4" data-duration="7.0" data-media-start="26.4" data-track-index="1"
-          style="width:3840px;height:2160px;left:-1360px;top:0px;"></video>
+          style="width:4165px;height:2343px;left:-1532px;top:0px;"></video>
       </div>
       <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1920px;z-index:1;">
         <video id="gbg-3" class="clip" src="assets/source.mp4" muted playsinline
           data-start="33.4" data-duration="4.9" data-media-start="33.4" data-track-index="2"
           style="width:7680px;height:4320px;left:-6600px;top:-1000px;"></video>
       </div>
-      <div id="elig-card-1-w" class="crop feather" data-layout-allow-overflow style="left:307px;top:249px;width:466px;height:362px;z-index:2;--f:41px;opacity:0;">
+      <div id="elig-card-1-w" class="crop feather" data-layout-allow-overflow style="left:272px;top:352px;width:536px;height:416px;z-index:2;--f:48px;opacity:0;">
         <video id="elig-card-1" class="clip" src="assets/source.mp4" muted playsinline
           data-start="33.4" data-duration="4.9" data-media-start="33.4" data-track-index="3"
-          style="width:1421px;height:799px;left:-178px;top:-196px;"></video>
+          style="width:1632px;height:918px;left:-204px;top:-225px;"></video>
       </div>
-      <div id="elig-arrow-1-w" class="crop feather" data-layout-allow-overflow style="left:465px;top:643px;width:149px;height:47px;z-index:2;--f:9px;opacity:0;transform:rotate(90deg);">
+      <div id="elig-arrow-1-w" class="crop feather" data-layout-allow-overflow style="left:457px;top:774px;width:166px;height:52px;z-index:2;--f:10px;opacity:0;transform:rotate(90deg);">
         <video id="elig-arrow-1" class="clip" src="assets/source.mp4" muted playsinline
           data-start="33.4" data-duration="4.9" data-media-start="33.4" data-track-index="3"
-          style="width:1728px;height:972px;left:-783px;top:-436px;"></video>
+          style="width:1920px;height:1080px;left:-870px;top:-484px;"></video>
       </div>
-      <div id="elig-mint-1-w" class="crop feather" data-layout-allow-overflow style="left:307px;top:707px;width:468px;height:362px;z-index:2;--f:41px;opacity:0;">
+      <div id="elig-mint-1-w" class="crop feather" data-layout-allow-overflow style="left:271px;top:850px;width:537px;height:416px;z-index:2;--f:48px;opacity:0;">
         <video id="elig-mint-1" class="clip" src="assets/source.mp4" muted playsinline
           data-start="33.4" data-duration="4.9" data-media-start="33.4" data-track-index="3"
-          style="width:1421px;height:799px;left:-776px;top:-196px;"></video>
+          style="width:1632px;height:918px;left:-891px;top:-225px;"></video>
       </div>
-      <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1503px;z-index:2;">
+      <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1920px;z-index:2;">
         <video id="cu-3" class="clip" src="assets/source.mp4" muted playsinline
           data-start="38.3" data-duration="0.8" data-media-start="38.3" data-track-index="1"
-          style="width:3456px;height:1944px;left:-1341px;top:-90px;"></video>
+          style="width:4165px;height:2343px;left:-1727px;top:0px;"></video>
       </div>
       <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1920px;z-index:1;">
         <video id="gbg-4" class="clip" src="assets/source.mp4" muted playsinline
           data-start="39.1" data-duration="3.8" data-media-start="39.1" data-track-index="2"
           style="width:7680px;height:4320px;left:-6600px;top:-1000px;"></video>
       </div>
-      <div id="au-label-1-w" class="crop feather" data-layout-allow-overflow style="left:233px;top:401px;width:614px;height:117px;z-index:2;--f:39px;opacity:0;">
+      <div id="au-label-1-w" class="crop feather" data-layout-allow-overflow style="left:197px;top:546px;width:684px;height:130px;z-index:2;--f:44px;opacity:0;">
         <video id="au-label-1" class="clip" src="assets/source.mp4" muted playsinline
           data-start="39.1" data-duration="3.8" data-media-start="39.1" data-track-index="3"
-          style="width:2496px;height:1404px;left:-942px;top:-265px;"></video>
+          style="width:2784px;height:1566px;left:-1051px;top:-296px;"></video>
       </div>
-      <div id="au-gold-1-w" class="crop feather" data-layout-allow-overflow style="left:50px;top:482px;width:359px;height:402px;z-index:2;--f:43px;opacity:0;">
+      <div id="au-gold-1-w" class="crop feather" data-layout-allow-overflow style="left:-1px;top:607px;width:396px;height:444px;z-index:2;--f:47px;opacity:0;">
         <video id="au-gold-1" class="clip" src="assets/source.mp4" muted playsinline
           data-start="39.1" data-duration="3.8" data-media-start="39.1" data-track-index="3"
-          style="width:1459px;height:821px;left:-240px;top:-210px;"></video>
+          style="width:1613px;height:907px;left:-265px;top:-232px;"></video>
       </div>
-      <div id="au-cobalt-1-w" class="crop feather" data-layout-allow-overflow style="left:362px;top:482px;width:357px;height:402px;z-index:2;--f:43px;opacity:0;">
+      <div id="au-cobalt-1-w" class="crop feather" data-layout-allow-overflow style="left:343px;top:607px;width:395px;height:444px;z-index:2;--f:47px;opacity:0;">
         <video id="au-cobalt-1" class="clip" src="assets/source.mp4" muted playsinline
           data-start="39.1" data-duration="3.8" data-media-start="39.1" data-track-index="3"
-          style="width:1459px;height:821px;left:-552px;top:-210px;"></video>
+          style="width:1613px;height:907px;left:-610px;top:-232px;"></video>
       </div>
-      <div id="au-lithium-1-w" class="crop feather" data-layout-allow-overflow style="left:672px;top:482px;width:357px;height:402px;z-index:2;--f:43px;opacity:0;">
+      <div id="au-lithium-1-w" class="crop feather" data-layout-allow-overflow style="left:686px;top:607px;width:395px;height:444px;z-index:2;--f:47px;opacity:0;">
         <video id="au-lithium-1" class="clip" src="assets/source.mp4" muted playsinline
           data-start="39.1" data-duration="3.8" data-media-start="39.1" data-track-index="3"
-          style="width:1459px;height:821px;left:-862px;top:-210px;"></video>
+          style="width:1613px;height:907px;left:-953px;top:-232px;"></video>
       </div>
-      <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1503px;z-index:2;">
+      <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1920px;z-index:2;">
         <video id="cu-4" class="clip" src="assets/source.mp4" muted playsinline
           data-start="42.9" data-duration="3.3" data-media-start="42.9" data-track-index="1"
-          style="width:3456px;height:1944px;left:-1341px;top:-90px;"></video>
+          style="width:4165px;height:2343px;left:-1727px;top:0px;"></video>
       </div>
-      <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1504px;z-index:2;">
+      <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1920px;z-index:2;">
         <video id="wide-3" class="clip" src="assets/source.mp4" muted playsinline
           data-start="46.2" data-duration="3.8" data-media-start="46.2" data-track-index="1"
-          style="width:3840px;height:2160px;left:-1360px;top:0px;"></video>
+          style="width:4165px;height:2343px;left:-1532px;top:0px;"></video>
       </div>
-      <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1503px;z-index:2;">
+      <div class="crop" data-layout-allow-overflow style="left:0px;top:0px;width:1080px;height:1920px;z-index:2;">
         <video id="cu-5" class="clip" src="assets/source.mp4" muted playsinline
           data-start="50.0" data-duration="8.6" data-media-start="50.0" data-track-index="1"
-          style="width:3456px;height:1944px;left:-1341px;top:-90px;"></video>
+          style="width:4165px;height:2343px;left:-1727px;top:0px;"></video>
       </div>
       </div>
-      <div id="bottom-fade"></div>
       <div id="end">
         <div id="end-inner">
-      <div class="crop end-mask" data-layout-allow-overflow style="left:0px;top:420px;width:1080px;height:470px;z-index:1;">
+      <div class="crop end-mask" data-layout-allow-overflow style="left:0px;top:220px;width:1080px;height:870px;z-index:1;">
         <video id="end-logo" class="clip" src="assets/source.mp4" muted playsinline
           data-start="58.6" data-duration="2.5" data-media-start="58.6" data-track-index="4"
-          style="width:1920px;height:1080px;left:-420px;top:-330px;"></video>
+          style="width:1920px;height:1080px;left:-420px;top:-130px;"></video>
       </div>
         </div>
       </div>

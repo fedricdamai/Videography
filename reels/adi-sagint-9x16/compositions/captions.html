@@ -1,14 +1,14 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; pointer-events: none; }
-    /* Bottom edge at y 1240: inside the Reels, TikTok and Shorts clear band (ends at 1248). */
+    /* Bottom edge at y 1600: on the beard line of the full-bleed close-ups, clear of the username and the action rail. */
     .cap {
-      position: absolute; left: 0; width: 1080px; bottom: 680px;
+      position: absolute; left: 0; width: 1080px; bottom: 320px;
       text-align: center; overflow: visible;
     }
     .cap-text {
       display: inline-block; white-space: nowrap;
-      font-family: "Inter", sans-serif; font-weight: 700; font-size: 58px; line-height: 1.12;
+      font-family: "Inter", sans-serif; font-weight: 700; font-size: 54px; line-height: 1.12;
       letter-spacing: -0.01em; color: #fff;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6), 0 0 3px rgba(0, 0, 0, 0.55);
     }
@@ -38,7 +38,7 @@
     <div id="cap-21" class="cap clip" data-start="35.0" data-duration="0.8" data-track-index="0"><span class="cap-text" id="cap-21-t">is eligible</span></div>
     <div id="cap-22" class="cap clip" data-start="35.8" data-duration="1.6" data-track-index="0"><span class="cap-text" id="cap-22-t">before anything is minted</span></div>
     <div id="cap-23" class="cap clip" data-start="37.4" data-duration="1.0" data-track-index="0"><span class="cap-text" id="cap-23-t">against it.</span></div>
-    <div id="cap-24" class="cap clip" data-start="38.83" data-duration="1.57" data-track-index="0"><span class="cap-text" id="cap-24-t">It&#x27;s already deployed on</span></div>
+    <div id="cap-24" class="cap clip" data-start="39.1" data-duration="1.3" data-track-index="0"><span class="cap-text" id="cap-24-t">It&#x27;s already deployed on</span></div>
     <div id="cap-25" class="cap clip" data-start="40.4" data-duration="1.77" data-track-index="0"><span class="cap-text" id="cap-25-t">gold, cobalt, lithium,</span></div>
     <div id="cap-26" class="cap clip" data-start="42.87" data-duration="1.13" data-track-index="0"><span class="cap-text" id="cap-26-t">and it&#x27;s the proof layer</span></div>
     <div id="cap-27" class="cap clip" data-start="44.0" data-duration="1.47" data-track-index="0"><span class="cap-text" id="cap-27-t">behind the first American</span></div>
@@ -53,7 +53,7 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    const groups = [[0.15, 2.2], [2.2, 3.55], [3.55, 4.33], [4.4, 5.1], [5.1, 5.85], [5.85, 7.6], [7.63, 10.4], [10.4, 13.43], [14.23, 16.4], [16.4, 18.13], [18.53, 20.4], [20.4, 21.8], [21.8, 22.73], [23.13, 24.2], [24.2, 26.0], [26.13, 27.05], [27.05, 28.63], [28.93, 30.9], [30.9, 32.2], [32.2, 32.83], [33.27, 35.0], [35.0, 35.8], [35.8, 37.4], [37.4, 38.4], [38.83, 40.4], [40.4, 42.17], [42.87, 44.0], [44.0, 45.47], [45.5, 46.5], [46.5, 48.3], [49.67, 51.25], [51.25, 52.07], [52.1, 53.95], [53.95, 54.97], [55.0, 57.1], [57.1, 58.3]];
+    const groups = [[0.15, 2.2], [2.2, 3.55], [3.55, 4.33], [4.4, 5.1], [5.1, 5.85], [5.85, 7.6], [7.63, 10.4], [10.4, 13.43], [14.23, 16.4], [16.4, 18.13], [18.53, 20.4], [20.4, 21.8], [21.8, 22.73], [23.13, 24.2], [24.2, 26.0], [26.13, 27.05], [27.05, 28.63], [28.93, 30.9], [30.9, 32.2], [32.2, 32.83], [33.27, 35.0], [35.0, 35.8], [35.8, 37.4], [37.4, 38.4], [39.1, 40.4], [40.4, 42.17], [42.87, 44.0], [44.0, 45.47], [45.5, 46.5], [46.5, 48.3], [49.67, 51.25], [51.25, 52.07], [52.1, 53.95], [53.95, 54.97], [55.0, 57.1], [57.1, 58.3]];
     groups.forEach(([a, b], i) => {
       const el = document.getElementById(`cap-${i}-t`);
       tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, a);

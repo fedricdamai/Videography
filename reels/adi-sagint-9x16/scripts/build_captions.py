@@ -28,7 +28,7 @@ GROUPS = [
     (35.0, 35.8, "is eligible"),
     (35.8, 37.4, "before anything is minted"),
     (37.4, 38.4, "against it."),
-    (38.83, 40.4, "It's already deployed on"),
+    (39.1, 40.4, "It's already deployed on"),
     (40.4, 42.17, "gold, cobalt, lithium,"),
     (42.87, 44.0, "and it's the proof layer"),
     (44.0, 45.47, "behind the first American"),
@@ -53,14 +53,14 @@ for i, (a, b, t) in enumerate(GROUPS):
 doc = f"""<template>
   <style>
     #root {{ position: absolute; inset: 0; pointer-events: none; }}
-    /* Bottom edge at y 1240: inside the Reels, TikTok and Shorts clear band (ends at 1248). */
+    /* Bottom edge at y 1600: on the beard line of the full-bleed close-ups, clear of the username and the action rail. */
     .cap {{
-      position: absolute; left: 0; width: 1080px; bottom: 680px;
+      position: absolute; left: 0; width: 1080px; bottom: 320px;
       text-align: center; overflow: visible;
     }}
     .cap-text {{
       display: inline-block; white-space: nowrap;
-      font-family: "Inter", sans-serif; font-weight: 700; font-size: 58px; line-height: 1.12;
+      font-family: "Inter", sans-serif; font-weight: 700; font-size: 54px; line-height: 1.12;
       letter-spacing: -0.01em; color: #fff;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6), 0 0 3px rgba(0, 0, 0, 0.55);
     }}
