@@ -1,0 +1,710 @@
+[
+  {
+    "text": "Our",
+    "start": 0.02,
+    "end": 0.29,
+    "id": "w0"
+  },
+  {
+    "text": "partnership",
+    "start": 0.38,
+    "end": 1.31,
+    "id": "w1"
+  },
+  {
+    "text": "with",
+    "start": 1.4,
+    "end": 1.79,
+    "id": "w2"
+  },
+  {
+    "text": "SAGENT",
+    "start": 1.79,
+    "end": 2.4,
+    "id": "w3"
+  },
+  {
+    "text": "is",
+    "start": 2.4,
+    "end": 2.5,
+    "id": "w4"
+  },
+  {
+    "text": "extremely",
+    "start": 2.5,
+    "end": 3,
+    "id": "w5"
+  },
+  {
+    "text": "important",
+    "start": 3,
+    "end": 3.96,
+    "id": "w6"
+  },
+  {
+    "text": "for",
+    "start": 4.01,
+    "end": 4.4,
+    "id": "w7"
+  },
+  {
+    "text": "ADI,",
+    "start": 4.4,
+    "end": 4.86,
+    "id": "w8"
+  },
+  {
+    "text": "because",
+    "start": 4.87,
+    "end": 5.16,
+    "id": "w9"
+  },
+  {
+    "text": "together",
+    "start": 5.16,
+    "end": 5.6,
+    "id": "w10"
+  },
+  {
+    "text": "we",
+    "start": 5.6,
+    "end": 5.76,
+    "id": "w11"
+  },
+  {
+    "text": "can",
+    "start": 5.76,
+    "end": 5.92,
+    "id": "w12"
+  },
+  {
+    "text": "create",
+    "start": 5.92,
+    "end": 6.33,
+    "id": "w13"
+  },
+  {
+    "text": "a",
+    "start": 6.33,
+    "end": 6.42,
+    "id": "w14"
+  },
+  {
+    "text": "product",
+    "start": 6.45,
+    "end": 7,
+    "id": "w15"
+  },
+  {
+    "text": "and",
+    "start": 7,
+    "end": 7.11,
+    "id": "w16"
+  },
+  {
+    "text": "technology,",
+    "start": 7.12,
+    "end": 8.23,
+    "id": "w17"
+  },
+  {
+    "text": "which",
+    "start": 8.26,
+    "end": 8.8,
+    "id": "w18"
+  },
+  {
+    "text": "does",
+    "start": 8.8,
+    "end": 9.24,
+    "id": "w19"
+  },
+  {
+    "text": "not",
+    "start": 9.28,
+    "end": 9.6,
+    "id": "w20"
+  },
+  {
+    "text": "exist",
+    "start": 9.6,
+    "end": 10.17,
+    "id": "w21"
+  },
+  {
+    "text": "today,",
+    "start": 10.17,
+    "end": 11,
+    "id": "w22"
+  },
+  {
+    "text": "on",
+    "start": 11,
+    "end": 11.27,
+    "id": "w23"
+  },
+  {
+    "text": "the",
+    "start": 11.27,
+    "end": 11.67,
+    "id": "w24"
+  },
+  {
+    "text": "big",
+    "start": 11.68,
+    "end": 12.07,
+    "id": "w25"
+  },
+  {
+    "text": "sovereign",
+    "start": 12.07,
+    "end": 13.2,
+    "id": "w26"
+  },
+  {
+    "text": "scale.",
+    "start": 13.29,
+    "end": 14,
+    "id": "w27"
+  },
+  {
+    "text": "SAGENT",
+    "start": 14.02,
+    "end": 14.56,
+    "id": "w28"
+  },
+  {
+    "text": "does",
+    "start": 14.56,
+    "end": 14.93,
+    "id": "w29"
+  },
+  {
+    "text": "the",
+    "start": 14.94,
+    "end": 15.22,
+    "id": "w30"
+  },
+  {
+    "text": "part",
+    "start": 15.22,
+    "end": 15.6,
+    "id": "w31"
+  },
+  {
+    "text": "related",
+    "start": 15.6,
+    "end": 16.25,
+    "id": "w32"
+  },
+  {
+    "text": "to",
+    "start": 16.25,
+    "end": 16.45,
+    "id": "w33"
+  },
+  {
+    "text": "the",
+    "start": 16.45,
+    "end": 16.73,
+    "id": "w34"
+  },
+  {
+    "text": "physical",
+    "start": 16.73,
+    "end": 17.49,
+    "id": "w35"
+  },
+  {
+    "text": "world.",
+    "start": 17.49,
+    "end": 18,
+    "id": "w36"
+  },
+  {
+    "text": "It",
+    "start": 18.02,
+    "end": 18.21,
+    "id": "w37"
+  },
+  {
+    "text": "gives",
+    "start": 18.38,
+    "end": 18.74,
+    "id": "w38"
+  },
+  {
+    "text": "each",
+    "start": 18.74,
+    "end": 19.16,
+    "id": "w39"
+  },
+  {
+    "text": "and",
+    "start": 19.16,
+    "end": 19.47,
+    "id": "w40"
+  },
+  {
+    "text": "every",
+    "start": 19.47,
+    "end": 20,
+    "id": "w41"
+  },
+  {
+    "text": "lot",
+    "start": 20,
+    "end": 20.31,
+    "id": "w42"
+  },
+  {
+    "text": "a",
+    "start": 20.31,
+    "end": 20.41,
+    "id": "w43"
+  },
+  {
+    "text": "digital",
+    "start": 20.41,
+    "end": 21.12,
+    "id": "w44"
+  },
+  {
+    "text": "identity",
+    "start": 21.15,
+    "end": 21.96,
+    "id": "w45"
+  },
+  {
+    "text": "of",
+    "start": 22.01,
+    "end": 22.2,
+    "id": "w46"
+  },
+  {
+    "text": "the",
+    "start": 22.2,
+    "end": 22.51,
+    "id": "w47"
+  },
+  {
+    "text": "mind,",
+    "start": 22.51,
+    "end": 23.14,
+    "id": "w48"
+  },
+  {
+    "text": "origin,",
+    "start": 23.14,
+    "end": 23.7,
+    "id": "w49"
+  },
+  {
+    "text": "shape,",
+    "start": 23.7,
+    "end": 24.19,
+    "id": "w50"
+  },
+  {
+    "text": "transformation,",
+    "start": 24.19,
+    "end": 25.32,
+    "id": "w51"
+  },
+  {
+    "text": "custodian,",
+    "start": 25.32,
+    "end": 26,
+    "id": "w52"
+  },
+  {
+    "text": "and",
+    "start": 26.02,
+    "end": 26.31,
+    "id": "w53"
+  },
+  {
+    "text": "seals",
+    "start": 26.38,
+    "end": 26.86,
+    "id": "w54"
+  },
+  {
+    "text": "it",
+    "start": 26.86,
+    "end": 27.07,
+    "id": "w55"
+  },
+  {
+    "text": "at",
+    "start": 27.07,
+    "end": 27.28,
+    "id": "w56"
+  },
+  {
+    "text": "every",
+    "start": 27.28,
+    "end": 27.79,
+    "id": "w57"
+  },
+  {
+    "text": "handover,",
+    "start": 27.82,
+    "end": 28.89,
+    "id": "w58"
+  },
+  {
+    "text": "reconciles",
+    "start": 28.89,
+    "end": 29.96,
+    "id": "w59"
+  },
+  {
+    "text": "the",
+    "start": 30.01,
+    "end": 30.28,
+    "id": "w60"
+  },
+  {
+    "text": "mass,",
+    "start": 30.28,
+    "end": 31,
+    "id": "w61"
+  },
+  {
+    "text": "so",
+    "start": 31,
+    "end": 31.14,
+    "id": "w62"
+  },
+  {
+    "text": "nothing",
+    "start": 31.14,
+    "end": 31.63,
+    "id": "w63"
+  },
+  {
+    "text": "disappears",
+    "start": 31.63,
+    "end": 32.33,
+    "id": "w64"
+  },
+  {
+    "text": "in",
+    "start": 32.33,
+    "end": 32.46,
+    "id": "w65"
+  },
+  {
+    "text": "transit.",
+    "start": 32.52,
+    "end": 33,
+    "id": "w66"
+  },
+  {
+    "text": "And",
+    "start": 33.02,
+    "end": 33.22,
+    "id": "w67"
+  },
+  {
+    "text": "certified",
+    "start": 33.38,
+    "end": 33.89,
+    "id": "w68"
+  },
+  {
+    "text": "that",
+    "start": 33.89,
+    "end": 34.18,
+    "id": "w69"
+  },
+  {
+    "text": "this",
+    "start": 34.18,
+    "end": 34.47,
+    "id": "w70"
+  },
+  {
+    "text": "lot",
+    "start": 34.47,
+    "end": 34.69,
+    "id": "w71"
+  },
+  {
+    "text": "is",
+    "start": 34.69,
+    "end": 34.83,
+    "id": "w72"
+  },
+  {
+    "text": "eligible",
+    "start": 34.83,
+    "end": 35.42,
+    "id": "w73"
+  },
+  {
+    "text": "before",
+    "start": 35.42,
+    "end": 35.86,
+    "id": "w74"
+  },
+  {
+    "text": "anything",
+    "start": 35.86,
+    "end": 36.45,
+    "id": "w75"
+  },
+  {
+    "text": "is",
+    "start": 36.45,
+    "end": 36.59,
+    "id": "w76"
+  },
+  {
+    "text": "minted",
+    "start": 36.59,
+    "end": 37.02,
+    "id": "w77"
+  },
+  {
+    "text": "against",
+    "start": 37.02,
+    "end": 37.54,
+    "id": "w78"
+  },
+  {
+    "text": "it.",
+    "start": 37.54,
+    "end": 38,
+    "id": "w79"
+  },
+  {
+    "text": "It's",
+    "start": 38.02,
+    "end": 38.38,
+    "id": "w80"
+  },
+  {
+    "text": "already",
+    "start": 38.38,
+    "end": 39.04,
+    "id": "w81"
+  },
+  {
+    "text": "deployed",
+    "start": 39.04,
+    "end": 39.79,
+    "id": "w82"
+  },
+  {
+    "text": "on",
+    "start": 39.82,
+    "end": 39.99,
+    "id": "w83"
+  },
+  {
+    "text": "gold,",
+    "start": 39.99,
+    "end": 40.56,
+    "id": "w84"
+  },
+  {
+    "text": "cobalt,",
+    "start": 40.56,
+    "end": 41.31,
+    "id": "w85"
+  },
+  {
+    "text": "lithium,",
+    "start": 41.31,
+    "end": 42.19,
+    "id": "w86"
+  },
+  {
+    "text": "and",
+    "start": 42.19,
+    "end": 42.47,
+    "id": "w87"
+  },
+  {
+    "text": "it's",
+    "start": 42.47,
+    "end": 42.82,
+    "id": "w88"
+  },
+  {
+    "text": "proved",
+    "start": 42.87,
+    "end": 43.42,
+    "id": "w89"
+  },
+  {
+    "text": "layer",
+    "start": 43.42,
+    "end": 43.89,
+    "id": "w90"
+  },
+  {
+    "text": "behind",
+    "start": 43.89,
+    "end": 44.42,
+    "id": "w91"
+  },
+  {
+    "text": "the",
+    "start": 44.45,
+    "end": 44.74,
+    "id": "w92"
+  },
+  {
+    "text": "first",
+    "start": 44.74,
+    "end": 45.21,
+    "id": "w93"
+  },
+  {
+    "text": "American",
+    "start": 45.21,
+    "end": 46,
+    "id": "w94"
+  },
+  {
+    "text": "critical",
+    "start": 46,
+    "end": 46.6,
+    "id": "w95"
+  },
+  {
+    "text": "mineral",
+    "start": 46.6,
+    "end": 47.08,
+    "id": "w96"
+  },
+  {
+    "text": "street",
+    "start": 47.12,
+    "end": 47.57,
+    "id": "w97"
+  },
+  {
+    "text": "stability",
+    "start": 47.57,
+    "end": 48.21,
+    "id": "w98"
+  },
+  {
+    "text": "program.",
+    "start": 48.23,
+    "end": 49,
+    "id": "w99"
+  },
+  {
+    "text": "SAGENT",
+    "start": 49.02,
+    "end": 49.76,
+    "id": "w100"
+  },
+  {
+    "text": "takes",
+    "start": 49.76,
+    "end": 50.31,
+    "id": "w101"
+  },
+  {
+    "text": "no",
+    "start": 50.4,
+    "end": 50.65,
+    "id": "w102"
+  },
+  {
+    "text": "position",
+    "start": 50.65,
+    "end": 51.66,
+    "id": "w103"
+  },
+  {
+    "text": "in",
+    "start": 51.71,
+    "end": 51.93,
+    "id": "w104"
+  },
+  {
+    "text": "trade.",
+    "start": 51.93,
+    "end": 52.99,
+    "id": "w105"
+  },
+  {
+    "text": "It's",
+    "start": 53.02,
+    "end": 53.32,
+    "id": "w106"
+  },
+  {
+    "text": "the",
+    "start": 53.38,
+    "end": 53.63,
+    "id": "w107"
+  },
+  {
+    "text": "independent",
+    "start": 53.63,
+    "end": 54.64,
+    "id": "w108"
+  },
+  {
+    "text": "very",
+    "start": 54.64,
+    "end": 55,
+    "id": "w109"
+  },
+  {
+    "text": "fire,",
+    "start": 55,
+    "end": 55.54,
+    "id": "w110"
+  },
+  {
+    "text": "and",
+    "start": 55.54,
+    "end": 55.81,
+    "id": "w111"
+  },
+  {
+    "text": "everything",
+    "start": 55.81,
+    "end": 56.71,
+    "id": "w112"
+  },
+  {
+    "text": "is",
+    "start": 56.73,
+    "end": 56.91,
+    "id": "w113"
+  },
+  {
+    "text": "happening",
+    "start": 56.95,
+    "end": 57.73,
+    "id": "w114"
+  },
+  {
+    "text": "on",
+    "start": 57.74,
+    "end": 57.92,
+    "id": "w115"
+  },
+  {
+    "text": "ADI",
+    "start": 57.92,
+    "end": 58.18,
+    "id": "w116"
+  },
+  {
+    "text": "chain.",
+    "start": 58.19,
+    "end": 59,
+    "id": "w117"
+  }
+]
