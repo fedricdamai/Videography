@@ -1,0 +1,112 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+    }
+    .nm-card {
+      position: absolute;
+      left: 72px;
+      padding: 16px 22px 18px 28px;
+      background: rgba(9, 14, 38, 0.84);
+      border-radius: 14px;
+      color: #fff;
+      overflow: hidden;
+    }
+    .nm-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 7px;
+      background: linear-gradient(180deg, #5b5bd6 0%, #ff7a2f 100%);
+      transform-origin: 50% 0%;
+    }
+    .nm-name {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .nm-role {
+      margin-top: 8px;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ff8a45;
+      white-space: nowrap;
+    }
+    .nm-org {
+      margin-top: 2px;
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: rgba(255, 255, 255, 0.82);
+      white-space: nowrap;
+    }
+    /* Two-shot: Svyatoslav stands left (x 100-530), Suhad right (x 600-1000); faces sit above y 460. */
+    #nm-guest {
+      left: 72px;
+      top: 860px;
+    }
+    #nm-host {
+      left: auto;
+      right: 72px;
+      top: 1010px;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="names"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"guestName","type":"string","label":"Guest name","default":"Dr. Svyatoslav Senyuta"},
+      {"id":"guestRole","type":"string","label":"Guest role","default":"Chief Business Officer"},
+      {"id":"guestOrg","type":"string","label":"Guest organisation","default":"ADI Foundation"},
+      {"id":"hostName","type":"string","label":"Host name","default":"Suhad Barghouti"},
+      {"id":"hostRole","type":"string","label":"Host role","default":"Host"}
+    ]'
+  >
+    <!-- Svyatoslav: beside him, left of frame. -->
+    <div id="nm-guest" class="nm-card clip" data-start="0" data-duration="5.6">
+      <div id="nm-guest-bar" class="nm-bar"></div>
+      <div id="nm-guest-name" class="nm-name" data-var-text="guestName">Dr. Svyatoslav Senyuta</div>
+      <div id="nm-guest-role" class="nm-role" data-var-text="guestRole">Chief Business Officer</div>
+      <div id="nm-guest-org" class="nm-org" data-var-text="guestOrg">ADI Foundation</div>
+    </div>
+
+    <!-- Suhad: beside her, right of frame. -->
+    <div id="nm-host" class="nm-card clip" data-start="0" data-duration="5.6">
+      <div id="nm-host-bar" class="nm-bar"></div>
+      <div id="nm-host-name" class="nm-name" data-var-text="hostName">Suhad Barghouti</div>
+      <div id="nm-host-role" class="nm-role" data-var-text="hostRole">Host</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    function cardIn(card, bar, lines, at) {
+      tl.fromTo(card, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, at);
+      tl.fromTo(bar, { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "power3.out" }, at + 0.05);
+      tl.fromTo(
+        lines,
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", stagger: 0.07 },
+        at + 0.12,
+      );
+    }
+    function cardOut(card, at) {
+      tl.to(card, { opacity: 0, x: -16, duration: 0.35, ease: "power2.in" }, at);
+    }
+
+    cardIn("#nm-guest", "#nm-guest-bar", ["#nm-guest-name", "#nm-guest-role", "#nm-guest-org"], 0.15);
+    cardIn("#nm-host", "#nm-host-bar", ["#nm-host-name", "#nm-host-role"], 0.3);
+    cardOut("#nm-guest", 5.1);
+    cardOut("#nm-host", 5.15);
+
+    window.__timelines["names"] = tl;
+  </script>
+</template>

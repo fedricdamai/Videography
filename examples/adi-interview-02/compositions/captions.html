@@ -1,0 +1,142 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+    }
+    /* Sits at the bottom of the middle (two-shot) panel: bottom edge y 1250, panel ends y 1315. */
+    .cap {
+      position: absolute;
+      left: 0;
+      bottom: 670px;
+      width: 1080px;
+      padding: 0 130px;
+      text-align: center;
+      text-wrap: balance;
+      opacity: 0;
+      overflow: visible;
+    }
+    /* 0:31.5-0:50.5 the frame splits: close-up on top (y 0-847), B-roll below. Sit at the foot of the top panel. */
+    .cap.high {
+      bottom: 1100px;
+    }
+    .cap span {
+      display: inline;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.42;
+      letter-spacing: -0.005em;
+      color: #fff;
+      background: rgba(9, 14, 38, 0.74);
+      padding: 4px 16px;
+      border-radius: 10px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <!-- Suhad's question -->
+    <div id="cap-01" class="cap"><span>Let's look at it from a bank's perspective.</span></div>
+    <div id="cap-02" class="cap"><span>What is the biggest barrier</span></div>
+    <div id="cap-03" class="cap"><span>preventing traditional financial institutions</span></div>
+    <div id="cap-04" class="cap"><span>from fully embracing the digital assets,</span></div>
+    <div id="cap-05" class="cap"><span>in your opinion?</span></div>
+    <!-- Svyatoslav's answer -->
+    <div id="cap-06" class="cap"><span>I was having the same question recently</span></div>
+    <div id="cap-07" class="cap"><span>on the panel today,</span></div>
+    <div id="cap-08" class="cap high"><span>and the answer is technology is there.</span></div>
+    <div id="cap-09" class="cap high"><span>It's not a barrier.</span></div>
+    <div id="cap-10" class="cap high"><span>I think that the biggest barrier</span></div>
+    <div id="cap-11" class="cap high"><span>is the mindset of people</span></div>
+    <div id="cap-12" class="cap high"><span>and their willingness to go through the change.</span></div>
+    <div id="cap-13" class="cap high"><span>Because today, the risks</span></div>
+    <div id="cap-14" class="cap high"><span>of Web3 infrastructure</span></div>
+    <div id="cap-15" class="cap high"><span>and the assets are considered to be heightened</span></div>
+    <div id="cap-16" class="cap"><span>in a Web2 world.</span></div>
+    <div id="cap-17" class="cap"><span>But I think that more and more banks</span></div>
+    <div id="cap-18" class="cap"><span>are more interested in this space,</span></div>
+    <div id="cap-19" class="cap"><span>and they are more susceptible</span></div>
+    <div id="cap-20" class="cap"><span>and willing to do this.</span></div>
+    <div id="cap-21" class="cap"><span>So I think that it's just about</span></div>
+    <div id="cap-22" class="cap"><span>the mindset of the leadership</span></div>
+    <div id="cap-23" class="cap"><span>of the company</span></div>
+    <div id="cap-24" class="cap"><span>and the willingness</span></div>
+    <div id="cap-25" class="cap"><span>to bring in change.</span></div>
+    <div id="cap-26" class="cap"><span>And I think that</span></div>
+    <div id="cap-27" class="cap"><span>it's moving all over the globe.</span></div>
+    <!-- Suhad's follow-up -->
+    <div id="cap-28" class="cap"><span>So you think the hardest part of it</span></div>
+    <div id="cap-29" class="cap"><span>is our ability to change</span></div>
+    <div id="cap-30" class="cap"><span>or to accept the change?</span></div>
+    <!-- Svyatoslav -->
+    <div id="cap-31" class="cap"><span>Absolutely.</span></div>
+    <div id="cap-32" class="cap"><span>The leadership is</span></div>
+    <div id="cap-33" class="cap"><span>the most important</span></div>
+    <div id="cap-34" class="cap"><span>and critical factor</span></div>
+    <div id="cap-35" class="cap"><span>to bring in the changes</span></div>
+    <div id="cap-36" class="cap"><span>into each and every ecosystem.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // [id, start, end] in seconds of the video.
+    const CUES = [
+      ["#cap-01", 14.6, 17.6],
+      ["#cap-02", 17.94, 19.51],
+      ["#cap-03", 19.51, 22.26],
+      ["#cap-04", 22.26, 24.65],
+      ["#cap-05", 24.65, 25.7],
+      ["#cap-06", 26.3, 29.66],
+      ["#cap-07", 29.66, 31.04],
+      ["#cap-08", 31.48, 33.6],
+      ["#cap-09", 33.63, 34.5],
+      ["#cap-10", 34.53, 36.0],
+      ["#cap-11", 36.0, 38.32],
+      ["#cap-12", 38.32, 41.6],
+      ["#cap-13", 42.29, 44.86],
+      ["#cap-14", 44.86, 47.6],
+      ["#cap-15", 48.36, 50.53],
+      ["#cap-16", 50.53, 51.9],
+      ["#cap-17", 52.02, 53.79],
+      ["#cap-18", 53.79, 55.9],
+      ["#cap-19", 55.92, 57.94],
+      ["#cap-20", 57.96, 59.1],
+      ["#cap-21", 59.23, 60.93],
+      ["#cap-22", 60.93, 62.26],
+      ["#cap-23", 62.26, 63.41],
+      ["#cap-24", 63.41, 65.07],
+      ["#cap-25", 65.07, 66.6],
+      ["#cap-26", 66.82, 68.16],
+      ["#cap-27", 68.16, 69.9],
+      ["#cap-28", 70.06, 71.92],
+      ["#cap-29", 71.92, 73.23],
+      ["#cap-30", 73.23, 74.9],
+      ["#cap-31", 75.06, 76.4],
+      ["#cap-32", 76.56, 77.48],
+      ["#cap-33", 77.48, 78.32],
+      ["#cap-34", 78.32, 79.4],
+      ["#cap-35", 79.4, 80.6],
+      ["#cap-36", 80.6, 82.1],
+    ];
+
+    CUES.forEach(([id, start, end], i) => {
+      const prev = CUES[i - 1];
+      const next = CUES[i + 1];
+      const joinedIn = prev && start - prev[2] < 0.15;
+      const joinedOut = next && next[1] - end < 0.15;
+      // Back-to-back lines swap on the cut; lines after a pause ease in and out.
+      if (joinedIn) {
+        tl.set(id, { opacity: 1, y: 0 }, start);
+      } else {
+        tl.fromTo(id, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, start);
+      }
+      if (!joinedOut) {
+        tl.to(id, { opacity: 0, duration: 0.12, ease: "power2.in" }, end - 0.12);
+      }
+      tl.set(id, { opacity: 0, visibility: "hidden" }, end);
+    });
+
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

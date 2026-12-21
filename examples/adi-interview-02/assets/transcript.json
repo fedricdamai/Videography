@@ -1,0 +1,1568 @@
+[
+  {
+    "text": "Welcome",
+    "start": 0.02,
+    "end": 0.5,
+    "id": "w0"
+  },
+  {
+    "text": "to",
+    "start": 0.5,
+    "end": 0.64,
+    "id": "w1"
+  },
+  {
+    "text": "the",
+    "start": 0.64,
+    "end": 0.71,
+    "id": "w2"
+  },
+  {
+    "text": "next",
+    "start": 0.86,
+    "end": 1.13,
+    "id": "w3"
+  },
+  {
+    "text": "layer.",
+    "start": 1.13,
+    "end": 1.52,
+    "id": "w4"
+  },
+  {
+    "text": "It's",
+    "start": 1.59,
+    "end": 1.82,
+    "id": "w5"
+  },
+  {
+    "text": "good",
+    "start": 1.82,
+    "end": 2.09,
+    "id": "w6"
+  },
+  {
+    "text": "to",
+    "start": 2.09,
+    "end": 2.22,
+    "id": "w7"
+  },
+  {
+    "text": "have",
+    "start": 2.22,
+    "end": 2.49,
+    "id": "w8"
+  },
+  {
+    "text": "you.",
+    "start": 2.49,
+    "end": 3.06,
+    "id": "w9"
+  },
+  {
+    "text": "Are",
+    "start": 3.06,
+    "end": 3.4,
+    "id": "w10"
+  },
+  {
+    "text": "you",
+    "start": 3.4,
+    "end": 3.71,
+    "id": "w11"
+  },
+  {
+    "text": "feeling",
+    "start": 3.81,
+    "end": 4,
+    "id": "w12"
+  },
+  {
+    "text": "lucky",
+    "start": 4,
+    "end": 4.4,
+    "id": "w13"
+  },
+  {
+    "text": "today?",
+    "start": 4.4,
+    "end": 5.03,
+    "id": "w14"
+  },
+  {
+    "text": "Well,",
+    "start": 5.06,
+    "end": 5.51,
+    "id": "w15"
+  },
+  {
+    "text": "we'll",
+    "start": 5.51,
+    "end": 5.75,
+    "id": "w16"
+  },
+  {
+    "text": "see.",
+    "start": 5.9,
+    "end": 6.24,
+    "id": "w17"
+  },
+  {
+    "text": "We",
+    "start": 6.24,
+    "end": 6.34,
+    "id": "w18"
+  },
+  {
+    "text": "will",
+    "start": 6.34,
+    "end": 6.45,
+    "id": "w19"
+  },
+  {
+    "text": "see.",
+    "start": 6.56,
+    "end": 6.72,
+    "id": "w20"
+  },
+  {
+    "text": "I",
+    "start": 6.77,
+    "end": 6.79,
+    "id": "w21"
+  },
+  {
+    "text": "want",
+    "start": 6.79,
+    "end": 7.03,
+    "id": "w22"
+  },
+  {
+    "text": "you",
+    "start": 7.1,
+    "end": 7.3,
+    "id": "w23"
+  },
+  {
+    "text": "to",
+    "start": 7.3,
+    "end": 7.39,
+    "id": "w24"
+  },
+  {
+    "text": "pick",
+    "start": 7.43,
+    "end": 7.7,
+    "id": "w25"
+  },
+  {
+    "text": "any",
+    "start": 7.76,
+    "end": 8.13,
+    "id": "w26"
+  },
+  {
+    "text": "card.",
+    "start": 8.32,
+    "end": 8.64,
+    "id": "w27"
+  },
+  {
+    "text": "Any",
+    "start": 8.66,
+    "end": 8.79,
+    "id": "w28"
+  },
+  {
+    "text": "card.",
+    "start": 8.79,
+    "end": 9.14,
+    "id": "w29"
+  },
+  {
+    "text": "Okay,",
+    "start": 9.14,
+    "end": 9.35,
+    "id": "w30"
+  },
+  {
+    "text": "let's",
+    "start": 9.5,
+    "end": 9.69,
+    "id": "w31"
+  },
+  {
+    "text": "do",
+    "start": 9.69,
+    "end": 9.79,
+    "id": "w32"
+  },
+  {
+    "text": "it.",
+    "start": 9.79,
+    "end": 10.03,
+    "id": "w33"
+  },
+  {
+    "text": "Let's",
+    "start": 10.16,
+    "end": 10.53,
+    "id": "w34"
+  },
+  {
+    "text": "answer.",
+    "start": 10.53,
+    "end": 11.3,
+    "id": "w35"
+  },
+  {
+    "text": "I'm",
+    "start": 11.36,
+    "end": 11.57,
+    "id": "w36"
+  },
+  {
+    "text": "gonna",
+    "start": 11.64,
+    "end": 11.93,
+    "id": "w37"
+  },
+  {
+    "text": "see",
+    "start": 11.93,
+    "end": 12.14,
+    "id": "w38"
+  },
+  {
+    "text": "it.",
+    "start": 12.16,
+    "end": 12.32,
+    "id": "w39"
+  },
+  {
+    "text": "Okay,",
+    "start": 12.34,
+    "end": 12.98,
+    "id": "w40"
+  },
+  {
+    "text": "okay.",
+    "start": 12.98,
+    "end": 13.52,
+    "id": "w41"
+  },
+  {
+    "text": "So,",
+    "start": 13.84,
+    "end": 14.07,
+    "id": "w42"
+  },
+  {
+    "text": "okay,",
+    "start": 14.07,
+    "end": 14.53,
+    "id": "w43"
+  },
+  {
+    "text": "so",
+    "start": 14.53,
+    "end": 14.67,
+    "id": "w44"
+  },
+  {
+    "text": "let's",
+    "start": 14.69,
+    "end": 15.05,
+    "id": "w45"
+  },
+  {
+    "text": "look",
+    "start": 15.09,
+    "end": 15.39,
+    "id": "w46"
+  },
+  {
+    "text": "at",
+    "start": 15.39,
+    "end": 15.42,
+    "id": "w47"
+  },
+  {
+    "text": "it",
+    "start": 15.6,
+    "end": 15.71,
+    "id": "w48"
+  },
+  {
+    "text": "from",
+    "start": 15.71,
+    "end": 16.03,
+    "id": "w49"
+  },
+  {
+    "text": "a",
+    "start": 16.03,
+    "end": 16.13,
+    "id": "w50"
+  },
+  {
+    "text": "bank's",
+    "start": 16.13,
+    "end": 16.4,
+    "id": "w51"
+  },
+  {
+    "text": "perspective,",
+    "start": 16.4,
+    "end": 17.38,
+    "id": "w52"
+  },
+  {
+    "text": "okay?",
+    "start": 17.43,
+    "end": 17.92,
+    "id": "w53"
+  },
+  {
+    "text": "What",
+    "start": 17.94,
+    "end": 18.16,
+    "id": "w54"
+  },
+  {
+    "text": "is",
+    "start": 18.16,
+    "end": 18.25,
+    "id": "w55"
+  },
+  {
+    "text": "the",
+    "start": 18.32,
+    "end": 18.46,
+    "id": "w56"
+  },
+  {
+    "text": "biggest",
+    "start": 18.46,
+    "end": 18.89,
+    "id": "w57"
+  },
+  {
+    "text": "barrier",
+    "start": 18.89,
+    "end": 19.12,
+    "id": "w58"
+  },
+  {
+    "text": "preventing",
+    "start": 19.51,
+    "end": 19.92,
+    "id": "w59"
+  },
+  {
+    "text": "traditional",
+    "start": 19.98,
+    "end": 20.57,
+    "id": "w60"
+  },
+  {
+    "text": "financial",
+    "start": 20.73,
+    "end": 21.2,
+    "id": "w61"
+  },
+  {
+    "text": "institutions",
+    "start": 21.2,
+    "end": 22.08,
+    "id": "w62"
+  },
+  {
+    "text": "from",
+    "start": 22.26,
+    "end": 22.51,
+    "id": "w63"
+  },
+  {
+    "text": "fully",
+    "start": 22.51,
+    "end": 22.84,
+    "id": "w64"
+  },
+  {
+    "text": "embracing",
+    "start": 22.84,
+    "end": 23.43,
+    "id": "w65"
+  },
+  {
+    "text": "the",
+    "start": 23.43,
+    "end": 23.44,
+    "id": "w66"
+  },
+  {
+    "text": "digital",
+    "start": 23.76,
+    "end": 24.11,
+    "id": "w67"
+  },
+  {
+    "text": "assets,",
+    "start": 24.12,
+    "end": 24.59,
+    "id": "w68"
+  },
+  {
+    "text": "in",
+    "start": 24.65,
+    "end": 24.77,
+    "id": "w69"
+  },
+  {
+    "text": "your",
+    "start": 24.77,
+    "end": 25.04,
+    "id": "w70"
+  },
+  {
+    "text": "opinion?",
+    "start": 25.04,
+    "end": 25.74,
+    "id": "w71"
+  },
+  {
+    "text": "Um,",
+    "start": 25.78,
+    "end": 26.09,
+    "id": "w72"
+  },
+  {
+    "text": "so",
+    "start": 26.16,
+    "end": 26.36,
+    "id": "w73"
+  },
+  {
+    "text": "I",
+    "start": 26.36,
+    "end": 26.46,
+    "id": "w74"
+  },
+  {
+    "text": "was",
+    "start": 26.46,
+    "end": 26.76,
+    "id": "w75"
+  },
+  {
+    "text": "having",
+    "start": 26.76,
+    "end": 27.36,
+    "id": "w76"
+  },
+  {
+    "text": "the",
+    "start": 27.36,
+    "end": 27.66,
+    "id": "w77"
+  },
+  {
+    "text": "same",
+    "start": 27.66,
+    "end": 28.06,
+    "id": "w78"
+  },
+  {
+    "text": "question",
+    "start": 28.06,
+    "end": 28.86,
+    "id": "w79"
+  },
+  {
+    "text": "recently",
+    "start": 29.04,
+    "end": 29.66,
+    "id": "w80"
+  },
+  {
+    "text": "on",
+    "start": 29.66,
+    "end": 29.86,
+    "id": "w81"
+  },
+  {
+    "text": "the",
+    "start": 29.86,
+    "end": 30.16,
+    "id": "w82"
+  },
+  {
+    "text": "panel",
+    "start": 30.16,
+    "end": 30.63,
+    "id": "w83"
+  },
+  {
+    "text": "today",
+    "start": 30.86,
+    "end": 31.04,
+    "id": "w84"
+  },
+  {
+    "text": "and",
+    "start": 31.04,
+    "end": 31.83,
+    "id": "w85"
+  },
+  {
+    "text": "the",
+    "start": 31.99,
+    "end": 32.08,
+    "id": "w86"
+  },
+  {
+    "text": "answer",
+    "start": 32.08,
+    "end": 32.48,
+    "id": "w87"
+  },
+  {
+    "text": "is",
+    "start": 32.48,
+    "end": 32.56,
+    "id": "w88"
+  },
+  {
+    "text": "technology",
+    "start": 32.56,
+    "end": 33.09,
+    "id": "w89"
+  },
+  {
+    "text": "is",
+    "start": 33.14,
+    "end": 33.22,
+    "id": "w90"
+  },
+  {
+    "text": "there.",
+    "start": 33.22,
+    "end": 33.63,
+    "id": "w91"
+  },
+  {
+    "text": "It's",
+    "start": 33.63,
+    "end": 33.83,
+    "id": "w92"
+  },
+  {
+    "text": "not",
+    "start": 33.83,
+    "end": 33.98,
+    "id": "w93"
+  },
+  {
+    "text": "a",
+    "start": 33.98,
+    "end": 34.03,
+    "id": "w94"
+  },
+  {
+    "text": "barrier.",
+    "start": 34.03,
+    "end": 34.51,
+    "id": "w95"
+  },
+  {
+    "text": "I",
+    "start": 34.53,
+    "end": 34.59,
+    "id": "w96"
+  },
+  {
+    "text": "think",
+    "start": 34.64,
+    "end": 34.85,
+    "id": "w97"
+  },
+  {
+    "text": "that",
+    "start": 34.85,
+    "end": 35.05,
+    "id": "w98"
+  },
+  {
+    "text": "the",
+    "start": 35.05,
+    "end": 35.2,
+    "id": "w99"
+  },
+  {
+    "text": "biggest",
+    "start": 35.2,
+    "end": 35.55,
+    "id": "w100"
+  },
+  {
+    "text": "barrier",
+    "start": 35.55,
+    "end": 36,
+    "id": "w101"
+  },
+  {
+    "text": "is",
+    "start": 36,
+    "end": 36.16,
+    "id": "w102"
+  },
+  {
+    "text": "the",
+    "start": 36.16,
+    "end": 36.65,
+    "id": "w103"
+  },
+  {
+    "text": "mindset",
+    "start": 36.65,
+    "end": 37.77,
+    "id": "w104"
+  },
+  {
+    "text": "of",
+    "start": 37.77,
+    "end": 37.98,
+    "id": "w105"
+  },
+  {
+    "text": "people",
+    "start": 37.98,
+    "end": 38.32,
+    "id": "w106"
+  },
+  {
+    "text": "and",
+    "start": 38.32,
+    "end": 38.48,
+    "id": "w107"
+  },
+  {
+    "text": "their",
+    "start": 38.5,
+    "end": 38.89,
+    "id": "w108"
+  },
+  {
+    "text": "willingness",
+    "start": 38.89,
+    "end": 39.67,
+    "id": "w109"
+  },
+  {
+    "text": "to",
+    "start": 39.8,
+    "end": 39.93,
+    "id": "w110"
+  },
+  {
+    "text": "go",
+    "start": 40,
+    "end": 40.12,
+    "id": "w111"
+  },
+  {
+    "text": "through",
+    "start": 40.12,
+    "end": 40.7,
+    "id": "w112"
+  },
+  {
+    "text": "the",
+    "start": 40.7,
+    "end": 40.95,
+    "id": "w113"
+  },
+  {
+    "text": "change,",
+    "start": 40.95,
+    "end": 41.61,
+    "id": "w114"
+  },
+  {
+    "text": "right?",
+    "start": 41.76,
+    "end": 42.2,
+    "id": "w115"
+  },
+  {
+    "text": "Because",
+    "start": 42.29,
+    "end": 42.65,
+    "id": "w116"
+  },
+  {
+    "text": "today",
+    "start": 42.84,
+    "end": 43.14,
+    "id": "w117"
+  },
+  {
+    "text": "the",
+    "start": 43.25,
+    "end": 43.5,
+    "id": "w118"
+  },
+  {
+    "text": "risks",
+    "start": 43.58,
+    "end": 43.99,
+    "id": "w119"
+  },
+  {
+    "text": "are",
+    "start": 44.06,
+    "end": 44.86,
+    "id": "w120"
+  },
+  {
+    "text": "of",
+    "start": 44.86,
+    "end": 45.44,
+    "id": "w121"
+  },
+  {
+    "text": "web-free",
+    "start": 45.44,
+    "end": 46.72,
+    "id": "w122"
+  },
+  {
+    "text": "infrastructure,",
+    "start": 46.74,
+    "end": 47.7,
+    "id": "w123"
+  },
+  {
+    "text": "I",
+    "start": 47.7,
+    "end": 47.76,
+    "id": "w124"
+  },
+  {
+    "text": "would",
+    "start": 47.76,
+    "end": 47.92,
+    "id": "w125"
+  },
+  {
+    "text": "say,",
+    "start": 48.1,
+    "end": 48.36,
+    "id": "w126"
+  },
+  {
+    "text": "and",
+    "start": 48.36,
+    "end": 48.54,
+    "id": "w127"
+  },
+  {
+    "text": "the",
+    "start": 48.54,
+    "end": 48.71,
+    "id": "w128"
+  },
+  {
+    "text": "assets",
+    "start": 48.78,
+    "end": 49.07,
+    "id": "w129"
+  },
+  {
+    "text": "is",
+    "start": 49.16,
+    "end": 49.2,
+    "id": "w130"
+  },
+  {
+    "text": "considered",
+    "start": 49.2,
+    "end": 49.81,
+    "id": "w131"
+  },
+  {
+    "text": "to",
+    "start": 49.81,
+    "end": 49.83,
+    "id": "w132"
+  },
+  {
+    "text": "be",
+    "start": 50,
+    "end": 50.05,
+    "id": "w133"
+  },
+  {
+    "text": "heightened",
+    "start": 50.05,
+    "end": 50.66,
+    "id": "w134"
+  },
+  {
+    "text": "in",
+    "start": 50.66,
+    "end": 50.77,
+    "id": "w135"
+  },
+  {
+    "text": "a",
+    "start": 50.77,
+    "end": 50.84,
+    "id": "w136"
+  },
+  {
+    "text": "web-to-world.",
+    "start": 50.84,
+    "end": 52,
+    "id": "w137"
+  },
+  {
+    "text": "But",
+    "start": 52.02,
+    "end": 52.17,
+    "id": "w138"
+  },
+  {
+    "text": "I",
+    "start": 52.22,
+    "end": 52.24,
+    "id": "w139"
+  },
+  {
+    "text": "think",
+    "start": 52.24,
+    "end": 52.55,
+    "id": "w140"
+  },
+  {
+    "text": "that",
+    "start": 52.55,
+    "end": 52.71,
+    "id": "w141"
+  },
+  {
+    "text": "more",
+    "start": 52.86,
+    "end": 53.05,
+    "id": "w142"
+  },
+  {
+    "text": "and",
+    "start": 53.05,
+    "end": 53.2,
+    "id": "w143"
+  },
+  {
+    "text": "more",
+    "start": 53.24,
+    "end": 53.25,
+    "id": "w144"
+  },
+  {
+    "text": "banks",
+    "start": 53.52,
+    "end": 53.79,
+    "id": "w145"
+  },
+  {
+    "text": "are",
+    "start": 53.79,
+    "end": 53.97,
+    "id": "w146"
+  },
+  {
+    "text": "more",
+    "start": 53.97,
+    "end": 54.22,
+    "id": "w147"
+  },
+  {
+    "text": "interested",
+    "start": 54.22,
+    "end": 54.85,
+    "id": "w148"
+  },
+  {
+    "text": "right",
+    "start": 54.85,
+    "end": 55.15,
+    "id": "w149"
+  },
+  {
+    "text": "in",
+    "start": 55.15,
+    "end": 55.28,
+    "id": "w150"
+  },
+  {
+    "text": "this",
+    "start": 55.28,
+    "end": 55.5,
+    "id": "w151"
+  },
+  {
+    "text": "space",
+    "start": 55.53,
+    "end": 55.92,
+    "id": "w152"
+  },
+  {
+    "text": "and",
+    "start": 55.92,
+    "end": 56.65,
+    "id": "w153"
+  },
+  {
+    "text": "they",
+    "start": 56.78,
+    "end": 56.96,
+    "id": "w154"
+  },
+  {
+    "text": "are",
+    "start": 56.96,
+    "end": 57.02,
+    "id": "w155"
+  },
+  {
+    "text": "more",
+    "start": 57.11,
+    "end": 57.28,
+    "id": "w156"
+  },
+  {
+    "text": "susceptible",
+    "start": 57.3,
+    "end": 57.96,
+    "id": "w157"
+  },
+  {
+    "text": "and",
+    "start": 57.96,
+    "end": 57.99,
+    "id": "w158"
+  },
+  {
+    "text": "willing",
+    "start": 58.14,
+    "end": 58.48,
+    "id": "w159"
+  },
+  {
+    "text": "to",
+    "start": 58.57,
+    "end": 58.68,
+    "id": "w160"
+  },
+  {
+    "text": "do",
+    "start": 58.68,
+    "end": 58.87,
+    "id": "w161"
+  },
+  {
+    "text": "this.",
+    "start": 58.87,
+    "end": 59.23,
+    "id": "w162"
+  },
+  {
+    "text": "So",
+    "start": 59.23,
+    "end": 59.35,
+    "id": "w163"
+  },
+  {
+    "text": "I",
+    "start": 59.35,
+    "end": 59.41,
+    "id": "w164"
+  },
+  {
+    "text": "think",
+    "start": 59.41,
+    "end": 59.71,
+    "id": "w165"
+  },
+  {
+    "text": "that",
+    "start": 59.71,
+    "end": 59.94,
+    "id": "w166"
+  },
+  {
+    "text": "it's",
+    "start": 60.01,
+    "end": 60.2,
+    "id": "w167"
+  },
+  {
+    "text": "just",
+    "start": 60.2,
+    "end": 60.43,
+    "id": "w168"
+  },
+  {
+    "text": "about",
+    "start": 60.56,
+    "end": 60.75,
+    "id": "w169"
+  },
+  {
+    "text": "the",
+    "start": 60.75,
+    "end": 60.93,
+    "id": "w170"
+  },
+  {
+    "text": "mindset",
+    "start": 60.93,
+    "end": 61.44,
+    "id": "w171"
+  },
+  {
+    "text": "of",
+    "start": 61.44,
+    "end": 61.46,
+    "id": "w172"
+  },
+  {
+    "text": "the",
+    "start": 61.54,
+    "end": 61.7,
+    "id": "w173"
+  },
+  {
+    "text": "leadership",
+    "start": 61.7,
+    "end": 62.15,
+    "id": "w174"
+  },
+  {
+    "text": "of",
+    "start": 62.26,
+    "end": 62.41,
+    "id": "w175"
+  },
+  {
+    "text": "the",
+    "start": 62.46,
+    "end": 62.72,
+    "id": "w176"
+  },
+  {
+    "text": "company",
+    "start": 62.72,
+    "end": 63.41,
+    "id": "w177"
+  },
+  {
+    "text": "and",
+    "start": 63.41,
+    "end": 63.44,
+    "id": "w178"
+  },
+  {
+    "text": "the",
+    "start": 63.76,
+    "end": 63.99,
+    "id": "w179"
+  },
+  {
+    "text": "willingness",
+    "start": 63.99,
+    "end": 65.07,
+    "id": "w180"
+  },
+  {
+    "text": "to",
+    "start": 65.07,
+    "end": 65.26,
+    "id": "w181"
+  },
+  {
+    "text": "bring",
+    "start": 65.26,
+    "end": 65.74,
+    "id": "w182"
+  },
+  {
+    "text": "in",
+    "start": 65.76,
+    "end": 65.94,
+    "id": "w183"
+  },
+  {
+    "text": "change.",
+    "start": 65.94,
+    "end": 66.82,
+    "id": "w184"
+  },
+  {
+    "text": "And",
+    "start": 66.82,
+    "end": 67.1,
+    "id": "w185"
+  },
+  {
+    "text": "I",
+    "start": 67.1,
+    "end": 67.2,
+    "id": "w186"
+  },
+  {
+    "text": "think",
+    "start": 67.34,
+    "end": 67.69,
+    "id": "w187"
+  },
+  {
+    "text": "that",
+    "start": 67.69,
+    "end": 68.16,
+    "id": "w188"
+  },
+  {
+    "text": "it's",
+    "start": 68.16,
+    "end": 68.32,
+    "id": "w189"
+  },
+  {
+    "text": "moving",
+    "start": 68.47,
+    "end": 68.76,
+    "id": "w190"
+  },
+  {
+    "text": "all",
+    "start": 68.89,
+    "end": 68.96,
+    "id": "w191"
+  },
+  {
+    "text": "over",
+    "start": 68.96,
+    "end": 69.12,
+    "id": "w192"
+  },
+  {
+    "text": "the",
+    "start": 69.12,
+    "end": 69.2,
+    "id": "w193"
+  },
+  {
+    "text": "globe.",
+    "start": 69.22,
+    "end": 69.91,
+    "id": "w194"
+  },
+  {
+    "text": "So",
+    "start": 70.06,
+    "end": 70.13,
+    "id": "w195"
+  },
+  {
+    "text": "you",
+    "start": 70.13,
+    "end": 70.33,
+    "id": "w196"
+  },
+  {
+    "text": "think",
+    "start": 70.33,
+    "end": 70.4,
+    "id": "w197"
+  },
+  {
+    "text": "the",
+    "start": 70.72,
+    "end": 70.87,
+    "id": "w198"
+  },
+  {
+    "text": "hardest",
+    "start": 70.93,
+    "end": 71.35,
+    "id": "w199"
+  },
+  {
+    "text": "part",
+    "start": 71.35,
+    "end": 71.55,
+    "id": "w200"
+  },
+  {
+    "text": "of",
+    "start": 71.62,
+    "end": 71.75,
+    "id": "w201"
+  },
+  {
+    "text": "it",
+    "start": 71.75,
+    "end": 71.86,
+    "id": "w202"
+  },
+  {
+    "text": "is",
+    "start": 71.92,
+    "end": 72.01,
+    "id": "w203"
+  },
+  {
+    "text": "our",
+    "start": 72.01,
+    "end": 72.21,
+    "id": "w204"
+  },
+  {
+    "text": "ability",
+    "start": 72.21,
+    "end": 72.69,
+    "id": "w205"
+  },
+  {
+    "text": "to",
+    "start": 72.69,
+    "end": 72.82,
+    "id": "w206"
+  },
+  {
+    "text": "change",
+    "start": 72.82,
+    "end": 73.23,
+    "id": "w207"
+  },
+  {
+    "text": "or",
+    "start": 73.23,
+    "end": 73.36,
+    "id": "w208"
+  },
+  {
+    "text": "to",
+    "start": 73.36,
+    "end": 73.47,
+    "id": "w209"
+  },
+  {
+    "text": "accept",
+    "start": 73.56,
+    "end": 73.86,
+    "id": "w210"
+  },
+  {
+    "text": "the",
+    "start": 74.06,
+    "end": 74.1,
+    "id": "w211"
+  },
+  {
+    "text": "change,",
+    "start": 74.3,
+    "end": 74.8,
+    "id": "w212"
+  },
+  {
+    "text": "right?",
+    "start": 74.8,
+    "end": 75.03,
+    "id": "w213"
+  },
+  {
+    "text": "Absolutely.",
+    "start": 75.06,
+    "end": 75.75,
+    "id": "w214"
+  },
+  {
+    "text": "Absolutely.",
+    "start": 75.9,
+    "end": 76.44,
+    "id": "w215"
+  },
+  {
+    "text": "The",
+    "start": 76.56,
+    "end": 76.7,
+    "id": "w216"
+  },
+  {
+    "text": "leadership",
+    "start": 76.78,
+    "end": 77.29,
+    "id": "w217"
+  },
+  {
+    "text": "is",
+    "start": 77.29,
+    "end": 77.39,
+    "id": "w218"
+  },
+  {
+    "text": "the",
+    "start": 77.48,
+    "end": 77.57,
+    "id": "w219"
+  },
+  {
+    "text": "most",
+    "start": 77.57,
+    "end": 77.77,
+    "id": "w220"
+  },
+  {
+    "text": "important",
+    "start": 77.85,
+    "end": 78.32,
+    "id": "w221"
+  },
+  {
+    "text": "and",
+    "start": 78.32,
+    "end": 78.49,
+    "id": "w222"
+  },
+  {
+    "text": "critical",
+    "start": 78.49,
+    "end": 78.95,
+    "id": "w223"
+  },
+  {
+    "text": "factor",
+    "start": 78.95,
+    "end": 79.21,
+    "id": "w224"
+  },
+  {
+    "text": "to",
+    "start": 79.4,
+    "end": 79.52,
+    "id": "w225"
+  },
+  {
+    "text": "bring",
+    "start": 79.52,
+    "end": 79.68,
+    "id": "w226"
+  },
+  {
+    "text": "in",
+    "start": 79.68,
+    "end": 79.7,
+    "id": "w227"
+  },
+  {
+    "text": "the",
+    "start": 79.83,
+    "end": 79.92,
+    "id": "w228"
+  },
+  {
+    "text": "changes",
+    "start": 79.94,
+    "end": 80.36,
+    "id": "w229"
+  },
+  {
+    "text": "into",
+    "start": 80.36,
+    "end": 80.61,
+    "id": "w230"
+  },
+  {
+    "text": "each",
+    "start": 80.61,
+    "end": 80.86,
+    "id": "w231"
+  },
+  {
+    "text": "and",
+    "start": 80.86,
+    "end": 81.05,
+    "id": "w232"
+  },
+  {
+    "text": "every",
+    "start": 81.05,
+    "end": 81.12,
+    "id": "w233"
+  },
+  {
+    "text": "ecosystem.",
+    "start": 81.51,
+    "end": 82.16,
+    "id": "w234"
+  },
+  {
+    "text": "I",
+    "start": 82.16,
+    "end": 82.2,
+    "id": "w235"
+  },
+  {
+    "text": "couldn't",
+    "start": 82.2,
+    "end": 82.56,
+    "id": "w236"
+  },
+  {
+    "text": "agree",
+    "start": 82.56,
+    "end": 82.78,
+    "id": "w237"
+  },
+  {
+    "text": "more.",
+    "start": 82.78,
+    "end": 83.04,
+    "id": "w238"
+  },
+  {
+    "text": "Thank",
+    "start": 83.2,
+    "end": 83.31,
+    "id": "w239"
+  },
+  {
+    "text": "you",
+    "start": 83.31,
+    "end": 83.41,
+    "id": "w240"
+  },
+  {
+    "text": "so",
+    "start": 83.46,
+    "end": 83.52,
+    "id": "w241"
+  },
+  {
+    "text": "much",
+    "start": 83.52,
+    "end": 83.65,
+    "id": "w242"
+  },
+  {
+    "text": "for",
+    "start": 83.73,
+    "end": 83.84,
+    "id": "w243"
+  },
+  {
+    "text": "your",
+    "start": 83.84,
+    "end": 84.01,
+    "id": "w244"
+  },
+  {
+    "text": "time.",
+    "start": 84.01,
+    "end": 84.32,
+    "id": "w245"
+  },
+  {
+    "text": "It's",
+    "start": 84.34,
+    "end": 84.48,
+    "id": "w246"
+  },
+  {
+    "text": "a",
+    "start": 84.48,
+    "end": 84.54,
+    "id": "w247"
+  },
+  {
+    "text": "pleasure",
+    "start": 84.54,
+    "end": 84.87,
+    "id": "w248"
+  },
+  {
+    "text": "to",
+    "start": 84.87,
+    "end": 84.95,
+    "id": "w249"
+  },
+  {
+    "text": "have",
+    "start": 84.95,
+    "end": 85.03,
+    "id": "w250"
+  },
+  {
+    "text": "you.",
+    "start": 85.18,
+    "end": 85.44,
+    "id": "w251"
+  },
+  {
+    "text": "Thank",
+    "start": 85.44,
+    "end": 85.52,
+    "id": "w252"
+  },
+  {
+    "text": "you",
+    "start": 85.7,
+    "end": 85.71,
+    "id": "w253"
+  },
+  {
+    "text": "so",
+    "start": 85.84,
+    "end": 85.94,
+    "id": "w254"
+  },
+  {
+    "text": "much.",
+    "start": 85.94,
+    "end": 86.31,
+    "id": "w255"
+  },
+  {
+    "text": "Likewise.",
+    "start": 86.31,
+    "end": 87.82,
+    "id": "w256"
+  },
+  {
+    "text": "Thank",
+    "start": 87.82,
+    "end": 88.48,
+    "id": "w257"
+  },
+  {
+    "text": "you",
+    "start": 88.58,
+    "end": 88.91,
+    "id": "w258"
+  },
+  {
+    "text": "so",
+    "start": 88.91,
+    "end": 88.98,
+    "id": "w259"
+  },
+  {
+    "text": "much.",
+    "start": 89.18,
+    "end": 89.76,
+    "id": "w260"
+  }
+]
