@@ -43,7 +43,7 @@ seg("p4_door",   f"{RAW}/i01.vid", 2.337, 146, 207,                      # 4.87-
     "crop=1190:2116:518:478")
 seg("p5_main",   CLEAN, fr(207), 207, 947)                               # 6.90-31.57 as before
 seg("p5b_dolly", f"{RAW}/w13.vid", 7.10, 947, 972)                       # 31.57-32.40 same dolly held through "move well"
-seg("p5c_wide",  f"{RAW}/w01.vid", 4.20, 972, 1055)                      # 32.40-35.17 wide strap pulls under the FS8 ring (no face close-up)
+seg("p5c_wide",  f"{RAW}/w01.vid", 4.20, 972, 1055, "crop=1500:2667:100:60")                    # 32.40-35.17 wide strap pulls under the FS8 ring (no face close-up)
 # 35.17-END: sofa 3.50-8.20 (sits, then smiles at camera), gently slowed to fill
 SOFA_IN, SOFA_LEN = 3.50, 4.70
 n_end = round(END * 30) - 1055
