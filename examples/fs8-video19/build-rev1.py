@@ -6,17 +6,20 @@ Changes:
  2. The hallway shot now starts as she takes the door handle (FS8 / PILATES-TONE-YOGA wall sign gone),
     pushed in 1.45x toward the right so the TONE YOGA lettering and address decal on the glass drop out.
     "pushing harder, lifting heavier" (3.27-4.87) is covered by the back-muscle close-up (w15).
- 3. The sofa ending runs at 0.45x to 39.6s so the CTA has room.
+ 3. CTA VO ("If you're looking to challenge yourself...") after the last line; the sofa ending
+    (4.30-8.20, she looks at camera throughout) runs at 0.42x to 40.9s under it.
 Audio: the revision's own mix (your SFX edits) untouched to 35.2s, then a tuing on the CTA and
 typewriter keys on "find your local FS8 studio" (samples from the first draft's SFX stem).
 
-Usage: python3 build-rev1.py <rev1.mp4> <raw_dir> <draft_no_vocals.wav> <work_dir>
+Usage: python3 build-rev1.py <rev1.mp4> <raw_dir> <draft_no_vocals.wav> <work_dir> <cta_vo.mp4>
 Writes assets/footage-rev1.mp4 (1080x1920, 30fps, picture + audio).
 """
 import subprocess, sys, os, numpy as np
-REV, RAW, STEM, WORK = sys.argv[1:5]
+REV, RAW, STEM, WORK, CTA_VO = sys.argv[1:6]
 CLEAN = "assets/footage-newvo-clean.mp4"   # version A picture, no captions
-END = 39.6
+END = 40.9
+CTA_OFFSET = 34.92        # CTA VO file time 0 on the timeline; speech starts at file 0.43 -> 35.35
+CTA_GAIN_DB = 1.5         # CTA VO is -18.5 LUFS, main VO -17.0
 os.makedirs(WORK, exist_ok=True)
 SCALE = "scale=1080:1920:flags=lanczos,setsar=1,fps=30,format=yuv420p"
 
@@ -40,9 +43,9 @@ seg("p4_door",   f"{RAW}/i01.vid", 2.337, 146, 207,                      # 4.87-
 seg("p5_main",   CLEAN, fr(207), 207, 947)                               # 6.90-31.57 as before
 # 31.57-39.60: sofa 4.30-7.90 slowed to fill (motion-interpolated)
 n_end = round(END * 30) - 947
-slow = n_end / 30 / 3.6
+slow = n_end / 30 / 3.9
 seg("p6_sofa", f"{RAW}/ending.mp4", 4.30, 0, n_end,
-    f"trim=duration=3.6,setpts=PTS*{slow:.5f},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1")
+    f"trim=duration=3.9,setpts=PTS*{slow:.5f},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1")
 
 lst = f"{WORK}/list.txt"
 open(lst, "w").write("".join(f"file '{os.path.abspath(s)}'\n" for s in segs))
@@ -69,10 +72,15 @@ TUING = cut(6.05, 6.90)
 KEYS = [cut(t - 0.005, t + 0.075) for t in (19.005, 19.145, 19.229, 19.304, 19.464, 19.554)]
 def put(x, t, g=1.0):
     i = int(t * SR); n = min(len(x), len(mix) - i); mix[i:i + n] += x[:n] * g
-CTA1, CTA2 = 35.25, 37.40          # must match build-captions.py
+cta = pcm(CTA_VO) * 10 ** (CTA_GAIN_DB / 20)
+i0 = int(CTA_OFFSET * SR); mix[i0:i0 + len(cta)] += cta[: len(mix) - i0]
+import json
+CW = json.load(open("transcript-cta.json"))
+CTA1 = CTA_OFFSET + CW[0][0] - 0.08                        # card 1 in (matches build-captions.py)
+CTA2 = CTA_OFFSET + CW[10][0]                              # "find"
 put(TUING, CTA1 - 0.01)
-for k in range(5):                 # find your local FS8 studio, one key per word
-    put(KEYS[k], CTA2 + 0.13 * k - 0.02, 0.9)
+for k in range(5):                 # find your local FS8 studio, one key per spoken word
+    put(KEYS[k], CTA_OFFSET + CW[10 + k][0] - 0.02, 0.9)
 fade = int(0.4 * SR); mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
 peak = np.abs(mix).max()
 if peak > 0.97: mix *= 0.97 / peak

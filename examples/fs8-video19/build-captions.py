@@ -24,10 +24,12 @@ cards = [
  ("and knowing", "sans", "how to move well.", "serif"),
  ("And that's something I think", "sans", "every athlete can benefit from.", "serif"),
 ]
-END = 39.6
-# CTA (on-screen only, no VO): word pop-on times are synthetic, 0.13s apart. Times match build-rev1.py.
-CTA = [(35.25, "If you're looking to challenge yourself", "in a different way,"),
-       (37.40, "find your local FS8 studio", "and give it a try!")]
+END = 40.9
+# CTA VO, timed from transcript-cta.json placed at CTA_OFFSET (matches build-rev1.py)
+CTA_OFFSET = 34.92
+CW = [(a + CTA_OFFSET, t.strip()) for a, b, t in json.load(open('transcript-cta.json'))]
+CTA = [("If you're looking to challenge yourself", "in a different way,"),
+       ("find your local FS8 studio", "and give it a try!")]
 LAST_VO_END = 35.17
 i = 0
 out = []
@@ -43,10 +45,15 @@ for c in cards:
     out.append(lines)
 assert i == len(toks), (i, len(toks))
 starts = [max(0.1, l[0][1][0][1] - 0.08) for l in out]
-for t0, a, b in CTA:
-    wa = [(w, t0 + 0.08 + 0.13 * k) for k, w in enumerate(a.split())]
-    wb = [(w, wa[-1][1] + 0.22) for w in b.split()]
-    out.append([("sans", wa), ("serif", wb)]); starts.append(t0)
+j = 0
+for a, b in CTA:
+    lines = []
+    for st, txt in (("sans", a), ("serif", b)):
+        ws = []
+        for w in txt.split(): ws.append((w, CW[j][0])); j += 1
+        lines.append((st, ws))
+    out.append(lines); starts.append(lines[0][1][0][1] - 0.08)
+assert j == len(CW), (j, len(CW))
 html_groups, js = [], []
 for k, lines in enumerate(out):
     s = starts[k]; e = starts[k+1] - 0.02 if k+1 < len(out) else END
