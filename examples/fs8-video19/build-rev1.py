@@ -6,8 +6,9 @@ Changes:
  2. The hallway shot now starts as she takes the door handle (FS8 / PILATES-TONE-YOGA wall sign gone),
     pushed in 1.45x toward the right so the TONE YOGA lettering and address decal on the glass drop out.
     "pushing harder, lifting heavier" (3.27-4.87) is covered by the back-muscle close-up (w15).
- 3. CTA VO ("If you're looking to challenge yourself...") after the last line; the sofa ending
-    (4.30-8.20, she looks at camera throughout) runs at 0.42x to 40.9s under it.
+ 3. The ring dolly (w13) holds through "how to move well" (to 32.40), then w12 (head lifts, smiles
+    at camera) under "every athlete can benefit from". The sofa starts at 35.17 under the CTA VO
+    ("If you're looking to challenge yourself..."), 3.50-8.20 at 0.82x to 40.9s.
 Audio: the revision's own mix (your SFX edits) untouched to 35.2s, then a tuing on the CTA and
 typewriter keys on "find your local FS8 studio" (samples from the first draft's SFX stem).
 
@@ -41,11 +42,14 @@ seg("p3_back",   f"{RAW}/w15.vid", 1.40, 98, 146)                        # 3.27-
 seg("p4_door",   f"{RAW}/i01.vid", 2.337, 146, 207,                      # 4.87-6.90 hand on the door
     "crop=1190:2116:518:478")
 seg("p5_main",   CLEAN, fr(207), 207, 947)                               # 6.90-31.57 as before
-# 31.57-39.60: sofa 4.30-7.90 slowed to fill (motion-interpolated)
-n_end = round(END * 30) - 947
-slow = n_end / 30 / 3.9
-seg("p6_sofa", f"{RAW}/ending.mp4", 4.30, 0, n_end,
-    f"trim=duration=3.9,setpts=PTS*{slow:.5f},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1")
+seg("p5b_dolly", f"{RAW}/w13.vid", 7.10, 947, 972)                       # 31.57-32.40 same dolly held through "move well"
+seg("p5c_smile", f"{RAW}/w12.vid", 5.60, 972, 1055)                      # 32.40-35.17 head lifts, smiles at camera on "athlete"
+# 35.17-END: sofa 3.50-8.20 (sits, then smiles at camera), gently slowed to fill
+SOFA_IN, SOFA_LEN = 3.50, 4.70
+n_end = round(END * 30) - 1055
+slow = n_end / 30 / SOFA_LEN
+seg("p6_sofa", f"{RAW}/ending.mp4", SOFA_IN, 0, n_end,
+    f"trim=duration={SOFA_LEN},setpts=PTS*{slow:.5f},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1")
 
 lst = f"{WORK}/list.txt"
 open(lst, "w").write("".join(f"file '{os.path.abspath(s)}'\n" for s in segs))
@@ -89,4 +93,4 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-
                input=mix.tobytes(), check=True)
 ff("-i", pic, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
    "-t", f"{END}", "assets/footage-rev1.mp4")
-print("ok", END, "s; picture frames", 947 + n_end)
+print("ok", END, "s; picture frames", 1055 + n_end)
