@@ -6,8 +6,8 @@ Changes:
  2. The hallway shot now starts as she takes the door handle (FS8 / PILATES-TONE-YOGA wall sign gone),
     pushed in 1.45x toward the right so the TONE YOGA lettering and address decal on the glass drop out.
     "pushing harder, lifting heavier" (3.27-4.87) is covered by the back-muscle close-up (w15).
- 3. The ring dolly (w13) holds through "how to move well" (to 32.40), then w12 (head lifts, smiles
-    at camera) under "every athlete can benefit from". The sofa starts at 35.17 under the CTA VO
+ 3. The ring dolly (w13) holds through "how to move well" (to 32.40), then a wide shot of her strap
+    pulls under the FS8 ring (w01) under "every athlete can benefit from". The sofa starts at 35.17 under the CTA VO
     ("If you're looking to challenge yourself..."), 3.50-8.20 at 0.82x to 40.9s.
 Audio: the revision's own mix (your SFX edits) untouched to 35.2s, then a tuing on the CTA and
 typewriter keys on "find your local FS8 studio" (samples from the first draft's SFX stem).
@@ -43,7 +43,7 @@ seg("p4_door",   f"{RAW}/i01.vid", 2.337, 146, 207,                      # 4.87-
     "crop=1190:2116:518:478")
 seg("p5_main",   CLEAN, fr(207), 207, 947)                               # 6.90-31.57 as before
 seg("p5b_dolly", f"{RAW}/w13.vid", 7.10, 947, 972)                       # 31.57-32.40 same dolly held through "move well"
-seg("p5c_smile", f"{RAW}/w12.vid", 5.60, 972, 1055)                      # 32.40-35.17 head lifts, smiles at camera on "athlete"
+seg("p5c_wide",  f"{RAW}/w01.vid", 4.20, 972, 1055)                      # 32.40-35.17 wide strap pulls under the FS8 ring (no face close-up)
 # 35.17-END: sofa 3.50-8.20 (sits, then smiles at camera), gently slowed to fill
 SOFA_IN, SOFA_LEN = 3.50, 4.70
 n_end = round(END * 30) - 1055
