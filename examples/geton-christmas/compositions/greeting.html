@@ -73,7 +73,7 @@
     #tape {
       position: absolute;
       left: 92px;
-      top: 468px;
+      top: 768px;
       background: var(--lime);
       color: var(--ink);
       font-weight: 500;
@@ -84,11 +84,59 @@
       transform-origin: 0% 50%;
     }
 
+    /* Passport visa page: a white card on the sky, tilted like a real page */
+    #page {
+      position: absolute;
+      left: 84px;
+      top: 250px;
+      width: 912px;
+      height: 470px;
+      border-radius: 32px;
+      background: #ffffff;
+      box-shadow: 0 30px 60px rgba(53, 98, 160, 0.22), 0 4px 12px rgba(53, 98, 160, 0.12);
+      overflow: hidden;
+    }
+    #page-head {
+      position: absolute;
+      left: 36px;
+      right: 36px;
+      top: 26px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 400;
+      font-size: 20px;
+      letter-spacing: 0.16em;
+      color: #5f6670;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #e4e7ec;
+    }
+    #page-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 912px;
+      height: 470px;
+      overflow: visible;
+    }
+    #page-svg text {
+      font-family: "Rethink Sans", sans-serif;
+      text-anchor: middle;
+    }
+    #page-svg .big {
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    #page-svg .cap,
+    #page-svg .arc {
+      font-weight: 500;
+      letter-spacing: 0.18em;
+    }
+
     /* Greeting slot: two lines, Rethink Sans Medium, -4% tracking, 100% line height */
     #slot {
       position: absolute;
       left: 96px;
-      top: 584px;
+      top: 862px;
       width: 900px;
       height: 300px;
     }
@@ -112,48 +160,10 @@
       white-space: nowrap;
     }
 
-    /* Currency chip under each greeting */
-    #chips {
-      position: absolute;
-      left: 96px;
-      top: 904px;
-      width: 400px;
-      height: 84px;
-    }
-    .chip {
-      position: absolute;
-      left: 0;
-      top: 0;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      height: 84px;
-      padding: 0 32px 0 12px;
-      border-radius: 999px;
-      background: #fff;
-      box-shadow: 0 8px 24px rgba(85, 144, 217, 0.18);
-      font-weight: 400;
-      font-size: 40px;
-      letter-spacing: -0.01em;
-    }
-    .chip i {
-      font-style: normal;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 60px;
-      height: 60px;
-      padding: 0 10px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: #fff;
-      font-size: 30px;
-    }
-
     #subline {
       position: absolute;
       left: 96px;
-      top: 904px;
+      top: 1170px;
       font-weight: 400;
       font-size: 56px;
       letter-spacing: -0.02em;
@@ -161,8 +171,8 @@
     }
     #handle {
       position: absolute;
-      left: 96px;
-      bottom: 92px;
+      right: 96px;
+      top: 134px;
       font-weight: 400;
       font-size: 36px;
       letter-spacing: -0.01em;
@@ -178,10 +188,8 @@
     data-composition-variables='[
     {"id":"tape","type":"string","label":"Tape label","default":"Wherever home is."},
     {"id":"subline","type":"string","label":"Subline","default":"Wishing you happy holidays."},
-    {"id":"handle","type":"string","label":"Handle","default":"@getonpay"},
-    {"id":"sky","type":"color","label":"Sky","default":"#9CC3F5"},
-    {"id":"lime","type":"color","label":"Lime tape","default":"#74D566"}
-  ]'
+    {"id":"handle","type":"string","label":"Handle","default":"@getonpay"}
+      ]'
   >        <div id="sky-wrap" data-layout-ignore>
       <div id="sky"></div>
       <div id="cloud-a" class="cloud"></div>
@@ -190,6 +198,79 @@
       <div id="cloud-c" class="cloud"></div>
     </div>
     <canvas id="snow" width="1080" height="1350" data-layout-ignore></canvas>
+
+    <div id="page" data-layout-ignore>
+      <div id="page-head"><span>GETON PASSPORT</span><span>VISAS · 25 DEC 2026</span></div>
+      <svg id="page-svg" viewBox="0 0 912 470" width="912" height="470">
+        <defs>
+          <filter id="rub" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n" />
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.6 0 0 0 3.05" result="m" />
+            <feComposite in="SourceGraphic" in2="m" operator="in" />
+          </filter>
+          <mask id="route-mask" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1112" height="700">
+            <path id="route-reveal" d="M-40,150 C40,150 90,260 168,290 S320,214 398,214 S520,340 585,340 S690,212 752,212 S850,300 768,372 S690,440 640,520" fill="none" stroke="#fff" stroke-width="14" />
+          </mask>
+        </defs>
+        <path id="route" d="M-40,150 C40,150 90,260 168,290 S320,214 398,214 S520,340 585,340 S690,212 752,212 S850,300 768,372 S690,440 640,520" fill="none" stroke="#111111" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12" mask="url(#route-mask)" />
+        <g transform="translate(168,290) rotate(-10)">
+          <g id="st1" class="stamp" filter="url(#rub)">
+            <circle r="100" fill="none" stroke="#4f86d6" stroke-width="7"/>
+            <circle r="83" fill="none" stroke="#4f86d6" stroke-width="2.5"/>
+            <path id="st1-top" d="M-85.5,0 A85.5,85.5 0 0 1 85.5,0" fill="none"/>
+            <path id="st1-bot" d="M-95.5,0 A95.5,95.5 0 0 0 95.5,0" fill="none"/>
+            <text class="arc" fill="#4f86d6" font-size="11"><textPath href="#st1-top" startOffset="50%" text-anchor="middle">CIUDAD DE MÉXICO</textPath></text>
+            <text class="arc" fill="#4f86d6" font-size="11"><textPath href="#st1-bot" startOffset="50%" text-anchor="middle">· 25 DEC 2026 ·</textPath></text>
+            <path d="M-15,-3 L15,-14 L4,15 L0,3 Z" fill="#4f86d6" transform="translate(0,-24) scale(1.15) rotate(-8)"/>
+            <text class="big" fill="#4f86d6" y="34" font-size="46">MXN</text>
+          </g>
+        </g>
+        <g transform="translate(398,214) rotate(6)">
+          <g id="st2" class="stamp" filter="url(#rub)">
+            <rect x="-112.0" y="-69.0" width="224" height="138" rx="16" fill="none" stroke="#111111" stroke-width="7"/>
+            <rect x="-100.0" y="-57.0" width="200" height="114" rx="8" fill="none" stroke="#111111" stroke-width="2.5"/>
+            <text class="cap" fill="#111111" y="-28" font-size="17">PARIS</text>
+            <text class="big" fill="#111111" y="17" font-size="50">EUR</text>
+            <text class="cap" fill="#111111" y="44" font-size="14">ARRIVAL</text>
+          </g>
+        </g>
+        <g transform="translate(585,340) rotate(-5)">
+          <g id="st3" class="stamp" filter="url(#rub)">
+            <ellipse rx="124" ry="78" fill="none" stroke="#4f9a3c" stroke-width="7"/>
+            <ellipse rx="110" ry="64" fill="none" stroke="#4f9a3c" stroke-width="2.5"/>
+            <text class="cap" fill="#4f9a3c" y="-26" font-size="17">ZÜRICH</text>
+            <text class="big" fill="#4f9a3c" y="17" font-size="50">CHF</text>
+            <text class="cap" fill="#4f9a3c" y="44" font-size="14">25 DEC 2026</text>
+          </g>
+        </g>
+        <g transform="translate(752,212) rotate(8)">
+          <g id="st4" class="stamp" filter="url(#rub)">
+            <circle r="92" fill="none" stroke="#111111" stroke-width="7"/>
+            <circle r="75" fill="none" stroke="#111111" stroke-width="2.5"/>
+            <path id="st4-top" d="M-77.5,0 A77.5,77.5 0 0 1 77.5,0" fill="none"/>
+            <path id="st4-bot" d="M-87.5,0 A87.5,87.5 0 0 0 87.5,0" fill="none"/>
+            <text class="arc" fill="#111111" font-size="13"><textPath href="#st4-top" startOffset="50%" text-anchor="middle">ROMA</textPath></text>
+            <text class="arc" fill="#111111" font-size="11"><textPath href="#st4-bot" startOffset="50%" text-anchor="middle">· ARRIVAL ·</textPath></text>
+            <path d="M0,-15 L4.4,-5 L15,-4.6 L6.8,2.6 L9.3,13 L0,7.3 L-9.3,13 L-6.8,2.6 L-15,-4.6 L-4.4,-5 Z" fill="#111111" transform="translate(0,-24) scale(1.2)"/>
+            <text class="big" fill="#111111" y="34" font-size="46">EUR</text>
+          </g>
+        </g>
+        <g transform="translate(768,372) rotate(-7)">
+          <g id="st5" class="stamp" filter="url(#rub)">
+            <rect x="-112.0" y="-69.0" width="224" height="138" rx="16" fill="none" stroke="#4f86d6" stroke-width="7"/>
+            <rect x="-100.0" y="-57.0" width="200" height="114" rx="8" fill="none" stroke="#4f86d6" stroke-width="2.5"/>
+            <text class="cap" fill="#4f86d6" y="-28" font-size="17">JAKARTA</text>
+            <text class="big" fill="#4f86d6" y="17" font-size="50">IDR</text>
+            <text class="cap" fill="#4f86d6" y="44" font-size="14">25 DEC 2026</text>
+          </g>
+        </g>
+        <g id="plane">
+          <circle r="26" fill="#111111" />
+          <path d="M-15,-3 L15,-14 L4,15 L0,3 Z" fill="#ffffff" transform="scale(0.85)" />
+        </g>
+      </svg>
+
+    </div>
 
     <div id="slot" data-layout-allow-overflow>
       <div id="g1" class="g"><div class="ln"><span>Feliz</span></div><div class="ln"><span>Navidad.</span></div></div>
@@ -200,13 +281,6 @@
       <div id="g6" class="g"><div class="ln"><span>Merry</span></div><div class="ln"><span>Christmas.</span></div></div>
     </div>
 
-    <div id="chips" data-layout-allow-overlap>
-      <div id="c1" class="chip"><i>$</i>MXN</div>
-      <div id="c2" class="chip"><i>€</i>EUR</div>
-      <div id="c3" class="chip"><i>Fr</i>CHF</div>
-      <div id="c4" class="chip"><i>€</i>EUR</div>
-      <div id="c5" class="chip"><i>Rp</i>IDR</div>
-    </div>
 
     <div id="tape" data-var-text="tape">Wherever home is.</div>
     <div id="subline" data-var-text="subline">Wishing you happy holidays.</div>
@@ -271,15 +345,13 @@
     tl.fromTo("#logo",
       { x: 341, y: 449, scale: 3.7, rotation: -10, opacity: 0 },
       { x: 341, y: 449, scale: 2.8, rotation: -4, opacity: 1, duration: 0.32, ease: "back.out(2.2)" }, 0.1);
-    // Beat 2 (0.95s): it peels up to its corner, handing the eye to the greeting
-    tl.to("#logo", { x: 0, y: 0, scale: 1, rotation: 0, duration: 0.45, ease: "power3.inOut" }, 0.95);
+    // Beat 2 (0.62s): it peels up to its corner, handing the eye to the greeting
+    tl.to("#logo", { x: 0, y: 0, scale: 1, rotation: 0, duration: 0.42, ease: "power3.inOut" }, 0.62);
 
     // ---- Beat 3 (1.1s to 3.85s): one greeting, five languages, speeding up ----
     const greet = ["#g1", "#g2", "#g3", "#g4", "#g5", "#g6"];
-    const chips = ["#c1", "#c2", "#c3", "#c4", "#c5"];
     const ins = [1.1, 1.72, 2.3, 2.84, 3.34, 3.85];
     greet.forEach((g) => tl.set(`${g} span`, { yPercent: 110 }, 0));
-    chips.forEach((c) => tl.set(c, { yPercent: 0, opacity: 0 }, 0));
     greet.forEach((g, i) => {
       const at = ins[i];
       const last = i === greet.length - 1;
@@ -287,11 +359,59 @@
         { yPercent: 0, duration: last ? 0.5 : 0.3, ease: last ? "expo.out" : "power3.out", stagger: 0.05 }, at);
       if (!last) {
         tl.to(`${g} span`, { yPercent: -110, duration: 0.24, ease: "power3.in", stagger: 0.04 }, ins[i + 1] - 0.2);
-        const c = chips[i];
-        tl.fromTo(c, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, at);
-        tl.to(c, { opacity: 0, y: -18, duration: 0.12, ease: "power2.in" }, ins[i + 1] - 0.04);
       }
     });
+
+    // ---- The passport page: arrives as the sticker leaves centre ----
+    tl.fromTo("#page",
+      { y: 120, rotation: -7, scale: 0.92, opacity: 0 },
+      { y: 0, rotation: -2, scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.4)" }, 0.9);
+
+    // ---- One stamp per greeting, slammed as each language lands ----
+    const stamps = ["#st1", "#st2", "#st3", "#st4", "#st5"];
+    stamps.forEach((st, i) => {
+      tl.fromTo(st,
+        { scale: 1.9, opacity: 0, transformOrigin: "50% 50%" },
+        { scale: 1, opacity: 1, duration: 0.14, ease: "power4.in", transformOrigin: "50% 50%" }, ins[i] - 0.08);
+      // the page takes the hit
+      tl.fromTo("#page", { y: 0 }, { y: 5, duration: 0.05, ease: "power1.out", yoyo: true, repeat: 1, immediateRender: false }, ins[i] + 0.06);
+    });
+
+    // ---- Paper plane flies the route, stamp to stamp; the dashes follow it ----
+    const route = document.getElementById("route");
+    const reveal = document.getElementById("route-reveal");
+    const plane = document.getElementById("plane");
+    const total = route.getTotalLength();
+    reveal.style.strokeDasharray = `${total} ${total}`;
+    const stops = [[168, 290], [398, 214], [585, 340], [752, 212], [768, 372]];
+    const lenAt = ([x, y]) => {
+      let best = 0, bd = Infinity;
+      for (let l = 0; l <= total; l += 1) {
+        const pt = route.getPointAtLength(l);
+        const d = (pt.x - x) ** 2 + (pt.y - y) ** 2;
+        if (d < bd) { bd = d; best = l; }
+      }
+      return best;
+    };
+    const keys = stops.map(lenAt);
+    const fly = { l: 0 };
+    const placePlane = () => {
+      const l = Math.max(0, Math.min(total, fly.l));
+      const a = route.getPointAtLength(l);
+      const b = route.getPointAtLength(Math.min(total, l + 2));
+      const ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+      plane.setAttribute("transform", `translate(${a.x},${a.y}) rotate(${ang + 45})`);
+      reveal.style.strokeDashoffset = `${total - l}`;
+    };
+    tl.fromTo(fly, { l: 0 }, { l: keys[0], duration: 0.3, ease: "power2.out", onUpdate: placePlane }, ins[0] - 0.32);
+    for (let i = 1; i < keys.length; i++) {
+      tl.fromTo(fly, { l: keys[i - 1] }, { l: keys[i], duration: ins[i] - ins[i - 1] - 0.06, ease: "power2.inOut", onUpdate: placePlane, immediateRender: false }, ins[i - 1] + 0.02);
+    }
+    // after Jakarta it glides off the page, heading home
+    tl.fromTo(fly, { l: keys[4] }, { l: total, duration: 0.6, ease: "power2.in", onUpdate: placePlane, immediateRender: false }, ins[4] + 0.06);
+    tl.fromTo("#plane", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, ins[0] - 0.32);
+    tl.to("#plane", { opacity: 0, duration: 0.2, ease: "none" }, ins[4] + 0.5);
+    placePlane();
 
     // ---- Beat 4 (4.3s): the tape slaps on, the line resolves ----
     tl.fromTo("#tape",
