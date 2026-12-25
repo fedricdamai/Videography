@@ -31,7 +31,7 @@ No other weights. Font files: `assets/fonts/` (Fontsource, latin subset).
 | 0.95-1.4 | Sticker peels up to its corner | Object carry |
 | 1.1-3.85 | Feliz Navidad (MXN), Joyeux Noël (EUR), Frohe Weihnachten (CHF), Buon Natale (EUR), Selamat Natal (IDR) | Cycling word slot, speeding up |
 | 3.85 | Merry Christmas. | Slot settles |
-| 4.3-8.0 | Tape "Wherever home is.", "From all of us at GetOn.", @getonpay | Tape slap, hold |
+| 4.3-8.0 | Tape "Wherever home is.", "Wishing you happy holidays.", @getonpay | Tape slap, hold |
 
 ## Deliberate breaks
 
