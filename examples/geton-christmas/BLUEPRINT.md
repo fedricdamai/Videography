@@ -1,14 +1,15 @@
 # GetOn: Merry Christmas (8s, 1080 x 1350)
 
-Sources: GetOn Brand Kit v1 (Notion, 28 Oct 2026), the Rethink Sans spec from the Stats post thread, the official wordmark file (asset No. 101).
+Sources: GetOn Brand Kit v1 (Notion, 28 Oct 2026), the Rethink Sans spec from the Stats post thread, the flat GET ON. wordmark supplied by the client, traced to SVG (`assets/geton-logo.svg`) with the white outline the kit requires on sky.
 
 ## Type
 
 | Role | Font | Weight | Size |
 |---|---|---|---|
-| Greeting (title) | Rethink Sans | Medium 500 | 100px, -4% tracking, 100% line height |
+| Greeting (title) | Rethink Sans | Medium 500 | 132px, -4% tracking, 100% line height |
 | Tape label | Rethink Sans | Medium 500 | 44px |
-| Currency chips, subline, handle | Rethink Sans | Regular 400 | 36 to 44px |
+| Subline | Rethink Sans | Regular 400 | 56px |
+| Currency chips, handle | Rethink Sans | Regular 400 | 36 to 40px |
 
 No other weights. Font files: `assets/fonts/` (Fontsource, latin subset).
 
