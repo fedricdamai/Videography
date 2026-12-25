@@ -1,6 +1,5 @@
 <template>
   <style>
-    /* Rethink Sans: Medium 500 for the title, Regular 400 for everything else */
     @font-face {
       font-family: "Rethink Sans";
       src: url("assets/fonts/rethink-sans-latin-400-normal.woff2") format("woff2");
@@ -11,11 +10,21 @@
       src: url("assets/fonts/rethink-sans-latin-500-normal.woff2") format("woff2");
       font-weight: 500;
     }
-    /* GetOn Brand Kit v1 */
-    #root {
+    /* Rethink Sans: Medium 500 for the title and tape, Regular 400 for supporting text */
+    /* GetOn Brand Kit v1: sky, cloud, ink, lime (tape only) */
+    :root {
       --sky: #9cc3f5;
+      --sky-deep: #5590d9;
       --cloud: #f4f8fd;
       --ink: #111111;
+      --lime: #74d566;
+    }
+    #root * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    #root {
       position: absolute;
       inset: 0;
       overflow: hidden;
@@ -23,13 +32,8 @@
       font-family: "Rethink Sans", sans-serif;
       color: var(--ink);
     }
-    #root * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
 
-    /* Sky */
+    /* Sky and clouds */
     #sky-wrap {
       position: absolute;
       inset: 0;
@@ -37,195 +41,266 @@
     #sky {
       position: absolute;
       inset: -40px;
-      background: linear-gradient(180deg, #8dbaf3 0%, var(--sky) 34%, #b6d3f8 66%, #deebfb 90%, #eaf2fd 100%);
+      background: linear-gradient(180deg, #8dbaf3 0%, var(--sky) 30%, #b3d1f7 62%, #dce9fb 88%, #eaf2fd 100%);
     }
     .cloud {
       position: absolute;
       border-radius: 50%;
-      background: radial-gradient(closest-side, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.3) 55%, rgba(255, 255, 255, 0) 100%);
+      background: radial-gradient(closest-side, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.35) 55%, rgba(255, 255, 255, 0) 100%);
     }
-    #cloud-a { width: 900px; height: 340px; left: -300px; top: 380px; }
-    #cloud-b { width: 760px; height: 280px; left: 560px; top: 160px; opacity: 0.7; }
-    #cloud-c { width: 1300px; height: 440px; left: -120px; top: 1080px; }
-
-    /* Ornament: hangs from above the frame, pivots at the top of its string */
-    #ornament {
+    #cloud-a { width: 900px; height: 360px; left: -260px; top: 300px; }
+    #cloud-b { width: 760px; height: 300px; left: 520px; top: 120px; opacity: 0.7; }
+    #cloud-c { width: 1300px; height: 460px; left: -120px; top: 1060px; }
+    #cloud-d { width: 700px; height: 280px; left: 600px; top: 760px; opacity: 0.8; }
+    #snow {
       position: absolute;
-      left: 270px;
-      top: -545px;
-      width: 540px;
-      height: 1458px;
-      transform-origin: 50% 0%;
-    }
-    #ornament svg {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 540px;
-      height: 1458px;
-      overflow: visible;
+      inset: 0;
+      width: 1080px;
+      height: 1350px;
     }
 
-    /* Wordmark */
+    /* Sticker wordmark: final resting place top left, white outline kept */
     #logo {
       position: absolute;
       left: 84px;
       top: 84px;
-      width: 200px;
+      width: 230px;
       height: auto;
-      filter: drop-shadow(0 8px 16px rgba(17, 17, 17, 0.16));
+      filter: drop-shadow(0 10px 18px rgba(17, 17, 17, 0.18));
     }
 
-    /* Title: Medium 500, 100px, -4% tracking, 100% line height */
-    #title-mask {
+    /* Tape label: one per layout, tilted 2 degrees */
+    #tape {
+      position: absolute;
+      left: 92px;
+      top: 496px;
+      background: var(--lime);
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 44px;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      padding: 20px 30px 22px;
+      transform-origin: 0% 50%;
+    }
+
+    /* Greeting slot: two lines, Rethink Sans Medium, -4% tracking, 100% line height */
+    #slot {
+      position: absolute;
+      left: 96px;
+      top: 612px;
+      width: 900px;
+      height: 232px;
+    }
+    .g {
       position: absolute;
       left: 0;
-      top: 900px;
-      width: 1080px;
-      height: 118px;
+      top: 0;
+      width: 900px;
+    }
+    .g .ln {
+      height: 112px;
       overflow: hidden;
     }
-    #title {
+    .g span {
       display: block;
-      text-align: center;
       font-weight: 500;
       font-size: 100px;
       letter-spacing: -0.04em;
       line-height: 1;
+      height: 112px;
       white-space: nowrap;
     }
-    /* Supporting text: Regular 400 */
-    #subline {
+
+    /* Currency chip under each greeting */
+    #chips {
+      position: absolute;
+      left: 96px;
+      top: 866px;
+      width: 400px;
+      height: 84px;
+    }
+    .chip {
       position: absolute;
       left: 0;
-      top: 1030px;
-      width: 1080px;
-      text-align: center;
+      top: 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 84px;
+      padding: 0 32px 0 12px;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(85, 144, 217, 0.18);
       font-weight: 400;
       font-size: 40px;
+      letter-spacing: -0.01em;
+    }
+    .chip i {
+      font-style: normal;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 60px;
+      height: 60px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 30px;
+    }
+
+    #subline {
+      position: absolute;
+      left: 96px;
+      top: 870px;
+      font-weight: 400;
+      font-size: 44px;
       letter-spacing: -0.02em;
-      line-height: 1.2;
+      line-height: 1.15;
     }
     #handle {
       position: absolute;
-      left: 0;
-      bottom: 88px;
-      width: 1080px;
-      text-align: center;
+      left: 96px;
+      bottom: 92px;
       font-weight: 400;
-      font-size: 32px;
+      font-size: 36px;
       letter-spacing: -0.01em;
+      color: var(--ink);
     }
-  </style>
+      </style>
   <div
     id="root"
     data-composition-id="greeting"
     data-width="1080"
     data-height="1350"
+    data-layout-allow-overlap
     data-composition-variables='[
-      {"id":"title","type":"string","label":"Title","default":"Merry Christmas."},
-      {"id":"subline","type":"string","label":"Subline","default":"From all of us at GetOn."},
-      {"id":"handle","type":"string","label":"Handle","default":"@getonpay"}
-    ]'
-  >
-    <div id="sky-wrap" data-layout-ignore>
+    {"id":"tape","type":"string","label":"Tape label","default":"Wherever home is."},
+    {"id":"subline","type":"string","label":"Subline","default":"From all of us at GetOn."},
+    {"id":"handle","type":"string","label":"Handle","default":"@getonpay"},
+    {"id":"sky","type":"color","label":"Sky","default":"#9CC3F5"},
+    {"id":"lime","type":"color","label":"Lime tape","default":"#74D566"}
+  ]'
+  >        <div id="sky-wrap" data-layout-ignore>
       <div id="sky"></div>
       <div id="cloud-a" class="cloud"></div>
       <div id="cloud-b" class="cloud"></div>
+      <div id="cloud-d" class="cloud"></div>
       <div id="cloud-c" class="cloud"></div>
     </div>
+    <canvas id="snow" width="1080" height="1350" data-layout-ignore></canvas>
 
-    <div id="ornament" data-layout-ignore>
-      <svg viewBox="0 0 400 1080" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <!-- chrome body: reflects the GetOn sky on top, darker ground below -->
-          <radialGradient id="orn-body" cx="38%" cy="32%" r="72%">
-            <stop offset="0" stop-color="#ffffff" />
-            <stop offset="0.18" stop-color="#e8eef6" />
-            <stop offset="0.5" stop-color="#a9b6c6" />
-            <stop offset="0.82" stop-color="#5e6a79" />
-            <stop offset="1" stop-color="#2a313b" />
-          </radialGradient>
-          <linearGradient id="orn-sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#9cc3f5" stop-opacity="0.75" />
-            <stop offset="0.4" stop-color="#cfe2fa" stop-opacity="0.32" />
-            <stop offset="0.58" stop-color="#ffffff" stop-opacity="0" />
-            <stop offset="1" stop-color="#1c232c" stop-opacity="0.25" />
-          </linearGradient>
-          <radialGradient id="orn-rim" cx="50%" cy="50%" r="50%">
-            <stop offset="0.82" stop-color="#ffffff" stop-opacity="0" />
-            <stop offset="0.97" stop-color="#dfe9f7" stop-opacity="0.55" />
-            <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
-          </radialGradient>
-          <linearGradient id="orn-cap" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#6d7783" />
-            <stop offset="0.3" stop-color="#f4f7fb" />
-            <stop offset="0.55" stop-color="#b9c3cf" />
-            <stop offset="1" stop-color="#4d5662" />
-          </linearGradient>
-          <radialGradient id="orn-shadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0" stop-color="#3b5f8f" stop-opacity="0.28" />
-            <stop offset="1" stop-color="#3b5f8f" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-        <!-- string from above the frame -->
-        <line x1="200" y1="0" x2="200" y2="640" stroke="#111111" stroke-width="2" />
-        <!-- hanging loop -->
-        <ellipse cx="200" cy="636" rx="11" ry="15" fill="none" stroke="#c6cfda" stroke-width="5" />
-        <!-- soft drop shadow on the sky -->
-        <ellipse cx="214" cy="830" rx="190" ry="186" fill="url(#orn-shadow)" />
-        <!-- body -->
-        <circle cx="200" cy="820" r="170" fill="url(#orn-body)" />
-        <circle cx="200" cy="820" r="170" fill="url(#orn-sky)" />
-        <circle cx="200" cy="820" r="170" fill="url(#orn-rim)" />
-        <!-- specular highlights -->
-        <ellipse cx="146" cy="748" rx="44" ry="26" fill="#ffffff" opacity="0.9" transform="rotate(-32 146 748)" />
-        <ellipse cx="266" cy="930" rx="30" ry="10" fill="#ffffff" opacity="0.35" transform="rotate(-38 266 930)" />
-        <!-- cap -->
-        <rect x="170" y="646" width="60" height="16" rx="3" fill="url(#orn-cap)" />
-        <rect x="164" y="660" width="72" height="18" rx="5" fill="url(#orn-cap)" />
-        <path d="M170 664 v12 M184 664 v12 M198 664 v12 M212 664 v12 M226 664 v12" stroke="#59626e" stroke-width="2" opacity="0.5" />
-      </svg>
+    <div id="slot" data-layout-allow-overflow>
+      <div id="g1" class="g"><div class="ln"><span>Feliz</span></div><div class="ln"><span>Navidad.</span></div></div>
+      <div id="g2" class="g"><div class="ln"><span>Joyeux</span></div><div class="ln"><span>Noël.</span></div></div>
+      <div id="g3" class="g"><div class="ln"><span>Frohe</span></div><div class="ln"><span>Weihnachten.</span></div></div>
+      <div id="g4" class="g"><div class="ln"><span>Buon</span></div><div class="ln"><span>Natale.</span></div></div>
+      <div id="g5" class="g"><div class="ln"><span>Selamat</span></div><div class="ln"><span>Natal.</span></div></div>
+      <div id="g6" class="g"><div class="ln"><span>Merry</span></div><div class="ln"><span>Christmas.</span></div></div>
     </div>
 
-    <img id="logo" src="assets/geton-logo.png" alt="GET ON." />
-
-    <div id="title-mask" data-layout-allow-overflow>
-      <span id="title" data-var-text="title">Merry Christmas.</span>
+    <div id="chips" data-layout-allow-overlap>
+      <div id="c1" class="chip"><i>$</i>MXN</div>
+      <div id="c2" class="chip"><i>€</i>EUR</div>
+      <div id="c3" class="chip"><i>Fr</i>CHF</div>
+      <div id="c4" class="chip"><i>€</i>EUR</div>
+      <div id="c5" class="chip"><i>Rp</i>IDR</div>
     </div>
+
+    <div id="tape" data-var-text="tape">Wherever home is.</div>
     <div id="subline" data-var-text="subline">From all of us at GetOn.</div>
     <div id="handle" data-var-text="handle">@getonpay</div>
-  </div>
+
+    <img id="logo" src="assets/geton-logo.png" alt="GET ON." />
+      </div>
   <script>
-    const tl = gsap.timeline({ paused: true });
-    const T = 6;
+      const tl = gsap.timeline({ paused: true });
+    const T = 8;
 
-    // Sky: slow push and drift, the whole film
-    tl.fromTo("#sky-wrap", { scale: 1 }, { scale: 1.05, duration: T, ease: "none" }, 0);
-    tl.fromTo("#cloud-a", { x: 0 }, { x: 60, duration: T, ease: "none" }, 0);
-    tl.fromTo("#cloud-b", { x: 0 }, { x: -50, duration: T, ease: "none" }, 0);
-    tl.fromTo("#cloud-c", { x: 0 }, { x: 35, duration: T, ease: "none" }, 0);
+    // ---- Snow: seeded, every flake a pure function of timeline time ----
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    let seed = 1225;
+    const rand = () => {
+      seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const flakes = Array.from({ length: 80 }, () => {
+      const depth = rand();
+      return {
+        x: rand() * 1080,
+        y: rand() * 1400,
+        r: 2.5 + depth * 6,
+        v: 70 + depth * 140,
+        a: 0.55 + depth * 0.4,
+        amp: 6 + rand() * 18,
+        f: 0.6 + rand() * 0.9,
+        p: rand() * Math.PI * 2,
+      };
+    });
+    const drawSnow = (t) => {
+      ctx.clearRect(0, 0, 1080, 1350);
+      ctx.shadowColor = "rgba(85, 144, 217, 0.45)";
+      ctx.shadowBlur = 6;
+      for (const s of flakes) {
+        const y = ((s.y + s.v * t) % 1400) - 25;
+        const x = s.x + Math.sin(t * s.f * 2 + s.p) * s.amp;
+        ctx.globalAlpha = s.a;
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(x, y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    };
+    const clock = { t: 0 };
+    tl.fromTo(clock, { t: 0 }, { t: T, duration: T, ease: "none", onUpdate: () => drawSnow(clock.t) }, 0);
 
-    // 0.15s: the ornament drops in on its string and bounces once
-    tl.fromTo("#ornament", { y: -720 }, { y: 0, duration: 0.9, ease: "back.out(1.3)" }, 0.15);
-    // then swings to rest, damped
-    tl.fromTo("#ornament", { rotation: 7 }, { rotation: -4.5, duration: 0.7, ease: "sine.inOut" }, 0.55);
-    tl.to("#ornament", { rotation: 2.6, duration: 0.75, ease: "sine.inOut" }, 1.25);
-    tl.to("#ornament", { rotation: -1.4, duration: 0.8, ease: "sine.inOut" }, 2.0);
-    tl.to("#ornament", { rotation: 0.8, duration: 0.85, ease: "sine.inOut" }, 2.8);
-    tl.to("#ornament", { rotation: -0.4, duration: 0.9, ease: "sine.inOut" }, 3.65);
-    tl.to("#ornament", { rotation: 0.2, duration: 0.95, ease: "sine.inOut" }, 4.55);
+    // ---- Sky: slow drift and push, the whole film ----
+    tl.fromTo("#sky-wrap", { scale: 1.0 }, { scale: 1.06, duration: T, ease: "none" }, 0);
+    tl.fromTo("#cloud-a", { x: 0 }, { x: 70, duration: T, ease: "none" }, 0);
+    tl.fromTo("#cloud-b", { x: 0 }, { x: -60, duration: T, ease: "none" }, 0);
+    tl.fromTo("#cloud-c", { x: 0 }, { x: 40, duration: T, ease: "none" }, 0);
+    tl.fromTo("#cloud-d", { x: 0 }, { x: -50, duration: T, ease: "none" }, 0);
 
-    // 0.3s: sticker slaps on, top left
+    // ---- Beat 1 (0.1s): the sticker slaps onto the sky, centre frame ----
+    // Final box centre is (199,160); frame centre is (540,600).
     tl.fromTo("#logo",
-      { scale: 1.35, rotation: -6, opacity: 0 },
-      { scale: 1, rotation: 0, opacity: 1, duration: 0.32, ease: "back.out(2.2)" }, 0.3);
+      { x: 341, y: 440, scale: 3.7, rotation: -10, opacity: 0 },
+      { x: 341, y: 440, scale: 2.8, rotation: -4, opacity: 1, duration: 0.32, ease: "back.out(2.2)" }, 0.1);
+    // Beat 2 (0.95s): it peels up to its corner, handing the eye to the greeting
+    tl.to("#logo", { x: 0, y: 0, scale: 1, rotation: 0, duration: 0.45, ease: "power3.inOut" }, 0.95);
 
-    // 1.0s: title rises out of its mask
-    tl.fromTo("#title", { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: "expo.out" }, 1.0);
-    // 1.45s: supporting line and handle
-    tl.fromTo("#subline", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.45);
-    tl.fromTo("#handle", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.7);
+    // ---- Beat 3 (1.1s to 3.85s): one greeting, five languages, speeding up ----
+    const greet = ["#g1", "#g2", "#g3", "#g4", "#g5", "#g6"];
+    const chips = ["#c1", "#c2", "#c3", "#c4", "#c5"];
+    const ins = [1.1, 1.72, 2.3, 2.84, 3.34, 3.85];
+    greet.forEach((g) => tl.set(`${g} span`, { yPercent: 110 }, 0));
+    chips.forEach((c) => tl.set(c, { yPercent: 0, opacity: 0 }, 0));
+    greet.forEach((g, i) => {
+      const at = ins[i];
+      const last = i === greet.length - 1;
+      tl.fromTo(`${g} span`, { yPercent: 110 },
+        { yPercent: 0, duration: last ? 0.5 : 0.3, ease: last ? "expo.out" : "power3.out", stagger: 0.05 }, at);
+      if (!last) {
+        tl.to(`${g} span`, { yPercent: -110, duration: 0.24, ease: "power3.in", stagger: 0.04 }, ins[i + 1] - 0.2);
+        const c = chips[i];
+        tl.fromTo(c, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, at);
+        tl.to(c, { opacity: 0, y: -18, duration: 0.12, ease: "power2.in" }, ins[i + 1] - 0.04);
+      }
+    });
+
+    // ---- Beat 4 (4.3s): the tape slaps on, the line resolves ----
+    tl.fromTo("#tape",
+      { opacity: 0, scale: 1.3, rotation: -7 },
+      { opacity: 1, scale: 1, rotation: -2, duration: 0.34, ease: "back.out(2.4)" }, 4.3);
+    tl.fromTo("#subline", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.75);
+    tl.fromTo("#handle", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.0);
+    // Sticker acknowledges the landing with one small bump
+    tl.to("#logo", { scale: 1.08, duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1 }, 4.32);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["greeting"] = tl;
