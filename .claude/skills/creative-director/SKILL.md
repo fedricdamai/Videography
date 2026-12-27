@@ -1,6 +1,6 @@
 ---
 name: creative-director
-description: Come up with, structure and critique launch films, product videos, teasers and social ads before and after they are built. Use whenever someone asks for a video idea, concept, script, storyboard, hook, ad or launch film, wants a video "better", "more creative" or "less generic", or before /hyperframes or /stageshow builds something new. Holds three launch formats (founder-led launch, brand film, motion manifesto), the founder launch script template and comment-to-get distribution engine learned from Shown Media and BLVD, the eight concept devices and measured flow rules from the Cero, Predictstreet, Motoswap and Plasma films, and a scoring rubric.
+description: Come up with, structure and critique launch films, product videos, teasers and social ads before and after they are built. Use whenever someone asks for a video idea, concept, script, storyboard, hook, ad or launch film, wants a video "better", "more creative" or "less generic", or before /hyperframes or /stageshow builds something new. Holds three launch formats (founder-led launch, brand film, motion manifesto), the founder launch script template and comment-to-get distribution engine learned from Shown Media and BLVD, the nine concept devices and measured flow rules from the Cero, Predictstreet, Motoswap and Plasma films, the visual brief and staged work order for 3D and code-drawn films, and a scoring rubric.
 ---
 
 # Creative director
@@ -9,7 +9,7 @@ Work in this order: **decide, truth, idea, flow, threads, shots, build, measure,
 
 **Never combine styles.** Every reference film is one spine, one world and a handful of moves native to that world. Stacking techniques from several films is the fastest way to a bad video. The decisions below exist to stop that.
 
-Evidence and examples for everything here: `docs/launch-video-formula.md` (founder-led launches and how they go viral), `docs/creative-thinking.md` (why brand films work), `docs/visual-grammar.md` (shot by shot, how it moves) and `docs/creative-playbook.md` (production). Read the ones your format needs before the first concept in a session.
+Evidence and examples for everything here: `docs/launch-video-formula.md` (founder-led launches and how they go viral), `docs/creative-thinking.md` (why brand films work), `docs/visual-grammar.md` (shot by shot, how it moves), `docs/creative-playbook.md` (production) and `docs/code-3d-playbook.md` (3D and films drawn in code). Read the ones your format needs before the first concept in a session.
 
 ## 0. Decide: goal → spine, audience → world, beats → moves
 
@@ -69,6 +69,7 @@ Write three concepts, each from a **different** device. Each concept is one sent
 | Subtract | Remove sound, color or motion right before the reveal | Plasma "Now open." on black | Launches, announcements | Used more than once |
 | Receipts | Numbers are the plot; growth is the climax | Plasma Year One, the 100M volume chart | Milestones, anniversaries | Numbers are small or vague |
 | The product is the story | One continuous move through the real UI, numbers ticking | Plasma Android | Features with a clear loop | Cluttered UI or a slow payoff |
+| Show the seam | Half the frame finished render, half wireframe or code, one line: "This bird is code" | The 16-repos reel (`docs/code-3d-playbook.md`) | The craft is the selling point: AI, dev tools, 3D | The finished half can't survive the comparison |
 
 For each concept give: the one sentence, the hook (first 2 seconds, what we **see**), the last line, and the device. Then recommend one and say why the other two lose. Kill a concept if a competitor's logo could replace ours and it would still make sense.
 
@@ -84,7 +85,8 @@ Choose the **energy shape** and say it out loud:
 Measured rules from the reference films. Treat them as defaults, and break one only on purpose:
 
 - Hook is a human moment in 0 to 2s. The product appears by 3s.
-- Median shot 1.1 to 1.5s, or 2 to 4 beats of the chosen track.
+- Median shot 1.1 to 1.5s, or 2 to 4 beats of the chosen track. Exception: a morph film, where one object keeps turning into the next, can hold 3s or more between hard cuts because the morphs are the cuts (Muse spec film: 8 hard cuts in 34s). Judge it by its transitions.
+- A list reel repeats one card frame (label, counter, title, one plain line) and swaps only the picture, cut on the beat (16-repos reel: median 0.88s, locked at 136 BPM).
 - **The last third cuts slower than the busiest third** (all 7 measured films).
 - **At most one silence**, right before the most important line (3 of 7 films).
 - Quiet school: cut on the beat grid, about a quarter beat early (Plasma lands at 0.77 of the beat). Loud school: cut on action in the picture.
@@ -126,6 +128,7 @@ Useful moves (examples in the playbook):
 
 - Choose the music first and note its BPM. Plan durations in beats.
 - Moving text (type-on, slammed words, chips, stats, end-line assembly): `/kinetic-type`. Make the end line the payoff: plant each half earlier, assemble it at the end.
+- 3D, a film with no camera, or any scene drawn in code: fill `templates/visual-brief.md`, then stills, a grey version and a fresh critic before the long render (`docs/code-3d-playbook.md`). No human faces up close in generated 3D.
 - Kinetic type, stats, charts and assembly: `/hyperframes`. Product UI, phones, dashboards: `/stageshow`. Check `/hyperframes-registry` before hand-building an effect.
 - One accent color (loud) or none (quiet). One display font.
 - **Real phone or overlay?** Film a real phone where the hand is the story (choosing, tapping, flipping a toggle). Use a UI overlay where the information is the story (rankings, records, totals), because overlays stay readable and editable. Usually that means one or two real-phone shots per film. Shoot them on a green screen with tracking crosses; for animatics, `tools/screen_replace.py` puts a rendered UI onto green-screen stock with fingers kept on top (worked example: `examples/nika-animatics/flow-b-v2`).
@@ -171,6 +174,13 @@ Coherence checks, for every film:
 19. Every move serves a beat or the hero object. Nothing is decoration.
 20. Sync never switches mid-film.
 21. The blueprint's cut list exists, and nothing on it crept back in.
+22. Every word on screen is spelled right. Read each text frame once, slowly.
+
+For 3D or code-drawn shots, also check:
+
+23. Nothing floats: every foot, wheel and prop touches the ground, with a contact shadow.
+24. The lead object, its colors and its props match across every cut.
+25. No human face up close, and no spot looks plastic at 200%.
 
 Fix the failures, re-render, measure again. Two passes, then ship.
 

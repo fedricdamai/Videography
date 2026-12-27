@@ -53,3 +53,7 @@ Direct visits to these sites and to x.com are blocked from this session, so each
 - **dotforge.vercel.app.** A free Vercel subdomain. It can vanish or change hands. Save the exported plates, not the link.
 - **AI images in a client film.** Check each site's license before a paid render. Never use one to fake a real person's likeness (see CLAUDE.md).
 - **Preset motion.** A preset from premotio or Shotreel is a sketch, not a shot. One film keeps one style, per `/creative-director`.
+
+## See also
+
+- `docs/code-3d-playbook.md`: 16 GitHub repos for 3D, physics, VFX and tracking, from a 26 December 2026 X post, each checked the same way. Links only.
