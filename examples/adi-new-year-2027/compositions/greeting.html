@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 100% !important;
+      height: 100% !important;
+      overflow: hidden;
+      container-type: size;
+      pointer-events: none;
+    }
+    /* Staff XXX Condensed Bold and Staff in the client kit; Oswald and Inter stand in until
+       the kit files are copied into assets/fonts/. */
+    #g-head {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 54.6cqh;
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 11cqh;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: #fffdfa;
+      white-space: nowrap;
+    }
+    #g-head span {
+      display: inline-block;
+      margin: 0 0.09em;
+    }
+    #g-year {
+      color: #ff710a;
+    }
+    #g-sub {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 70.6cqh;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      font-size: 4.4cqh;
+      letter-spacing: 0.01em;
+      color: #fffdfa;
+    }
+  </style>
+
+  <div id="root" data-composition-id="greeting" data-width="1920" data-height="1080"
+    data-composition-variables='[{"id":"word1","type":"string","label":"Headline word 1","default":"HAPPY"},{"id":"word2","type":"string","label":"Headline words 2","default":"NEW YEAR"},{"id":"year","type":"string","label":"Year (orange)","default":"2027"},{"id":"subline","type":"string","label":"Subline","default":"From all of us at ADI."}]'>
+    <div id="g-head"><span id="g-w1" data-var-text="word1">HAPPY</span><span id="g-w2" data-var-text="word2">NEW YEAR</span><span id="g-year" data-var-text="year">2027</span></div>
+    <div id="g-sub" data-var-text="subline">From all of us at ADI.</div>
+  </div>
+
+  <script>
+    (function () {
+      const T = (window.ADI_CFG && window.ADI_CFG.t) || { head: 5.9, sub: 6.5 };
+      const tl = gsap.timeline({ paused: true });
+      ["#g-w1", "#g-w2", "#g-year"].forEach((w, k) =>
+        tl.fromTo(w, { opacity: 0, y: 18, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power4.out" }, T.head + k * 0.1));
+      tl.fromTo("#g-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, T.sub);
+      tl.set({}, {}, 9.99);
+      window.__timelines["greeting"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,7 @@
+# Renders, review stills and any client kit fonts stay out of git.
+renders/
+snapshots/
+assets/fonts/
+.src/
+preview/
+.hyperframes/
