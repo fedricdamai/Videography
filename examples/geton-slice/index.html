@@ -1,0 +1,608 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+  {"id":"color-table","type":"color","label":"Table","default":"#F4F8FD"},
+  {"id":"color-table-edge","type":"color","label":"Table edge","default":"#D6E5F7"},
+  {"id":"color-tile","type":"color","label":"Tile","default":"#5590D9"},
+  {"id":"color-ink","type":"color","label":"Knife handle","default":"#111111"}
+]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./lib/three/three.module.min.js",
+          "three/addons/": "./lib/three/addons/"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --color-table: #f4f8fd;
+        --color-table-edge: #d6e5f7;
+        --color-tile: #5590d9;
+        --color-ink: #111111;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-table);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1080px;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1080px;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="23"
+      data-width="1080"
+      data-height="1080"
+    >
+      <canvas id="stage" width="1080" height="1080"></canvas>
+
+      <!-- One knife sound per chop. Two takes alternate so no two neighbours repeat. -->
+      <audio id="cut-01" class="clip" src="assets/sfx/knife-chop.mp3" data-start="0.967" data-duration="0.83" data-track-index="2" data-volume="0.75"></audio>
+      <audio id="cut-02" class="clip" src="assets/sfx/blade-slice.mp3" data-start="2.459" data-duration="0.42" data-track-index="3" data-volume="0.9"></audio>
+      <audio id="cut-03" class="clip" src="assets/sfx/knife-chop.mp3" data-start="3.567" data-duration="0.83" data-track-index="2" data-volume="0.7"></audio>
+      <audio id="cut-04" class="clip" src="assets/sfx/blade-slice.mp3" data-start="4.859" data-duration="0.42" data-track-index="3" data-volume="0.85"></audio>
+      <audio id="cut-05" class="clip" src="assets/sfx/knife-chop.mp3" data-start="5.667" data-duration="0.83" data-track-index="2" data-volume="0.75"></audio>
+      <audio id="cut-06" class="clip" src="assets/sfx/blade-slice.mp3" data-start="6.859" data-duration="0.42" data-track-index="3" data-volume="0.9"></audio>
+      <audio id="cut-07" class="clip" src="assets/sfx/knife-chop.mp3" data-start="7.667" data-duration="0.83" data-track-index="2" data-volume="0.7"></audio>
+      <audio id="cut-08" class="clip" src="assets/sfx/blade-slice.mp3" data-start="9.559" data-duration="0.42" data-track-index="3" data-volume="0.85"></audio>
+      <audio id="cut-09" class="clip" src="assets/sfx/knife-chop.mp3" data-start="11.067" data-duration="0.83" data-track-index="2" data-volume="0.75"></audio>
+      <audio id="cut-10" class="clip" src="assets/sfx/blade-slice.mp3" data-start="12.859" data-duration="0.42" data-track-index="3" data-volume="0.9"></audio>
+      <audio id="cut-11" class="clip" src="assets/sfx/knife-chop.mp3" data-start="14.267" data-duration="0.83" data-track-index="2" data-volume="0.7"></audio>
+      <audio id="cut-12" class="clip" src="assets/sfx/blade-slice.mp3" data-start="16.059" data-duration="0.42" data-track-index="3" data-volume="0.85"></audio>
+      <audio id="heal-swish" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="17.740" data-duration="0.57" data-track-index="4" data-volume="0.6"></audio>
+    </div>
+
+    <script>
+      // The 3D scene below draws itself from timeline time; this timeline only gives the root its length.
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({ v: 0 }, { v: 1, duration: 23, ease: "none" }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+      import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+      // ---------- Film constants ----------
+      const DURATION = 23;
+      const S = 6; // tile width and depth
+      const T = 0.5; // tile thickness
+      const CUTS = [1.3, 2.6, 3.9, 5.0, 6.0, 7.0, 8.0, 9.7, 11.4, 13.0, 14.6, 16.2];
+      const HEAL_START = 17.5;
+      const HEAL_END = 18.8;
+      const STICKER_W = 4.75;
+
+      const css = getComputedStyle(document.documentElement);
+      const cssColor = (name) => css.getPropertyValue(name).trim();
+      const TABLE = cssColor("--color-table") || "#F4F8FD";
+      const TABLE_EDGE = cssColor("--color-table-edge") || "#D6E5F7";
+      const TILE = cssColor("--color-tile") || "#5590D9";
+      const INK = cssColor("--color-ink") || "#111111";
+
+      // ---------- Helpers ----------
+      const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const smooth = (k) => {
+        k = clamp(k, 0, 1);
+        return k * k * (3 - 2 * k);
+      };
+      const easeIn = (k) => clamp(k, 0, 1) ** 3;
+      const easeOut = (k) => 1 - (1 - clamp(k, 0, 1)) ** 3;
+      const easeInOut = (k) => {
+        k = clamp(k, 0, 1);
+        return k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
+      };
+      // Jelly settle: overshoots once, then rests. 0 at dt=0, 1 at rest.
+      const jelly = (dt) => (dt <= 0 ? 0 : 1 - Math.exp(-6.5 * dt) * Math.cos(9 * dt));
+      const hash = (n) => {
+        let x = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b);
+        x ^= x >>> 13;
+        x = Math.imul(x, 0xc2b2ae35);
+        x ^= x >>> 16;
+        return (x >>> 0) / 4294967296;
+      };
+
+      // ---------- Renderer ----------
+      const canvas = document.getElementById("stage");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(1080, 1080, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.NoToneMapping;
+      renderer.toneMappingExposure = 1.0;
+      renderer.localClippingEnabled = true;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(TABLE);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environmentIntensity = 0.3;
+
+      const camera = new THREE.PerspectiveCamera(22, 1, 0.1, 100);
+      const CAM_POS = new THREE.Vector3(0, 21.5, 6.6);
+      const CAM_LOOK = new THREE.Vector3(0, 0, 0.45);
+
+      const key = new THREE.DirectionalLight(0xffffff, 1.2);
+      key.position.set(-3, 12, 6);
+      scene.add(key);
+      const fill = new THREE.HemisphereLight(0xffffff, 0xcfe0f5, 0.35);
+      scene.add(fill);
+
+      // ---------- Canvas textures ----------
+      function canvasTexture(size, draw, colorSpace = THREE.SRGBColorSpace) {
+        const c = document.createElement("canvas");
+        c.width = c.height = size;
+        draw(c.getContext("2d"), size);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = colorSpace;
+        tex.anisotropy = 8;
+        return tex;
+      }
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      // Table: Cloud white, drifting to a sky tint at the edges.
+      const tableTex = canvasTexture(1024, (ctx, n) => {
+        const g = ctx.createRadialGradient(n / 2, n * 0.46, n * 0.08, n / 2, n / 2, n * 0.62);
+        g.addColorStop(0, TABLE);
+        g.addColorStop(1, TABLE_EDGE);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, n, n);
+      });
+      const table = new THREE.Mesh(
+        new THREE.PlaneGeometry(30, 30),
+        new THREE.MeshBasicMaterial({ map: tableTex, toneMapped: false })
+      );
+      table.rotation.x = -Math.PI / 2;
+      scene.add(table);
+
+      // Sky-deep glow and contact shadow under the tile.
+      function softRectTexture(color, alpha, blur, inset) {
+        return canvasTexture(512, (ctx, n) => {
+          ctx.filter = `blur(${blur}px)`;
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = color;
+          roundRect(ctx, inset, inset, n - inset * 2, n - inset * 2, 60);
+          ctx.fill();
+        });
+      }
+      const glow = new THREE.Mesh(
+        new THREE.PlaneGeometry(S * 1.75, S * 1.75),
+        new THREE.MeshBasicMaterial({ map: softRectTexture(TILE, 0.55, 38, 110), transparent: true, depthWrite: false, toneMapped: false })
+      );
+      glow.rotation.x = -Math.PI / 2;
+      glow.position.set(0.12, 0.004, 0.22);
+      scene.add(glow);
+      const shadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(S * 1.3, S * 1.3),
+        new THREE.MeshBasicMaterial({ map: softRectTexture("#1d3c66", 0.42, 16, 62), transparent: true, depthWrite: false, toneMapped: false })
+      );
+      shadow.rotation.x = -Math.PI / 2;
+      shadow.position.set(0.18, 0.008, 0.26);
+      scene.add(shadow);
+
+      // ---------- Load the real GetOn wordmark ----------
+      const logoImg = new Image();
+      const logoReady = new Promise((res, rej) => {
+        logoImg.onload = res;
+        logoImg.onerror = rej;
+      });
+      logoImg.src = "assets/img/geton-wordmark.png";
+
+      // ---------- Grid states: 1x1 -> 64x64, alternating vertical and horizontal chops ----------
+      const STATES = [[1, 1]];
+      for (let k = 0; k < CUTS.length; k++) {
+        const [c, r] = STATES[STATES.length - 1];
+        STATES.push(k % 2 === 0 ? [c * 2, r] : [c, r * 2]);
+      }
+      const gapFor = (pitch, count) => (count === 1 ? 0 : clamp(pitch * 0.075, 0.012, 0.16));
+
+      const cellMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        roughness: 0.28,
+        metalness: 0,
+        clearcoat: 0.75,
+        clearcoatRoughness: 0.04,
+      });
+      const gridClip = new THREE.Plane(new THREE.Vector3(1, 0, 0), 100);
+      cellMat.clippingPlanes = [gridClip];
+
+      const grids = [];
+      let tileFace; // RGBA pixels of the tile face with the sticker on it
+
+      function buildTileFace() {
+        const n = 1024;
+        const c = document.createElement("canvas");
+        c.width = c.height = n;
+        const ctx = c.getContext("2d", { willReadFrequently: true });
+        ctx.fillStyle = TILE;
+        ctx.fillRect(0, 0, n, n);
+        const w = (STICKER_W / S) * n;
+        const h = w * (logoImg.height / logoImg.width);
+        ctx.drawImage(logoImg, (n - w) / 2, (n - h) / 2, w, h);
+        const data = ctx.getImageData(0, 0, n, n).data;
+        // Summed-area table per channel for fast cell averages.
+        const sat = new Float64Array((n + 1) * (n + 1) * 3);
+        for (let y = 0; y < n; y++) {
+          let rr = 0, gg = 0, bb = 0;
+          for (let x = 0; x < n; x++) {
+            const i = (y * n + x) * 4;
+            rr += data[i];
+            gg += data[i + 1];
+            bb += data[i + 2];
+            const o = ((y + 1) * (n + 1) + (x + 1)) * 3;
+            const u = (y * (n + 1) + (x + 1)) * 3;
+            sat[o] = sat[u] + rr;
+            sat[o + 1] = sat[u + 1] + gg;
+            sat[o + 2] = sat[u + 2] + bb;
+          }
+        }
+        return { n, sat, canvas: c };
+      }
+      function faceAverage(x0, z0, x1, z1) {
+        // x, z in tile units (-S/2..S/2) -> pixel box
+        const { n, sat } = tileFace;
+        const px = (v) => clamp(Math.round(((v + S / 2) / S) * n), 0, n);
+        const a = px(x0), b = px(x1), c = px(z0), d = px(z1);
+        const area = Math.max(1, (b - a) * (d - c));
+        const at = (x, y, k) => sat[(y * (n + 1) + x) * 3 + k];
+        const out = [0, 0, 0];
+        for (let k = 0; k < 3; k++) out[k] = (at(b, d, k) - at(a, d, k) - at(b, c, k) + at(a, c, k)) / area / 255;
+        return out;
+      }
+
+      const REVEAL = [0, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 1, 1, 1, 1, 1, 1];
+      function buildGrids() {
+        const col = new THREE.Color();
+        const tc = new THREE.Color(TILE);
+        const tileRGB = [tc.r, tc.g, tc.b].map((v) => (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055)); // sRGB 0..1
+        STATES.forEach(([C, R], s) => {
+          const pX = S / C, pZ = S / R;
+          const gX = gapFor(pX, C), gZ = gapFor(pZ, R);
+          const w = pX - gX, h = pZ - gZ;
+          const radius = Math.min(0.3, 0.2 * Math.min(w, h), T * 0.45);
+          const segs = s <= 6 ? 4 : s <= 9 ? 2 : 1;
+          const geo = new RoundedBoxGeometry(w, T, h, segs, radius);
+          const count = C * R;
+          const mesh = new THREE.InstancedMesh(geo, cellMat, count);
+          mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+          mesh.visible = false;
+          const cells = { cx: new Float32Array(count), cz: new Float32Array(count), sx: new Float32Array(count), sz: new Float32Array(count), sw: new Float32Array(count), sh: new Float32Array(count), col: new Float32Array(count * 3), pcol: new Float32Array(count * 3), delay: new Float32Array(count) };
+          const prev = s > 0 ? grids[s - 1] : null;
+          const vertical = s > 0 && (s - 1) % 2 === 0;
+          for (let j = 0; j < R; j++) {
+            for (let i = 0; i < C; i++) {
+              const idx = j * C + i;
+              const cx = -S / 2 + pX * (i + 0.5);
+              const cz = -S / 2 + pZ * (j + 0.5);
+              cells.cx[idx] = cx;
+              cells.cz[idx] = cz;
+              const avg = faceAverage(cx - pX / 2, cz - pZ / 2, cx + pX / 2, cz + pZ / 2);
+              // Early cuts stay mostly tile blue; the wordmark's colour takes over level by level.
+              const reveal = REVEAL[s];
+              col.setRGB(lerp(tileRGB[0], avg[0], reveal), lerp(tileRGB[1], avg[1], reveal), lerp(tileRGB[2], avg[2], reveal), THREE.SRGBColorSpace);
+              cells.col.set([col.r, col.g, col.b], idx * 3);
+              if (prev) {
+                const pi = vertical ? Math.floor(i / 2) : i;
+                const pj = vertical ? j : Math.floor(j / 2);
+                const pIdx = pj * prev.C + pi;
+                const pcx = prev.cells.cx[pIdx], pcz = prev.cells.cz[pIdx];
+                // At the moment of the cut the two halves still fill the parent's footprint.
+                if (vertical) {
+                  const half = prev.w / 2;
+                  cells.sx[idx] = pcx + (i % 2 === 0 ? -half / 2 : half / 2);
+                  cells.sz[idx] = pcz;
+                  cells.sw[idx] = half;
+                  cells.sh[idx] = prev.h;
+                } else {
+                  const half = prev.h / 2;
+                  cells.sx[idx] = pcx;
+                  cells.sz[idx] = pcz + (j % 2 === 0 ? -half / 2 : half / 2);
+                  cells.sw[idx] = prev.w;
+                  cells.sh[idx] = half;
+                }
+                cells.pcol.set(prev.cells.col.subarray(pIdx * 3, pIdx * 3 + 3), idx * 3);
+              } else {
+                cells.sx[idx] = cx;
+                cells.sz[idx] = cz;
+                cells.sw[idx] = w;
+                cells.sh[idx] = h;
+                cells.pcol.set(cells.col.subarray(idx * 3, idx * 3 + 3), idx * 3);
+              }
+              cells.delay[idx] = hash(s * 100003 + idx) * 0.16;
+            }
+          }
+          mesh.setColorAt(0, col); // allocate instanceColor
+          scene.add(mesh);
+          grids.push({ C, R, w, h, mesh, cells });
+        });
+      }
+
+      // ---------- The healed tile: smooth jelly with the sticker on top ----------
+      const smoothGroup = new THREE.Group();
+      const healClip = new THREE.Plane(new THREE.Vector3(-1, 0, 0), -100);
+      function buildSmoothTile() {
+        const tileMat = new THREE.MeshPhysicalMaterial({ color: TILE, roughness: 0.28, clearcoat: 0.75, clearcoatRoughness: 0.04, clippingPlanes: [healClip] });
+        const tile = new THREE.Mesh(new RoundedBoxGeometry(S, T, S, 6, 0.3), tileMat);
+        tile.position.y = T / 2;
+        smoothGroup.add(tile);
+
+        const logoTex = new THREE.Texture(logoImg);
+        logoTex.colorSpace = THREE.SRGBColorSpace;
+        logoTex.anisotropy = 8;
+        logoTex.needsUpdate = true;
+        const sh = STICKER_W * (logoImg.height / logoImg.width);
+        const sticker = new THREE.Mesh(
+          new THREE.PlaneGeometry(STICKER_W, sh),
+          new THREE.MeshPhysicalMaterial({ map: logoTex, transparent: true, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.15, clippingPlanes: [healClip] })
+        );
+        sticker.rotation.x = -Math.PI / 2;
+        sticker.position.y = T + 0.003;
+        smoothGroup.add(sticker);
+
+        // Painted gloss strokes along the tile edges, like a toy catalogue render.
+        const glossMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, toneMapped: false, clippingPlanes: [healClip] });
+        const strokes = [
+          [0.35, -S / 2 + 0.12, 2.1, 0.045], // top edge
+          [1.75, S / 2 - 0.14, 1.6, 0.045], // bottom edge, right
+        ];
+        strokes.forEach(([x, z, len, th]) => {
+          const m = new THREE.Mesh(new THREE.PlaneGeometry(len, th), glossMat);
+          m.rotation.x = -Math.PI / 2;
+          m.position.set(x, T + 0.006, z);
+          smoothGroup.add(m);
+        });
+        const side = new THREE.Mesh(new THREE.PlaneGeometry(0.045, 1.0), glossMat);
+        side.rotation.x = -Math.PI / 2;
+        side.position.set(-S / 2 + 0.12, T + 0.006, -1.35);
+        smoothGroup.add(side);
+        smoothGroup.visible = false;
+        scene.add(smoothGroup);
+      }
+
+      // ---------- Knife ----------
+      const knife = new THREE.Group(); // position + yaw
+      const knifeTilt = new THREE.Group(); // shows the blade's face to the camera
+      knife.add(knifeTilt);
+      scene.add(knife);
+      function buildKnife() {
+        const L = 8.6, Hb = 0.72;
+        const shape = new THREE.Shape();
+        shape.moveTo(0, 0);
+        shape.lineTo(-L + 1.4, 0);
+        shape.quadraticCurveTo(-L + 0.3, 0.05, -L, Hb * 0.62);
+        shape.quadraticCurveTo(-L + 1.6, Hb, -L + 2.6, Hb);
+        shape.lineTo(0, Hb);
+        shape.lineTo(0, 0);
+        const bladeGeo = new THREE.ExtrudeGeometry(shape, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2, curveSegments: 16 });
+        bladeGeo.translate(0, 0, -0.015);
+        const steel = new THREE.MeshPhysicalMaterial({ color: 0xf2f5f8, metalness: 0.55, roughness: 0.3, clearcoat: 0.6 });
+        knifeTilt.add(new THREE.Mesh(bladeGeo, steel));
+        const bolster = new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.62, 0.16, 2, 0.05), steel);
+        bolster.position.set(0.1, 0.4, 0);
+        knifeTilt.add(bolster);
+        const handleMat = new THREE.MeshPhysicalMaterial({ color: INK, roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.2 });
+        const handle = new THREE.Mesh(new RoundedBoxGeometry(2.9, 0.5, 0.34, 4, 0.15), handleMat);
+        handle.position.set(1.65, 0.4, 0);
+        knifeTilt.add(handle);
+        const ringMat = new THREE.MeshPhysicalMaterial({ color: TILE, roughness: 0.3, clearcoat: 0.8 });
+        [2.35, 2.62].forEach((x) => {
+          const ring = new THREE.Mesh(new RoundedBoxGeometry(0.12, 0.53, 0.37, 2, 0.05), ringMat);
+          ring.position.set(x, 0.4, 0);
+          knifeTilt.add(ring);
+        });
+        knifeTilt.rotation.x = -0.95; // lean the blade so its face catches the light
+      }
+
+      // Knife pose for one chop. dt is time relative to the chop.
+      // vertical: blade runs top-to-bottom of frame (handle toward the viewer) and splits columns.
+      function chopPose(dt, vertical, line, side) {
+        const off = 7.5 * side; // where it comes from and leaves to, across the cut
+        let across, lift, yawJitter;
+        if (dt < -0.14) {
+          const k = easeOut((dt + 0.5) / 0.36);
+          across = lerp(off, 0, k);
+          lift = lerp(4.5, 1.1, k);
+          yawJitter = lerp(0.35 * side, 0, k);
+        } else if (dt < 0) {
+          const k = easeIn((dt + 0.14) / 0.14);
+          across = 0;
+          lift = lerp(1.1, 0.02, k);
+          yawJitter = 0;
+        } else if (dt < 0.12) {
+          across = 0;
+          lift = 0.02;
+          yawJitter = 0;
+        } else {
+          const k = easeInOut((dt - 0.12) / 0.5);
+          across = lerp(0, -off * 0.9, k);
+          lift = lerp(0.02, 4.8, k);
+          yawJitter = lerp(0, -0.5 * side, k);
+        }
+        if (vertical) {
+          knife.position.set(line + across, lift, 4.15);
+          knife.rotation.set(0, -Math.PI / 2 + yawJitter, 0);
+          knifeTilt.rotation.x = 0.95;
+        } else {
+          knife.position.set(4.15, lift, line + across);
+          knife.rotation.set(0, yawJitter, 0);
+          knifeTilt.rotation.x = -0.95;
+        }
+      }
+
+      // Which split line the knife lands on for each chop: a new seam near the middle.
+      const chopLines = CUTS.map((_, k) => {
+        const [C, R] = STATES[k + 1];
+        const vertical = k % 2 === 0;
+        const n = vertical ? C : R;
+        if (n === 2) return 0;
+        const seams = n / 2; // seams that this chop creates
+        const pick = Math.floor(seams / 2 + (hash(k * 7919 + 3) - 0.5) * seams * 0.5);
+        const pitch = S / n;
+        return -S / 2 + pitch * (pick * 2 + 1);
+      });
+
+      function placeKnife(t) {
+        // Heal sweep: blade flat across the tile, dragged left to right.
+        if (t >= HEAL_START - 0.45 && t <= HEAL_END + 0.6) {
+          let x, lift, yaw = -Math.PI / 2;
+          if (t < HEAL_START) {
+            const k = easeOut((t - (HEAL_START - 0.45)) / 0.45);
+            x = lerp(-9, -S / 2 - 0.3, k);
+            lift = lerp(3.5, 0.02, k);
+          } else if (t <= HEAL_END) {
+            const k = easeInOut((t - HEAL_START) / (HEAL_END - HEAL_START));
+            x = lerp(-S / 2 - 0.3, S / 2 + 0.3, k);
+            lift = 0.02;
+          } else {
+            const k = easeInOut((t - HEAL_END) / 0.6);
+            x = lerp(S / 2 + 0.3, 9, k);
+            lift = lerp(0.02, 4.5, k);
+            yaw += lerp(0, 0.4, k);
+          }
+          knife.position.set(x, lift, 4.15);
+          knife.rotation.set(0, yaw, 0);
+          knifeTilt.rotation.x = 0.95;
+          knife.visible = true;
+          return t >= HEAL_START && t <= HEAL_END ? x : t < HEAL_START ? -100 : 100;
+        }
+        // Chops: the latest chop whose window holds t.
+        let found = -1;
+        for (let k = 0; k < CUTS.length; k++) if (t >= CUTS[k] - 0.5 && t <= CUTS[k] + 0.62) found = k;
+        if (found < 0) {
+          knife.visible = false;
+          return t < HEAL_START ? -100 : 100;
+        }
+        knife.visible = true;
+        chopPose(t - CUTS[found], found % 2 === 0, chopLines[found], found % 4 < 2 ? 1 : -1);
+        return t < HEAL_START ? -100 : 100;
+      }
+
+      // ---------- Draw one frame ----------
+      const m4 = new THREE.Matrix4();
+      const pos = new THREE.Vector3();
+      const quat = new THREE.Quaternion();
+      const scl = new THREE.Vector3();
+      const tmpCol = new THREE.Color();
+
+      function stateAt(t) {
+        let s = 0;
+        while (s < CUTS.length && t >= CUTS[s]) s++;
+        return s;
+      }
+
+      function renderAt(t) {
+        t = clamp(t, 0, DURATION);
+        const s = stateAt(t);
+        const healX = placeKnife(t);
+
+        // Grid
+        grids.forEach((g, i) => (g.mesh.visible = i === s && t < HEAL_END));
+        if (t < HEAL_END) {
+          const g = grids[s];
+          const dt = s > 0 ? t - CUTS[s - 1] : 10;
+          const move = jelly(dt);
+          const squash = s > 0 ? 1 - 0.1 * Math.exp(-7 * dt) * Math.cos(15 * dt) : 1;
+          const { cells, C, R, w, h } = g;
+          const count = C * R;
+          for (let idx = 0; idx < count; idx++) {
+            const cx = lerp(cells.sx[idx], cells.cx[idx], move);
+            const cz = lerp(cells.sz[idx], cells.cz[idx], move);
+            const cw = lerp(cells.sw[idx], w, move);
+            const ch = lerp(cells.sh[idx], h, move);
+            pos.set(cx, (T * squash) / 2, cz);
+            scl.set(cw / w, squash, ch / h);
+            m4.compose(pos, quat, scl);
+            g.mesh.setMatrixAt(idx, m4);
+            const k = smooth((dt - 0.05 - cells.delay[idx]) / 0.45);
+            const o = idx * 3;
+            tmpCol.setRGB(lerp(cells.pcol[o], cells.col[o], k), lerp(cells.pcol[o + 1], cells.col[o + 1], k), lerp(cells.pcol[o + 2], cells.col[o + 2], k));
+            g.mesh.setColorAt(idx, tmpCol);
+          }
+          g.mesh.instanceMatrix.needsUpdate = true;
+          g.mesh.instanceColor.needsUpdate = true;
+        }
+
+        // Heal: left of the blade is the finished tile, right of it is still the grid.
+        smoothGroup.visible = t >= HEAL_START;
+        healClip.constant = t >= HEAL_END ? 100 : healX; // smooth keeps x <= blade
+        gridClip.constant = -(t >= HEAL_START ? healX : -100); // grid keeps x >= blade
+
+        // A small settle bounce on the healed tile once the blade leaves.
+        const hdt = t - HEAL_END;
+        const settle = hdt > 0 ? 1 - 0.05 * Math.exp(-5 * hdt) * Math.cos(12 * hdt) : 1;
+        smoothGroup.scale.set(1, settle, 1);
+
+        // Light sweeps across the gloss through the whole film, faster once healed.
+        const sweep = 0.03 * t + 1.1 * easeInOut((t - HEAL_END - 0.2) / 2.6);
+        scene.environmentRotation.set(0, 3.9 + sweep, 0);
+
+        // Camera: steady, then a slow push onto the finished tile.
+        const push = easeInOut((t - HEAL_END) / (DURATION - HEAL_END));
+        camera.position.copy(CAM_POS).multiplyScalar(1 - 0.06 * push);
+        camera.lookAt(CAM_LOOK);
+
+        renderer.render(scene, camera);
+      }
+
+      // ---------- Build, then follow the playhead ----------
+      const ready = logoReady.then(() => {
+        tileFace = buildTileFace();
+        buildGrids();
+        buildSmoothTile();
+        buildKnife();
+        renderAt(0);
+      });
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.scene = ready;
+
+      let built = false;
+      ready.then(() => (built = true));
+      window.addEventListener("hf-seek", (e) => {
+        const t = e.detail.time;
+        if (built) renderAt(t);
+        else if (e.detail.waitUntil) e.detail.waitUntil(ready.then(() => renderAt(t)));
+      });
+      const mainTl = window.__timelines && window.__timelines["main"];
+      if (mainTl) mainTl.eventCallback("onUpdate", () => built && renderAt(mainTl.time()));
+    </script>
+  </body>
+</html>
