@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #e9ddc9;
+    }
+    #surface {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #stage {
+      position: absolute;
+      left: -210px;
+      top: -210px;
+      width: 2340px;
+      height: 1500px;
+      transform-origin: 1170px 750px;
+    }
+  </style>
+  <div id="root" data-composition-id="slice" data-start="0" data-duration="26" data-width="1920" data-height="1080">
+    <canvas id="surface" width="1920" height="1080"></canvas>
+    <canvas id="stage" width="2340" height="1500"></canvas>
+  </div>
+  <script>
+    (function () {
+      const renderAt = window.ADISlice.mount(
+        document.getElementById("surface"),
+        document.getElementById("stage"),
+        1920
+      );
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      renderAt(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["slice"] = gsap.timeline({ paused: true });
+    })();
+  </script>
+</template>

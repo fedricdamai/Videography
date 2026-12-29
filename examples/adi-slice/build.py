@@ -4,7 +4,10 @@ One chop per knife hit, peak landing one frame after the picture. Three takes
 carved from one CC0 recording ("Crispy Spring Onion" by PureAudioNinja,
 freesound.org/s/339050), rotated so no two neighbours repeat.
 
-    python3 build.py      # writes assets/chops.wav
+    python3 build.py      # writes assets/chops.wav, then syncs the 16:9 project
+
+The square project is the source. The 16:9 project (../adi-slice-16x9) gets
+copies of the schedule, the drawing engine and the chop track, so edit them here.
 """
 import json
 import subprocess
@@ -65,3 +68,12 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af",
                 "volume=14dB,alimiter=limit=0.84:attack=1:release=40:level=false,aresample=48000",
                 "-ac", "2", str(OUT)], check=True)
 print("wrote", OUT, len(sched["hits"]), "hits")
+
+# keep the 16:9 project in step: same cuts, same engine, same sound
+import shutil
+WIDE = HERE.parent / "adi-slice-16x9" / "assets"
+if WIDE.parent.exists():
+    WIDE.mkdir(exist_ok=True)
+    for name in ["schedule.js", "slice-engine.js", "chops.wav"]:
+        shutil.copy2(HERE / "assets" / name, WIDE / name)
+    print("synced", WIDE)
