@@ -1,0 +1,87 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-tile","type":"color","label":"Tile (Chimera navy)","default":"#151326"},
+    {"id":"color-ink","type":"color","label":"Mark and wordmark","default":"#ffffff"},
+    {"id":"color-accent","type":"color","label":"WALLET green","default":"#1dff78"},
+    {"id":"color-glow","type":"color","label":"Glow and knife rings","default":"#00fc6a"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <title>Chimera Wallet: slice reveal</title>
+    <style>
+      @font-face {
+        font-family: "Titillium Web";
+        font-weight: 600;
+        src: url("assets/fonts/TitilliumWeb-600.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Titillium Web";
+        font-weight: 400;
+        src: url("assets/fonts/TitilliumWeb-400.woff2") format("woff2");
+      }
+      :root {
+        --color-tile: #151326;
+        --color-ink: #ffffff;
+        --color-accent: #1dff78;
+        --color-glow: #00fc6a;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1080px;
+        overflow: hidden;
+        background: #e9dcc4;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      #slice-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="20"
+      data-width="1080"
+      data-height="1080"
+      data-no-timeline
+    >
+      <canvas
+        id="slice-canvas"
+        class="clip"
+        data-start="0"
+        data-duration="20"
+        data-track-index="1"
+      ></canvas>
+      <audio
+        id="slice-sfx"
+        class="clip"
+        src="assets/audio/slice-sfx.wav"
+        data-start="0"
+        data-duration="20"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+    </div>
+    <script type="module" src="assets/render.js"></script>
+  </body>
+</html>
