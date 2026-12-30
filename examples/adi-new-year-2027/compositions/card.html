@@ -1,0 +1,150 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Barlow Condensed";
+      font-weight: 500;
+      src: url("assets/fonts/barlow-condensed-latin-500-normal.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      --bar: #f0680d;
+      --ink: #ffffff;
+    }
+    #card-chev {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    #card-group {
+      position: absolute;
+      inset: 0;
+    }
+    /* Left column, 144 px from the edge, as in v1. Block is centred vertically. */
+    .mask {
+      position: absolute;
+      left: 144px;
+      overflow: hidden;
+      padding-right: 20px;
+    }
+    .line {
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    #card-headline-mask { top: 114px; }
+    #card-headline { font-size: 75px; }
+    #card-2027 {
+      position: absolute;
+      left: 130px;
+      top: 224px;
+      width: 1094px;
+      height: 444px;
+    }
+    #card-bar {
+      position: absolute;
+      left: 134px;
+      top: 780px;
+      width: 765px;
+      height: 19px;
+      border-radius: 10px;
+      background: var(--bar);
+    }
+    #card-logo {
+      position: absolute;
+      left: 134px;
+      top: 835px;
+      width: 292px;
+      height: 108px;
+    }
+    #card-subline-mask { top: 674px; }
+    #card-subline { font-size: 60px; }
+  </style>
+  <div
+    id="root"
+    data-composition-id="card"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[
+      {"id":"headline","type":"string","label":"Headline","default":"Happy new year"},
+      {"id":"subline","type":"string","label":"Subline","default":"From the ADI Foundation team"}
+    ]'
+  >
+    <!-- v1's chevron lines, rebuilt as vectors: same apexes (row 492), same drift and exit. -->
+    <svg id="card-chev" width="1920" height="1080" viewBox="0 0 1920 1080">
+      <g id="card-chev-g" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2.4" stroke-linejoin="miter" stroke-miterlimit="10">
+        <polyline points="-1340.0,-908 60.0,492 -1340.0,1892" />
+        <polyline points="-1200.0,-908 200.0,492 -1200.0,1892" />
+        <polyline points="-1079.7,-908 320.3,492 -1079.7,1892" />
+        <polyline points="-971.0,-908 429.0,492 -971.0,1892" />
+        <polyline points="-870.0,-908 530.0,492 -870.0,1892" />
+        <polyline points="-774.5,-908 625.5,492 -774.5,1892" />
+        <polyline points="-683.0,-908 717.0,492 -683.0,1892" />
+        <polyline points="-594.5,-908 805.5,492 -594.5,1892" />
+        <polyline points="-509.5,-908 890.5,492 -509.5,1892" />
+      </g>
+    </svg>
+    <div id="card-group">
+      <div id="card-headline-mask" class="mask">
+        <div id="card-headline" class="line" data-var-text="headline">Happy new year</div>
+      </div>
+      <img id="card-2027" src="assets/y2027.png" alt="2027" />
+      <div id="card-subline-mask" class="mask">
+        <div id="card-subline" class="line" data-var-text="subline">From the ADI Foundation team</div>
+      </div>
+      <div id="card-bar"></div>
+      <img id="card-logo" src="assets/logo.png" alt="ADI" />
+    </div>
+  </div>
+  <script>
+    // Scene clock: 0 here = 3.00 s in the film. Beats land on the music's accents
+    // at 4.25 s (headline), 5.0 s (subline), 5.75 s (bar) and 6.25 s (logo).
+    const tl = gsap.timeline({ paused: true });
+
+    // 2027 picks up exactly where v1's frame 75 leaves it (scale 0.8135, glyphs at 258,370)
+    // and glides into the headline slot, keeping v1's leftward drift speed (~7 px a frame).
+    tl.fromTo(
+      "#card-2027",
+      { x: 114, y: 132, scale: 0.8135, transformOrigin: "14px 14px" },
+      { x: 0, y: 0, scale: 1, duration: 1.2, ease: "power2.out" },
+      0,
+    );
+
+    // Chevron drift, measured from v1 frame by frame (3.00 s to 6.16 s at 25 fps):
+    // fast at the seam, a slow crawl from 3.9 s, then a sweep left that fades by 6.12 s.
+    const CHEV_DX=[0.0,-21.4,-40.0,-56.6,-69.8,-82.8,-93.6,-102.2,-111.5,-117.6,-124.5,-130.4,-136.0,-140.8,-144.8,-148.2,-151.4,-153.8,-155.8,-155.8,-157.1,-158.0,-160.4,-160.9,-161.2,-162.2,-162.9,-163.7,-164.4,-164.9,-165.6,-166.3,-166.9,-167.3,-168.0,-168.8,-169.5,-170.2,-171.2,-171.9,-172.7,-173.3,-174.1,-174.8,-175.5,-176.2,-176.9,-177.2,-177.9,-178.9,-179.6,-180.3,-181.4,-181.8,-182.2,-182.9,-183.6,-184.3,-185.3,-186.3,-187.0,-187.7,-188.1,-188.5,-188.9,-189.4,-190.8,-191.1,-195.5,-199.8,-206.4,-215.1,-228.0,-244.8,-257.5,-285.9,-314.2,-354.1,-400.0,-452.0];
+    const CHEV_DY=[0.0,-2.1,-3.8,-4.9,-5.5,-7.8,-8.9,-10.2,-10.9,-11.1,-11.2,-11.4,-11.5,-11.8,-11.9,-12.3,-12.7,-13.1,-13.4,-13.4,-13.5,-13.6,-13.6,-13.6,-13.5,-13.3,-13.2,-13.2,-13.2,-13.2,-13.2,-13.4,-13.5,-13.5,-13.5,-13.5,-13.3,-13.5,-13.5,-13.5,-13.4,-13.2,-13.4,-13.4,-13.3,-13.5,-13.3,-13.3,-13.3,-13.3,-13.3,-13.3,-13.5,-13.5,-13.3,-13.3,-13.3,-13.3,-13.3,-13.3,-13.3,-13.3,-13.5,-13.6,-13.6,-13.6,-13.6,-13.5,-13.3,-13.3,-13.3,-13.3,-13.3,-13.3,-13.3,-13.3,-13.3,-13.3,-13.3,-13.3];
+    const chev = { f: 0 };
+    const lastF = CHEV_DX.length - 1;
+    const drawChev = () => {
+      const i = Math.min(Math.floor(chev.f), lastF - 1);
+      const u = Math.min(Math.max(chev.f - i, 0), 1);
+      const x = CHEV_DX[i] + (CHEV_DX[i + 1] - CHEV_DX[i]) * u;
+      const y = CHEV_DY[i] + (CHEV_DY[i + 1] - CHEV_DY[i]) * u;
+      const g = document.querySelector("#card-chev-g");
+      g.setAttribute("transform", "translate(" + x.toFixed(2) + " " + y.toFixed(2) + ")");
+      g.setAttribute("opacity", String(Math.min(1, Math.max(0, (78 - chev.f) / 5))));
+    };
+    tl.fromTo(chev, { f: 0 }, { f: lastF, duration: lastF / 25, ease: "none", onUpdate: drawChev, onStart: drawChev }, 0);
+
+    // Slow push on the whole card so the hold never freezes.
+    tl.fromTo("#card-group", { scale: 1, transformOrigin: "0px 540px" }, { scale: 1.02, duration: 9.84, ease: "none" }, 0);
+
+    // Happy new year rises out of its mask, lands at 4.25 s.
+    tl.fromTo("#card-headline", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "power3.out" }, 0.7);
+
+    // Orange bar draws from the left, lands at 5.75 s.
+    tl.fromTo("#card-bar", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 2.25);
+
+    // Subline rises out of its mask, lands at 5.0 s.
+    tl.fromTo("#card-subline", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "power3.out" }, 1.45);
+
+    // ADI logo rises in, settles by 6.25 s.
+    tl.fromTo("#card-logo", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 2.85);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["card"] = tl;
+  </script>
+</template>

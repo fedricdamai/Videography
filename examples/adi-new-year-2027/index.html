@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0a1a6b;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      #plate,
+      #intro {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: contain;
+      }
+      #plate { z-index: 1; }
+      #intro { z-index: 2; }
+      #card { z-index: 3; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="12.84"
+      data-fps="25"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Clean background plate rebuilt from the v1 film (static after 2.6 s). -->
+      <img id="plate" class="clip" src="assets/plate.png" data-start="0" data-duration="12.84" data-track-index="0" alt="" />
+      <!-- v1 opening kept as is: 2026 rolls to 2027 (first 75 frames). -->
+      <video id="intro" class="clip" src="assets/intro.mp4" data-start="0" data-duration="3" data-track-index="1" muted playsinline></video>
+      <!-- New end card: Happy new year, 2027, ADI logo, wishes. -->
+      <div
+        id="card"
+        data-composition-id="card"
+        data-composition-src="compositions/card.html"
+        data-start="3"
+        data-duration="9.84"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <audio id="music" class="clip" src="assets/music.m4a" data-start="0" data-duration="12.84" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
