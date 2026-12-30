@@ -4,7 +4,7 @@
 set -euo pipefail
 SRC="$(realpath "$1")"; ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ffmpeg -v error -y -i "$SRC" -t 3.04 -an -c:v libx264 -crf 8 -preset slow -pix_fmt yuv420p -r 25 "$ROOT/assets/intro.mp4"
-ffmpeg -v error -y -i "$SRC" -vn -c:a copy "$ROOT/assets/music.m4a"
+curl -sL -o "$ROOT/assets/bgm-mixkit-474.mp3" https://assets.mixkit.co/music/474/474.mp3
 W="$(mktemp -d)"; ln -s "$SRC" "$W/in.mp4"; cd "$W"
 python3 -I "$ROOT/tools/plate.py" in.mp4 plate.png
 python3 -I "$ROOT/tools/fix.py" in.mp4
