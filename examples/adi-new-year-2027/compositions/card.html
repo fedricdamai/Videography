@@ -100,7 +100,8 @@
   </div>
   <script>
     // Scene clock: 0 here = 3.00 s in the film. Beats land on the music's accents
-    // at 4.25 s (headline, the drop), 5.24 s (subline), 5.75 s (bar) and 6.25 s (logo).
+    // at 4.25 s (headline), 5.0 s (subline), 5.75 s (bar) and 6.25 s (logo). v1's typing ticks
+    // at 4.03 s and 4.40 + 4.88 s play under the headline and subline rises.
     const tl = gsap.timeline({ paused: true });
 
     // 2027 picks up exactly where v1's frame 75 leaves it (scale 0.8135, glyphs at 258,370)
@@ -138,8 +139,8 @@
     // Orange bar draws from the left, lands at 5.75 s.
     tl.fromTo("#card-bar", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 2.25);
 
-    // Subline rises out of its mask, lands on the kick at 5.24 s.
-    tl.fromTo("#card-subline", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "power3.out" }, 1.69);
+    // Subline rises out of its mask, lands at 5.0 s.
+    tl.fromTo("#card-subline", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "power3.out" }, 1.45);
 
     // ADI logo rises in, settles by 6.25 s.
     tl.fromTo("#card-logo", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 2.85);
