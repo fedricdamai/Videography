@@ -101,13 +101,6 @@
       height: 100%;
       background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 236, 214, 0.9) 50%, rgba(255, 255, 255, 0) 100%);
     }
-    #card-twinkle {
-      position: absolute;
-      left: 147px;
-      top: 816px;
-      width: 54px;
-      height: 54px;
-    }
     #card-subline-mask { top: 674px; }
     #card-subline { font-size: 60px; }
   </style>
@@ -193,20 +186,6 @@
       </div>
       <div id="card-bar" data-layout-allow-overflow><div id="card-bar-glint"></div></div>
       <img id="card-logo" src="assets/logo.png" alt="ADI" />
-      <!-- Twinkle on the diamond's top point, with the sparkle sound at 5.85 s. -->
-      <svg id="card-twinkle" viewBox="-27 -27 54 54">
-        <defs>
-          <radialGradient id="card-twinkle-glow">
-            <stop offset="0" stop-color="#ffffff" stop-opacity="0.9" />
-            <stop offset="0.35" stop-color="#ffc08a" stop-opacity="0.45" />
-            <stop offset="1" stop-color="#ff9a4a" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-        <g id="card-twinkle-g" opacity="0">
-          <circle r="16" fill="url(#card-twinkle-glow)" />
-          <path d="M0,-26 C2,-6 6,-2 26,0 C6,2 2,6 0,26 C-2,6 -6,2 -26,0 C-6,-2 -2,-6 0,-26 Z" fill="#ffffff" />
-        </g>
-      </svg>
     </div>
   </div>
   <script>
@@ -257,11 +236,6 @@
     tl.fromTo("#card-logo", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 2.85);
 
     // --- The hold, 6.3 s to the end: quiet moves on the music's accents. ---
-
-    // Twinkle on the logo's diamond with the sparkle sound (5.92 s).
-    tl.fromTo("#card-twinkle-g", { opacity: 0, scale: 0.2, rotation: -30, transformOrigin: "50% 50%" },
-      { opacity: 1, scale: 1, rotation: 0, duration: 0.22, ease: "back.out(2)" }, 2.92);
-    tl.to("#card-twinkle-g", { opacity: 0, scale: 0.4, rotation: 25, duration: 0.45, ease: "power2.in" }, 3.18);
 
     // Bokeh fades in from 6.3 s and drifts up until the end.
     document.querySelectorAll("#card-bokeh .bokeh").forEach((el) => {
