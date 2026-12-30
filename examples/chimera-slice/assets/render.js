@@ -6,7 +6,7 @@
 // the hf-seek time alone, so frames can render in any order.
 import * as THREE from "./vendor/three.module.min.js";
 import { RoundedBoxGeometry } from "./vendor/RoundedBoxGeometry.js";
-import { GRIDS, schedule, knifePos, crossTime, passDir, SWEEP, DURATION } from "./timing.js";
+import { GRIDS, schedule, knifePose, bladeAlong, pressDepth, DURATION, THICK } from "./timing.js";
 
 const READY_KEY = "chimera-slice";
 const root = document.querySelector("[data-composition-id]");
@@ -27,7 +27,6 @@ const BRAND = {
 // ---------- geometry of the set ----------
 const TILE = 4; // tile width in world units
 const HALF = TILE / 2;
-const THICK = 0.36; // tile height
 const MAX_R = 0.17; // corner radius of the whole tile
 
 const S = schedule();
@@ -308,7 +307,7 @@ let fields;
 // flat decal for the fine passes
 let decal, decalCanvas, decalCtx, decalTex, pix128, pix256, crisp;
 // knives
-let knifeV, knifeH;
+let knife;
 
 const cellMaterial = patchRounded(
   new THREE.MeshPhysicalMaterial({
@@ -337,8 +336,8 @@ function makeCellMesh(segments) {
   return mesh;
 }
 
-function makeKnife(axis) {
-  // Built along +X: blade from x=-3.7 to 2.7, handle beyond. Rotated for the z knife.
+function makeKnife() {
+  // Built along +X: blade from x=-3.7 to 2.7, handle beyond. Yaw and lean are set per frame.
   const g = new THREE.Group();
   const steel = new THREE.MeshPhysicalMaterial({
     color: "#e6e8ea", metalness: 1, roughness: 0.22, envMapIntensity: 1.3,
@@ -375,13 +374,9 @@ function makeKnife(axis) {
     ring.position.set(x, 0.24, 0);
     g.add(ring);
   }
-  // Blade leans toward the camera so its face catches the light.
-  const lean = new THREE.Group();
-  lean.add(g);
-  g.rotation.x = axis === "z" ? -0.34 : 0.1;
   const outer = new THREE.Group();
-  outer.add(lean);
-  if (axis === "z") outer.rotation.y = -Math.PI / 2; // blade along z, handle toward camera
+  outer.add(g);
+  outer.userData.blade = g; // g.rotation.x = lean, so the blade face catches the light
   scene.add(outer);
   return outer;
 }
@@ -435,8 +430,7 @@ async function build() {
   decal.receiveShadow = true;
   scene.add(decal);
 
-  knifeV = makeKnife("z");
-  knifeH = makeKnife("x");
+  knife = makeKnife();
 }
 
 // ---------- per-frame state ----------
@@ -509,7 +503,9 @@ function layoutPass(pass, t) {
   const [c1, r1] = pass.to;
   const n = c1 * r1;
   const mesh = cellMeshes[cellMeshFor(n)];
-  const kp = knifePos(pass, t);
+  const pose = knifePose(t);
+  const kp = bladeAlong(pose, pass.axis);
+  const depth = pressDepth(pose);
   const fParent = fields[pass.k], fChild = fields[pass.k + 1];
   const p0x = TILE / c0, p0z = TILE / r0, p1x = TILE / c1, p1z = TILE / r1;
   const g0x = gapFor(p0x), g0z = gapFor(p0z), g1x = gapFor(p1x), g1z = gapFor(p1z);
@@ -517,11 +513,8 @@ function layoutPass(pass, t) {
   const parentsAlong = pass.axis === "x" ? c0 : r0;
   const pitchAlong = pass.axis === "x" ? p0x : p0z;
   const pTau = new Float32Array(parentsAlong);
-  for (let a = 0; a < parentsAlong; a++) {
-    const s = -HALF + (a + 0.5) * pitchAlong;
-    pTau[a] = t - crossTime(pass, s);
-  }
-  const inside = Math.abs(kp) < HALF + 0.2;
+  for (let a = 0; a < parentsAlong; a++) pTau[a] = t - pass.cut[a];
+  const inside = depth > 0 && Math.abs(kp) < HALF + 0.3;
   for (let r = 0; r < r1; r++) {
     for (let q = 0; q < c1; q++) {
       const i = r * c1 + q;
@@ -538,11 +531,11 @@ function layoutPass(pass, t) {
       const bhx = (p1x - g1x) / 2, bhz = (p1z - g1z) / 2;
       const x = ax + (bx - ax) * p, z = az + (bz - az) * p;
       const hx = ahx + (bhx - ahx) * p, hz = ahz + (bhz - ahz) * p;
-      // the blade presses the jelly as it passes
+      // the blade presses the jelly down around it as it sinks in
       let hy = (THICK / 2) * wobble(tau);
       if (inside) {
-        const d = (pass.axis === "x" ? x : z) - kp;
-        hy *= 1 - 0.09 * Math.exp(-(d * d) / 0.05);
+        const d = Math.max(0, Math.abs((pass.axis === "x" ? x : z) - kp) - (pass.axis === "x" ? hx : hz) * (1 - p));
+        hy *= 1 - 0.16 * depth * Math.exp(-(d * d) / 0.04);
       }
       let rad = radiusFor(hx, hz, hy);
       if (c0 * r0 === 1 && p === 0) rad = MAX_R;
@@ -570,23 +563,15 @@ function showCells(active) {
   active.mesh.geometry.attributes.iRadius.needsUpdate = true;
 }
 
-const KNIFE_Y = THICK * 0.42; // blade edge sits inside the jelly
-function placeKnife(knife, pass, t) {
-  if (!pass) {
-    knife.visible = false;
-    return;
-  }
-  knife.visible = true;
-  const kp = knifePos(pass, t);
-  if (pass.axis === "x") knife.position.set(kp, KNIFE_Y, 0.2);
-  else knife.position.set(-0.2, KNIFE_Y, kp);
-  // a hint of wrist: the blade rocks slightly as it travels
-  const u = (t - pass.t0) / pass.d;
-  knife.children[0].rotation.y = Math.sin(u * Math.PI) * 0.025 * passDir(pass.k);
+function placeKnife(t) {
+  const pose = knifePose(t);
+  knife.position.set(pose.px, pose.y, pose.pz);
+  knife.rotation.set(0, pose.yaw, 0);
+  knife.userData.blade.rotation.x = pose.lean;
 }
 
 function activePass(list, t) {
-  for (const p of list) if (t >= p.t0 && t < p.t0 + p.d) return p;
+  for (const p of list) if (t >= p.t0 && t < p.t1) return p;
   return null;
 }
 
@@ -595,15 +580,16 @@ function drawDecal(t) {
   // Which texture is left of / behind the knife.
   const f0 = S.fine[0], f1 = S.fine[1];
   let lo, hi, pass;
-  if (t < f0.t0) { lo = pix128; hi = null; }
-  else if (t < f1.t0) { lo = pix128; hi = pix256; pass = f0; }
-  else if (t < f1.t0 + f1.d) { lo = pix256; hi = crisp; pass = f1; }
+  if (t < f0.drag.t0) { lo = pix128; hi = null; }
+  else if (t < f0.drag.t1) { lo = pix128; hi = pix256; pass = f0; }
+  else if (t < f1.drag.t0) { lo = pix256; hi = null; }
+  else if (t < f1.drag.t1) { lo = pix256; hi = crisp; pass = f1; }
   else { lo = crisp; hi = null; }
   let key2 = lo === pix128 ? "a" : lo === pix256 ? "b" : "c";
   let cut = null;
   if (hi && pass) {
-    const kp = knifePos(pass, t);
-    const dir = passDir(pass.k);
+    const kp = bladeAlong(knifePose(t), pass.axis);
+    const dir = Math.sign(pass.drag.s1 - pass.drag.s0);
     const frac = (kp + HALF) / TILE; // 0..1 across the tile
     cut = { axis: pass.axis, frac, dir };
     key2 += `${pass.axis}${frac.toFixed(4)}`;
@@ -650,7 +636,6 @@ function poseAt(t) {
   scene.environmentRotation.set(0, -0.6 + sheen * 2.6 + t * 0.01, 0);
 
   const cellsPass = activePass(S.passes, t);
-  const finePass = activePass(S.fine, t);
   const flatStart = S.flatten.t0;
   let cellsOn = true;
   if (t < S.passes[0].t0) {
@@ -684,10 +669,7 @@ function poseAt(t) {
     drawDecal(t);
   }
 
-  // knives: one per axis, parked off-frame when idle
-  const p = cellsPass || finePass;
-  placeKnife(knifeV, p && p.axis === "x" ? p : null, t);
-  placeKnife(knifeH, p && p.axis === "z" ? p : null, t);
+  placeKnife(t);
 }
 
 // ---------- HyperFrames wiring ----------

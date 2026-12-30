@@ -16,7 +16,6 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 SR = 48000
 FPS = 30
-DURATION = 20.0
 SFX = ROOT / ".media" / "audio" / "sfx"
 
 
@@ -44,6 +43,8 @@ def hash01(i, j=0):
     return ((h ^ (h >> 16)) & 0xFFFFFFFF) / 4294967296
 
 
+cues = json.loads((ROOT / "sound" / "cues.json").read_text())
+DURATION = float(cues["duration"])
 out = np.zeros((int(SR * DURATION), 2), dtype=np.float32)
 
 
@@ -66,24 +67,24 @@ swish, swish_pk = load("sfx_003.mp3")  # "Knife Swish 1.wav"
 whoosh, whoosh_pk = load("whoosh-short.mp3")  # bundled
 impact, impact_pk = load("impact-bass-2.mp3")  # bundled
 
-cues = json.loads((ROOT / "sound" / "cues.json").read_text())
 
 for p in cues["passes"]:
     cuts = p["cuts"]
     n = len(cuts)
     k = p["k"]
-    fine = p.get("fine", False)
-    # the knife sweeping in: a swish as the blade reaches the tile
-    lead = cuts[0] - 0.12
-    place(swish, swish_pk, lead, 0.32 if not fine else 0.22, pan=-0.2 if k % 2 else 0.2, rate=0.95 + 0.1 * hash01(k, 3))
-    if n <= 2 and not fine:
-        # heavy early cuts: a deep slash plus the blade meeting the board
+    fine = p["fine"]
+    # the knife swinging into position
+    place(swish, swish_pk, p["t0"] + 0.25, 0.16, pan=-0.2 if k % 2 else 0.2, rate=0.9 + 0.1 * hash01(k, 3))
+    if not p["drag"]:
+        # one press per line: the blade sinks, bottoms out on the board
+        g = 0.8 if n <= 2 else 0.6
         for i, t in enumerate(cuts):
-            place(slash, slash_pk, t, 0.75, rate=0.82 + 0.05 * hash01(k, i))
-            place(chop, chop_pk, t + 0.02, 0.55, rate=0.9 + 0.06 * hash01(i, k))
+            place(slash, slash_pk, t - 0.05, g, rate=0.82 + 0.06 * hash01(k, i) + 0.04 * (n > 2))
+            place(chop, chop_pk, t, g * 0.75, rate=0.9 + 0.06 * hash01(i, k))
     else:
-        # a run of small cuts: quieter, brighter as the cells shrink, thinned so it ratchets
-        g = (0.55 if n <= 8 else 0.38 if n <= 16 else 0.26) * (0.75 if fine else 1.0)
+        # pressed once and dragged: a fast run of small cuts, brighter as the cells shrink
+        place(chop, chop_pk, cuts[0] - 0.12, 0.4, rate=1.0)
+        g = (0.45 if n <= 8 else 0.34 if n <= 16 else 0.24) * (0.75 if fine else 1.0)
         rate_base = 0.95 + 0.05 * min(k, 14)
         last = -1.0
         for i, t in enumerate(cuts):
