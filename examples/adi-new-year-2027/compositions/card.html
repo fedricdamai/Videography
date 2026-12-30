@@ -59,6 +59,55 @@
       width: 292px;
       height: 108px;
     }
+    #card-chev2, #card-bokeh {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+    }
+    /* Warm light sweep, masked to the 2027 glyphs. */
+    #card-2027-shine {
+      position: absolute;
+      left: 130px;
+      top: 224px;
+      width: 1094px;
+      height: 444px;
+      overflow: hidden;
+      -webkit-mask-image: url("assets/y2027.png");
+      mask-image: url("assets/y2027.png");
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+    }
+    #card-2027-band {
+      position: absolute;
+      left: -760px;
+      top: 0;
+      width: 760px;
+      height: 100%;
+      background: linear-gradient(105deg, rgba(255, 160, 90, 0) 30%, rgba(255, 160, 90, 0.4) 44%, rgba(255, 222, 190, 0.7) 50%, rgba(255, 160, 90, 0.4) 56%, rgba(255, 160, 90, 0) 70%);
+    }
+    #card-bar { overflow: hidden; }
+    #card-bar-glint {
+      position: absolute;
+      left: -160px;
+      top: 0;
+      width: 160px;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 236, 214, 0.9) 50%, rgba(255, 255, 255, 0) 100%);
+    }
+    #card-twinkle {
+      position: absolute;
+      left: 147px;
+      top: 816px;
+      width: 54px;
+      height: 54px;
+    }
     #card-subline-mask { top: 674px; }
     #card-subline { font-size: 60px; }
   </style>
@@ -86,16 +135,78 @@
         <polyline points="-509.5,-908 890.5,492 -509.5,1892" />
       </g>
     </svg>
+    <!-- Chevron motif returns on the right at 8.5 s, fading out toward the text. -->
+    <svg id="card-chev2" viewBox="0 0 1920 1080">
+      <defs>
+        <linearGradient id="card-chev2-fade" x1="1240" y1="0" x2="1520" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#fff" stop-opacity="0" />
+          <stop offset="1" stop-color="#fff" stop-opacity="1" />
+        </linearGradient>
+        <mask id="card-chev2-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
+          <rect x="0" y="0" width="1920" height="1080" fill="url(#card-chev2-fade)" />
+        </mask>
+      </defs>
+      <g mask="url(#card-chev2-mask)">
+        <g id="card-chev2-g" fill="none" stroke="#ffffff" stroke-opacity="0.15" stroke-width="2.4" opacity="0">
+          <polyline points="570,-360 1470,540 570,1440" />
+          <polyline points="660,-360 1560,540 660,1440" />
+          <polyline points="745,-360 1645,540 745,1440" />
+          <polyline points="825,-360 1725,540 825,1440" />
+          <polyline points="900,-360 1800,540 900,1440" />
+          <polyline points="970,-360 1870,540 970,1440" />
+        </g>
+      </g>
+    </svg>
+    <!-- Soft bokeh drifting up in the empty right half from 6.3 s. -->
+    <div id="card-bokeh">
+        <div class="bokeh" style="left:1818px;top:145px;width:11px;height:11px;background:radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.55) 35%, rgba(255,255,255,0) 70%);" data-peak="0.53" data-rise="103.0" data-dx="15.3" data-delay="0.64"></div>
+        <div class="bokeh" style="left:1629px;top:330px;width:25px;height:25px;background:radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.55) 35%, rgba(255,255,255,0) 70%);" data-peak="0.17" data-rise="148.4" data-dx="-9.9" data-delay="0.41"></div>
+        <div class="bokeh" style="left:1532px;top:285px;width:20px;height:20px;background:radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.55) 35%, rgba(255,255,255,0) 70%);" data-peak="0.37" data-rise="100.3" data-dx="-14.0" data-delay="0.73"></div>
+        <div class="bokeh" style="left:1784px;top:510px;width:14px;height:14px;background:radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.55) 35%, rgba(255,255,255,0) 70%);" data-peak="0.53" data-rise="110.3" data-dx="-18.8" data-delay="1.37"></div>
+        <div class="bokeh" style="left:1780px;top:128px;width:17px;height:17px;background:radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.55) 35%, rgba(255,255,255,0) 70%);" data-peak="0.43" data-rise="87.0" data-dx="24.9" data-delay="0.66"></div>
+        <div class="bokeh" style="left:1723px;top:326px;width:11px;height:11px;background:radial-gradient(circle, rgba(255,176,110,1) 0%, rgba(255,176,110,0.55) 35%, rgba(255,176,110,0) 70%);" data-peak="0.53" data-rise="101.9" data-dx="12.4" data-delay="0.8"></div>
+        <div class="bokeh" style="left:1570px;top:275px;width:11px;height:11px;background:radial-gradient(circle, rgba(255,176,110,1) 0%, rgba(255,176,110,0.55) 35%, rgba(255,176,110,0) 70%);" data-peak="0.46" data-rise="113.5" data-dx="8.2" data-delay="0.86"></div>
+        <div class="bokeh" style="left:1638px;top:387px;width:11px;height:11px;background:radial-gradient(circle, rgba(255,176,110,1) 0%, rgba(255,176,110,0.55) 35%, rgba(255,176,110,0) 70%);" data-peak="0.26" data-rise="103.2" data-dx="6.7" data-delay="0.82"></div>
+        <div class="bokeh" style="left:1758px;top:505px;width:31px;height:31px;background:radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.55) 35%, rgba(255,255,255,0) 70%);" data-peak="0.23" data-rise="106.3" data-dx="-1.1" data-delay="0.38"></div>
+        <div class="bokeh" style="left:1564px;top:807px;width:8px;height:8px;background:radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.55) 35%, rgba(255,255,255,0) 70%);" data-peak="0.48" data-rise="89.7" data-dx="-14.3" data-delay="1.2"></div>
+        <div class="bokeh" style="left:1345px;top:155px;width:17px;height:17px;background:radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.55) 35%, rgba(255,255,255,0) 70%);" data-peak="0.3" data-rise="85.3" data-dx="12.0" data-delay="0.22"></div>
+        <div class="bokeh" style="left:1695px;top:473px;width:20px;height:20px;background:radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.55) 35%, rgba(255,255,255,0) 70%);" data-peak="0.33" data-rise="122.8" data-dx="-4.4" data-delay="1.05"></div>
+        <div class="bokeh" style="left:1713px;top:507px;width:8px;height:8px;background:radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.55) 35%, rgba(255,255,255,0) 70%);" data-peak="0.54" data-rise="111.9" data-dx="-17.5" data-delay="0.95"></div>
+        <div class="bokeh" style="left:1437px;top:879px;width:17px;height:17px;background:radial-gradient(circle, rgba(255,176,110,1) 0%, rgba(255,176,110,0.55) 35%, rgba(255,176,110,0) 70%);" data-peak="0.39" data-rise="125.1" data-dx="16.1" data-delay="0.31"></div>
+        <div class="bokeh" style="left:1348px;top:307px;width:11px;height:11px;background:radial-gradient(circle, rgba(255,176,110,1) 0%, rgba(255,176,110,0.55) 35%, rgba(255,176,110,0) 70%);" data-peak="0.41" data-rise="113.8" data-dx="-18.0" data-delay="0.64"></div>
+        <div class="bokeh" style="left:1467px;top:890px;width:17px;height:17px;background:radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.55) 35%, rgba(255,255,255,0) 70%);" data-peak="0.29" data-rise="69.5" data-dx="23.1" data-delay="0.4"></div>
+        <div class="bokeh" style="left:1756px;top:931px;width:11px;height:11px;background:radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.55) 35%, rgba(255,255,255,0) 70%);" data-peak="0.36" data-rise="68.7" data-dx="-20.7" data-delay="0.27"></div>
+        <div class="bokeh" style="left:1778px;top:427px;width:25px;height:25px;background:radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.55) 35%, rgba(255,255,255,0) 70%);" data-peak="0.29" data-rise="94.9" data-dx="3.6" data-delay="1.49"></div>
+        <div class="bokeh" style="left:1404px;top:788px;width:25px;height:25px;background:radial-gradient(circle, rgba(255,176,110,1) 0%, rgba(255,176,110,0.55) 35%, rgba(255,176,110,0) 70%);" data-peak="0.24" data-rise="153.3" data-dx="-21.4" data-delay="0.31"></div>
+        <div class="bokeh" style="left:1560px;top:207px;width:14px;height:14px;background:radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.55) 35%, rgba(255,255,255,0) 70%);" data-peak="0.3" data-rise="64.1" data-dx="-12.8" data-delay="1.3"></div>
+        <div class="bokeh" style="left:1781px;top:497px;width:8px;height:8px;background:radial-gradient(circle, rgba(255,176,110,1) 0%, rgba(255,176,110,0.55) 35%, rgba(255,176,110,0) 70%);" data-peak="0.41" data-rise="62.7" data-dx="23.4" data-delay="0.34"></div>
+        <div class="bokeh" style="left:1807px;top:971px;width:20px;height:20px;background:radial-gradient(circle, rgba(255,176,110,1) 0%, rgba(255,176,110,0.55) 35%, rgba(255,176,110,0) 70%);" data-peak="0.32" data-rise="133.4" data-dx="15.2" data-delay="1.35"></div>
+    </div>
     <div id="card-group">
       <div id="card-headline-mask" class="mask">
         <div id="card-headline" class="line" data-var-text="headline">Happy new year</div>
       </div>
       <img id="card-2027" src="assets/y2027.png" alt="2027" />
+      <div id="card-2027-shine" data-layout-allow-overflow><div id="card-2027-band"></div></div>
       <div id="card-subline-mask" class="mask">
         <div id="card-subline" class="line" data-var-text="subline">From the ADI Foundation team</div>
       </div>
-      <div id="card-bar"></div>
+      <div id="card-bar" data-layout-allow-overflow><div id="card-bar-glint"></div></div>
       <img id="card-logo" src="assets/logo.png" alt="ADI" />
+      <!-- Twinkle on the diamond's top point, with the sparkle sound at 5.85 s. -->
+      <svg id="card-twinkle" viewBox="-27 -27 54 54">
+        <defs>
+          <radialGradient id="card-twinkle-glow">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0.9" />
+            <stop offset="0.35" stop-color="#ffc08a" stop-opacity="0.45" />
+            <stop offset="1" stop-color="#ff9a4a" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <g id="card-twinkle-g" opacity="0">
+          <circle r="16" fill="url(#card-twinkle-glow)" />
+          <path d="M0,-26 C2,-6 6,-2 26,0 C6,2 2,6 0,26 C-2,6 -6,2 -26,0 C-6,-2 -2,-6 0,-26 Z" fill="#ffffff" />
+        </g>
+      </svg>
     </div>
   </div>
   <script>
@@ -144,6 +255,31 @@
 
     // ADI logo rises in, settles by 6.25 s.
     tl.fromTo("#card-logo", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 2.85);
+
+    // --- The hold, 6.3 s to the end: quiet moves on the music's accents. ---
+
+    // Twinkle on the logo's diamond with the sparkle sound (5.92 s).
+    tl.fromTo("#card-twinkle-g", { opacity: 0, scale: 0.2, rotation: -30, transformOrigin: "50% 50%" },
+      { opacity: 1, scale: 1, rotation: 0, duration: 0.22, ease: "back.out(2)" }, 2.92);
+    tl.to("#card-twinkle-g", { opacity: 0, scale: 0.4, rotation: 25, duration: 0.45, ease: "power2.in" }, 3.18);
+
+    // Bokeh fades in from 6.3 s and drifts up until the end.
+    document.querySelectorAll("#card-bokeh .bokeh").forEach((el) => {
+      const d = parseFloat(el.dataset.delay), peak = parseFloat(el.dataset.peak);
+      const t0 = 3.3 + d;
+      tl.fromTo(el, { opacity: 0 }, { opacity: peak, duration: 1.2, ease: "sine.inOut" }, t0);
+      tl.fromTo(el, { y: 0, x: 0 }, { y: -parseFloat(el.dataset.rise), x: parseFloat(el.dataset.dx), duration: 9.84 - t0, ease: "none" }, t0);
+    });
+
+    // Warm light sweeps across 2027 on the kick at 7.04 s.
+    tl.fromTo("#card-2027-band", { x: 0 }, { x: 1094 + 760, duration: 1.1, ease: "power2.inOut" }, 3.95);
+
+    // Chevrons slide in from the right on the 8.5 s accent, then crawl left.
+    tl.fromTo("#card-chev2-g", { x: 560, opacity: 0 }, { x: 0, opacity: 1, duration: 1.2, ease: "power3.out" }, 5.5);
+    tl.fromTo("#card-chev2-g", { x: 0 }, { x: -45, duration: 9.84 - 6.7, ease: "none", immediateRender: false }, 6.7);
+
+    // Glint runs along the orange bar at 10.25 s.
+    tl.fromTo("#card-bar-glint", { x: 0 }, { x: 765 + 160, duration: 0.7, ease: "power2.inOut" }, 7.2);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["card"] = tl;
